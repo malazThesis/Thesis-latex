@@ -543,7 +543,8 @@ representations remain centered and their total pairwise squared distance is fix
     \label{eq:pairnorm-tpsd-constant}
 \end{equation}
 
-PairNorm therefore does not prescribe which individual nodes should be close to or distant from one another. Instead, it constrains the global geometry of the complete set of node representations. Message passing can still make some representations more similar, but a simultaneous collapse of all node representations is prevented by maintaining their overall spread. This is important because PairNorm does not modify the graph topology, the receptive field, or the number of message-passing steps. It only acts on the intermediate representations produced by the network.
+PairNorm therefore does not prescribe which individual nodes should be close to or distant from one another. Instead, it constrains the global geometry of the complete set of node representations. Message passing can still make some representations more similar, but a simultaneous collapse of all node representations is prevented by maintaining their overall spread. This is important because PairNorm does not modify the graph
+topology or the number of message-passing steps. However, since its normalization statistics are computed across nodes, it can introduce computational dependencies beyond the local message-passing receptive field.
 
 This geometric effect is illustrated in Figure~\ref{fig:pairnorm-concept}. Repeated aggregation can initially move distinct node representations toward a more concentrated region of the embedding space. PairNorm first recenters these representations and after that it rescales their global spread. The figure should not be understood as suggesting that all distances between nodes are preserved or that their original positions are recovered. Rather, it visualizes the global constraint that prevents the complete representation set from contracting without bound.
 
@@ -1724,20 +1725,12 @@ Although the additional edges improve connectivity between distant nodes, they a
 \subsection{Sensitivity of Node Representations}
 \label{sec:oversquashing-sensitivity}
 
-One approach to investigating whether information originating
-from a source node influences a target representation is to
-examine how changes in the input features of the source affect
-the representation of the target.
+One approach to investigating whether information originating from a source node influences a target representation is to examine how changes in the input features of the source affect the representation of the target.
 
-Using the notation introduced in
-Section~\ref{sec:message-passing}, the representation
-$\mathbf{h}_t^{(L)}$ of target node $t$ after $L$
-message-passing layers depends on the input features and the
-graph structure.
+Using the notation introduced in Section~\ref{sec:message-passing}, the representation $\mathbf{h}_t^{(L)}$ of target node $t$ after $L$
+message-passing layers depends on the input features and the graph structure.
 
-Following the sensitivity-based formulation of
-Topping et al.\ \cite{topping2022oversquashing}, this
-dependence can be examined through the Jacobian
+Following the sensitivity-based formulation of Topping et al.\ \cite{topping2022oversquashing}, this dependence can be examined through the Jacobian
 
 \begin{equation}
     J_{t,s}^{(L)}
@@ -1747,183 +1740,1123 @@ dependence can be examined through the Jacobian
     \label{eq:oversquashing-jacobian}
 \end{equation}
 
-Here, $\mathbf{x}_s$ denotes the input feature vector of
-source node $s$.
+Here, $\mathbf{x}_s$ denotes the input feature vector of source node $s$, and $J_{t,s}^{(L)}$ denotes the Jacobian matrix measuring the sensitivity of the target representation to the source features after $L$ message-passing layers.
 
-If the input feature vector contains $p_0$ components and
-the target representation contains $p$ components, the
-Jacobian has the dimensions
+If the input feature vector contains $p_0$ components and the target representation contains $p$ components, the Jacobian has the dimensions
 
 \[
     J_{t,s}^{(L)}
     \in \mathbb{R}^{p\times p_0}.
 \]
 
-Each entry of the Jacobian describes the local response of
-one component of the target representation to a change in
-one component of the source feature vector.
+Each entry of the Jacobian describes the local response of one component of the target representation to a change in one component of the source feature vector.
 
-Small Jacobian magnitudes indicate that small modifications
-of the source features have little local influence on the
-target representation.
+Small Jacobian magnitudes indicate that changes in the source node's features have only a limited local effect on the target node's representation.
 
-Under bounded-derivative assumptions on the message and
-update functions, Topping et al.\
-\cite{topping2022oversquashing} derive a sensitivity bound
-that depends on powers of an augmented normalized adjacency
-matrix. Their analysis provides a mathematical connection
-between the graph structure and the influence of distant
-node features.
+Under certain assumptions on the message and update functions, Topping et al.\ \cite{topping2022oversquashing} show that the influence of distant node features can be bounded using the adjacency matrix. This establishes a mathematical relationship between graph structure and information propagation.
 
-Di Giovanni et al.\ \cite{digiovanni2023oversquashing}
-extend this perspective by examining the roles of network
-width, depth, and topology.
+Di Giovanni et al.\ \cite{digiovanni2023oversquashing} extend this perspective by examining the roles of network width, depth, and topology.
 
-Increasing the hidden dimension can mitigate sensitivity
-limitations under the assumptions of their analysis, although
-it can also increase the overall sensitivity of the network.
+Increasing the hidden dimension can mitigate sensitivity limitations under the assumptions of their analysis, although it can also increase the overall sensitivity of the network.
 
-Increasing the number of message-passing layers does not
-necessarily provide a corresponding improvement. Their
-analysis distinguishes regimes in which the graph topology
-restricts sensitivity from regimes in which increasing
-depth causes vanishing gradients to become dominant.
+Increasing the number of message-passing layers does not necessarily lead to a corresponding improvement in sensitivity. Their analysis distinguishes between settings where graph topology limits source-target sensitivity and those where vanishing gradients become the dominant constraint as network depth increases.
 
-The authors additionally establish a relationship between
-long-range sensitivity and graph-theoretic quantities such
-as commute time. The commute time between two nodes is the
-expected number of steps required by a random walk to travel
-from one node to the other and return.
+The authors further establish a connection between long-range sensitivity and graph-theoretic measures such as commute time. Commute time describes the expected number of steps a random walk takes to travel from one node to another and return to its starting point.
 
-Unlike the shortest-path distance, commute time also
-reflects the availability of alternative communication
-routes and other properties of the surrounding graph
-structure.
+Unlike the shortest-path distance, commute time also reflects the availability of alternative communication routes and other properties of the surrounding graph structure.
 
-These theoretical results demonstrate why the existence
-of a communication path is not sufficient to guarantee
-effective information propagation.
+These theoretical findings demonstrate that the existence of a communication path does not necessarily ensure effective information propagation. However, the extent to which these results apply depends on the network architecture and the underlying graph structure. Furthermore, sensitivity must be interpreted in the context of the prediction task, as low sensitivity to irrelevant features is not necessarily problematic, while high sensitivity alone does not guarantee correct predictions.
 
-However, their assumptions must be considered when
-transferring the conclusions to different graph neural
-network architectures, normalization methods, or directed
-graph structures.
-
-Furthermore, sensitivity must be interpreted with respect
-to the learning task. A small derivative with respect to
-an irrelevant input feature does not necessarily indicate
-a limitation of the model. Similarly, a large derivative
-does not guarantee that the corresponding information is
-used correctly for prediction.
-
-This motivates the distinction between task-relevant
-source features and other input features in the following
-experimental analysis.
+This motivates the distinction between task-relevant source features and other input features in the following experimental analysis.
 
 \subsection{Distinction from Oversmoothing}
 \label{sec:oversquashing-vs-oversmoothing}
 
-Oversmoothing and oversquashing concern different aspects
-of the representations learned by graph neural networks.
+Oversmoothing and oversquashing concern different aspects of the representations learned by graph neural networks.
 
-As introduced in
-Section~\ref{sec:oversmoothing-background}, oversmoothing
-concerns the increasing similarity of node representations
-under repeated message passing
-\cite{rusch2023oversmoothing}.
+As introduced in Section~\ref{sec:oversmoothing-background}, oversmoothing concerns the increasing similarity of node representations
+under repeated message passing \cite{rusch2023oversmoothing}.
 
-Oversquashing, in contrast, concerns limitations in the
-preservation and transmission of information, particularly
-when the learning task requires information originating
-from distant nodes.
+Oversquashing, in contrast, concerns limitations in the preservation and transmission of information, particularly when the learning task requires information originating from distant nodes.
 
-A network may maintain distinguishable node representations
-while remaining insensitive to particular source features.
-Conversely, increasing representation similarity does
-not necessarily imply that the network is unable to
-transmit information required for the learning task.
+A network may maintain distinguishable node representations while remaining insensitive to particular source features.
+Conversely, increasing representation similarity does not necessarily imply that the network is unable to transmit information required for the learning task.
 
-Both phenomena can also occur simultaneously. Repeated
-message passing may reduce representation diversity while
+Both phenomena can also occur simultaneously. Repeated message passing may reduce representation diversity while
 weakening the influence of distant input features.
 
-Consequently, neither predictive degradation nor a decrease
-in representation diversity alone is sufficient to
-establish oversquashing as the responsible mechanism.
+Consequently, neither predictive degradation nor a decrease in representation diversity alone is sufficient to establish oversquashing as the responsible mechanism.
 
-This distinction motivates the inclusion of PairNorm in
-the following experiments.
-
-As described in Section~\ref{sec:pairnorm-background},
-PairNorm modifies intermediate node representations
-through centering and scaling.
-
-Unlike structural rewiring, PairNorm does not add graph
-edges or reduce shortest-path distances.
-
-However, because its normalization statistics are computed
-across nodes, the normalized representation of one node
-can depend on the representations of other nodes, including
-nodes outside its local message-passing receptive field.
-
-PairNorm therefore does not modify the graph topology, but
-it can modify the computational dependencies between nodes.
-
-For this reason, PairNorm is treated as a non-structural
-intervention rather than as an operation that necessarily
-preserves all locality properties of ordinary message
-passing.
-
-A recovery of long-range predictive performance under
-PairNorm does not, by itself, demonstrate that information
-is transmitted more effectively exclusively through the
-original graph edges.
+This distinction motivates the inclusion of PairNorm alongside structural rewiring in the subsequent experiments, allowing
+the effects of normalization and structural interventions on long-range information propagation to be compared.
 
 \subsection{Experimental Approach}
 \label{sec:oversquashing-experimental-approach}
 
-The practical relevance of oversquashing depends on whether
-the learning task requires the information whose transmission
-is restricted.
+The practical relevance of oversquashing depends on whether the learning task requires the information whose transmission is restricted.
 
-Kormann et al.\ \cite{kormann2026position} question whether
-oversquashing constitutes a major practical limitation on
-commonly used graph-learning benchmarks. In particular,
-they argue that the distribution of task-relevant information
-may be sufficiently local or may permit a decomposition
-that reduces the need for jointly processing large receptive
-fields.
+Kormann et al.\ \cite{kormann2026position} question whether oversquashing represents a significant practical limitation on commonly used graph-learning benchmarks. They argue that task-relevant information may be sufficiently localized or structured in a way that allows the task to be decomposed, reducing the need to process information from large receptive fields jointly.
 
-Arnaiz-Rodriguez and Errica
-\cite{arnaiz2026demystifying} similarly emphasize the need
-to distinguish between structural properties, computational
-bottlenecks, sensitivity, and the requirements of the
-learning task.
+Arnaiz-Rodriguez and Errica \cite{arnaiz2026demystifying} similarly emphasize the need to distinguish between structural properties, computational
+bottlenecks, sensitivity, and the requirements of the learning task.
 
-The empirical analysis in this thesis therefore consists
-of three complementary investigations.
+The empirical analysis in this thesis therefore consists of three complementary investigations.
 
-The first investigation uses a controlled synthetic
-benchmark in which the classification task explicitly
-depends on information originating from a designated
-source node. Source-target distance and structural
-bottleneck width are varied systematically.
+The first investigation uses a controlled synthetic benchmark in which the classification task explicitly
+depends on information originating from a designated source node. Source-target distance and structural bottleneck width are varied systematically.
 
-The second investigation examines the sensitivity of the
-target predictions to the relevant source features.
-Finite-difference interventions and Jacobian-based
-diagnostics are compared to investigate whether the model
-responds preferentially to the source containing the
-information required for the prediction.
+The second investigation focuses on how sensitive the target predictions are to task-relevant source features. Finite-difference interventions and Jacobian-based diagnostics are used to examine whether the model responds more strongly to the source node containing the information needed for the prediction.
 
-The third investigation examines targeted structural
-interventions on natural real-world graphs. The effects
-of strengthening a predefined bottleneck cut are compared
-with those of a degree-matched random intervention across
-different edge-addition budgets.
+The third investigation examines targeted structural interventions on natural real-world graphs. The effects of strengthening a predefined bottleneck cut are compared with those of a degree-matched random intervention across different edge-addition budgets.
 
-Together, these investigations comprise 1,860 training
-runs and provide complementary evidence for answering RQ3.
+Together, these investigations comprise 1,860 training runs and provide complementary evidence for answering RQ3.
+
+% ============================================================
+% 12 Controlled Long-Range Bottleneck Benchmark
+% ============================================================
+
+\section{Controlled Long-Range Bottleneck Benchmark}
+\label{sec:controlled-longrange}
+
+The theoretical discussion in the previous section established that increasing the receptive field of a graph neural network
+does not necessarily ensure that task-relevant information is preserved during message passing. However, investigating
+this problem on real-world node-classification datasets is difficult because it is generally unknown which distant nodes contain information required for a particular prediction.
+
+The following experiment addresses this limitation through a controlled synthetic benchmark in which the information required for classifying a target node is explicitly assigned to a corresponding source node. By systematically varying the distance between these nodes and the structural bottleneck
+through which their information must pass, the experiment examines under which conditions GraphSAGE struggles to solve
+a long-range learning task. Furthermore, PairNorm and structural rewiring are compared to investigate whether the observed difficulties necessarily require a structural intervention.
+
+\subsection{Graph Construction and Learning Task}
+\label{sec:longrange-construction}
+
+The synthetic graph is constructed so that the distance over which information must travel and the number of source signals sharing a communication channel can be controlled separately.
+
+Each graph contains 32 source nodes, 32 corresponding target nodes, and a set of intermediate nodes organized into
+communication channels. The two investigated structural parameters are the source-target distance $d\in\{2,4,6,8,10\}$ and the bottleneck width $B\in\{1,2,4,8\}$.
+
+For a given combination of these parameters, the graph contains $d-1$ intermediate layers with $B$ channel nodes in each layer. The source-target pairs are randomly assigned to the available channels while ensuring that each channel contains the same number of pairs.
+
+Directed edges connect each source node to the first intermediate node of its assigned channel. The intermediate
+nodes belonging to the same channel are connected successively, and the final intermediate node is connected to the
+corresponding target nodes. Consequently, the directed shortest-path distance between a source and its corresponding target is exactly $d$.
+
+The bottleneck width determines how many source signals must be processed through the same intermediate node representations.
+For $B=1$, all 32 source-target pairs share a single communication channel. Increasing the width to two, four, or eight reduces
+the number of pairs sharing each channel to 16, eight, or four, respectively.
+
+This construction is important because increasing the bottleneck width reduces the number of competing source signals without shortening the distance between a source and its target. Unlike increasing the hidden dimension of
+the network, increasing $B$ therefore distributes information across separate structural channels rather than enlarging the representation available at an individual node.
+
+The learning task is defined by assigning each source node $s_i$ an independently sampled binary value $b_i\in\{0,1\}$, with both values being equally probable. The classification label of its corresponding target node $t_i$ is defined as $y_{t_i}=b_i$.
+
+Each node receives a 68-dimensional input feature vector. The first 32 components are reserved for source-specific signals, with source node $s_i$ storing its signed binary value $2b_i-1$ in component $i$. The following 32 components identify the corresponding target nodes, such that target
+node $t_i$ has a value of one in component $32+i$.
+
+Component 65 additionally stores the signed binary value of each source in a shared signal coordinate. The final three components identify the structural role of a node, distinguishing source nodes, intermediate channel nodes, and target nodes. All remaining feature entries are zero.
+
+The target features therefore identify which source contains the relevant information but do not reveal its binary value.
+Similarly, the intermediate nodes initially contain no source-signal information. To classify a target correctly, the model must recover the signal associated with the corresponding source.
+
+For each graph seed, separate training, validation, and test graph samples are generated. These samples retain the same
+channel assignment and topology within a structural condition, but contain independently sampled binary source signals.
+The model must therefore learn to recover the relevant source information across different feature realizations rather than memorize a fixed label for each target identity.
+
+Another important aspect of the construction concerns the distinction between oversquashing and under-reaching introduced in Section~\ref{sec:longrange-propagation}.
+
+The message-passing depth is set to $L=d$, ensuring that the baseline GraphSAGE model contains enough layers for
+information from the corresponding source to reach its target. Consequently, a failure to solve the task cannot immediately
+be explained by the source being outside the theoretical receptive field.
+
+However, increasing the source-target distance also increases network depth. Comparisons across distances therefore combine
+the effects of longer communication paths and additional message-passing operations. Comparisons across bottleneck
+widths, in contrast, hold both quantities constant and provide a more direct investigation of the controlled structural restriction.
+
+Having established a learning task with an explicit source-target dependency, the next step is to investigate whether the resulting communication difficulties can be reduced through structural rewiring or normalization.
+
+\subsection{Experimental Design}
+\label{sec:longrange-design}
+
+The experiment compares four model configurations based on the same underlying GraphSAGE architecture. These consist
+of an unmodified GraphSAGE baseline (GS), GraphSAGE with PairNorm (PN), GraphSAGE with structural rewiring (RW) and GraphSAGE with both PairNorm and rewiring (PN+RW).
+
+The unmodified baseline provides a reference for evaluating the difficulty of the task under the original communication structure. PairNorm is included because the preceding oversmoothing experiments demonstrated that normalization can substantially change the behavior of deep GraphSAGE
+models without modifying their graph connectivity.
+
+The structural rewiring intervention introduces one directed edge from each source node to its corresponding target node.
+This adds 32 edges without removing any original connections and reduces the shortest-path distance between every matched source-target pair to one. The network depth remains unchanged.
+
+Rewiring therefore provides a direct structural bypass of the original communication restriction. Comparing this intervention with PairNorm makes it possible to investigate whether predictive recovery requires such a bypass or whether modifying the intermediate representations is already
+sufficient. The combined configuration additionally examines whether the two interventions provide complementary predictive benefits.
+
+All four configurations consist of $L$ mean-aggregation GraphSAGE layers with a hidden dimension of 32, followed by a linear classifier that produces two output logits. Logits are raw prediction scores before their conversion into class probabilities.
+
+After each message-passing operation, the Rectified Linear Unit (ReLU) activation function
+$\mathrm{ReLU}(x)=\max(0,x)$ is applied element-wise to introduce nonlinearity. It sets negative values to zero while leaving nonnegative values unchanged \cite{nair2010rectified}.
+
+For the PairNorm configurations, normalization is applied before the activation function in every message-passing layer. The implementation follows the centering and root-mean-square scaling principle introduced in Section~\ref{sec:pairnorm-background} \cite{zhao2020pairnorm}. 
+
+The normalization statistics are calculated separately for each graph within a training batch. Since these
+statistics include all nodes of the respective graph, PairNorm can also introduce dependencies between nodes belonging to different communication channels. This property must be considered when interpreting predictive recovery under PairNorm. Although the graph topology remains unchanged, the computational dependencies between nodes are not necessarily restricted to the original message-passing pathways.
+
+The training configuration follows the evaluation principles introduced in Section~\ref{sec:evaluation-protocol}.
+Cross-entropy loss is computed exclusively over target nodes and the checkpoint with the highest validation accuracy is retained for predictive evaluation and sensitivity measurements. Training is stopped early if validation accuracy does not improve for 60 consecutive epochs.
+
+Table~\ref{tab:longrange-design} summarizes the complete
+experimental configuration.
+
+\begin{table}[htbp]
+\centering
+\caption{Experimental design of the controlled long-range
+bottleneck benchmark.}
+\label{tab:longrange-design}
+\small
+\begin{tabularx}{\linewidth}{lY}
+\toprule
+Factor & Setting \\
+\midrule
+Source / target nodes & 32 / 32 \\
+Input feature dimension & 68 \\
+Source-target distance $d$ & 2, 4, 6, 8, 10 \\
+Bottleneck width $B$ & 1, 2, 4, 8 \\
+Message-passing depth & $L=d$ \\
+Hidden dimension & 32 \\
+Model variants & GS, PN, RW, PN+RW \\
+Training / validation / test graphs & 192 / 48 / 96 \\
+Batch size & 32 graphs \\
+Optimizer & Adam \cite{kingma2015adam} \\
+Learning rate & 0.003 \\
+Weight decay / dropout & 0 / 0 \\
+Maximum training epochs & 400 \\
+Early-stopping patience & 60 epochs \\
+Graph seeds & 1, 2, 3, 4, 5 \\
+Initialization seeds & 11, 29, 47 \\
+Runs per condition & 15 \\
+\bottomrule
+\end{tabularx}
+
+\smallskip
+\parbox{\linewidth}{\footnotesize
+\textit{Note.} GS = GraphSAGE;
+PN = GraphSAGE+PairNorm;
+RW = rewired GraphSAGE;
+PN+RW = GraphSAGE with both interventions.
+}
+\end{table}
+
+The complete experimental grid comprises 1,200 training runs. Combining five graph seeds with three initialization
+seeds for each model and structural condition allows the observed behavior to be examined across different channel
+assignments, source-signal realizations, and model initializations.
+
+However, predictive performance alone does not reveal whether the model responds specifically to the source
+containing the information required for the prediction. The experiment therefore introduces an additional diagnostic that directly examines the influence of individual source features on the target output.
+
+\subsection{Source-Target Specificity}
+\label{sec:longrange-specificity}
+
+As discussed in Section~\ref{sec:oversquashing-sensitivity}, sensitivity provides an approach to investigating whether information originating from distant nodes influences a target representation. Since the relevant source is known for every target in the controlled benchmark, the influence
+of the corresponding source, referred to as the matched source, can be compared with that of a distractor source belonging to the same communication channel.
+
+Let $X$ denote the input feature matrix and $\mathbf{z}_t(X)$ the two output logits of target node $t$. To measure the
+influence of source node $s_i$, the sign of its source-specific feature coordinate is reversed, producing the modified input matrix $X^{[s_i]}$. For this experiment, the finite-difference influence is defined as
+
+\begin{equation}
+    I_{\mathrm{FD}}(t,s_i)
+    =
+    \frac{
+        \|\mathbf{z}_t(X^{[s_i]})
+        -\mathbf{z}_t(X)\|_2
+    }{2}.
+    \label{eq:finite-difference-influence}
+\end{equation}
+
+The denominator accounts for the magnitude of the feature change from $-1$ to $1$. Because the shared signal coordinate remains unchanged, the intervention specifically measures sensitivity to the source-specific feature rather than the effect of reversing the entire binary source signal.
+
+For each trained model, eight distinct targets are randomly selected from each of the first eight test graphs. For every
+target, the influence of its matched source and a randomly selected distractor from the same channel is measured.
+Both sources therefore share the original communication pathway toward the target.
+
+The influences are averaged separately across the 64 observations, and their relative magnitudes are summarized by the matched-source specificity,
+
+\begin{equation}
+    S=
+    \frac{\overline{I}_{\mathrm{match}}}
+    {\overline{I}_{\mathrm{match}}
+    +\overline{I}_{\mathrm{dist}}},
+    \label{eq:source-specificity}
+\end{equation}
+
+where $\overline{I}_{\mathrm{match}}$ and
+$\overline{I}_{\mathrm{dist}}$ denote the mean influence
+of the matched source and distractor, respectively.
+
+A specificity of 0.5 indicates equal measured mean influence, whereas values approaching one indicate a stronger relative response to the task-relevant source. Specificity is calculated separately for each training run before aggregation. All values included in the analysis are finite.
+
+However, specificity measures relative rather than absolute influence. A high value can occur even when both sources have little absolute influence on the target output. The diagnostic is therefore evaluated together with predictive accuracy.
+
+
+\subsection{Effects of Distance and Bottleneck Width}
+\label{sec:longrange-baseline-results}
+
+Before investigating the effects of normalization and structural rewiring, the baseline GraphSAGE results establish how the difficulty of the learning task changes with source-target distance and bottleneck width.
+
+Table~\ref{tab:longrange-accuracy-matrix} summarizes the predictive performance across the complete structural parameter grid.
+
+\begin{table}[htbp]
+\centering
+\caption{Mean GraphSAGE test accuracy (\%) across
+source-target distances and bottleneck widths. Each
+condition summarizes 15 training runs. Network depth
+equals the original source-target distance.}
+\label{tab:longrange-accuracy-matrix}
+\small
+\begin{tabular}{rrrrr}
+\toprule
+Distance $d$ & $B=1$ & $B=2$ & $B=4$ & $B=8$ \\
+\midrule
+2  & 76.59 & 92.72 & 97.22 & 89.82 \\
+4  & 60.15 & 65.37 & 69.46 & 82.35 \\
+6  & 57.55 & 60.00 & 68.57 & 83.35 \\
+8  & 56.88 & 60.12 & 65.44 & 70.04 \\
+10 & 57.03 & 60.00 & 65.39 & 73.32 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For a bottleneck width of one, increasing the source-target distance from two to six reduces accuracy from 76.59\%
+to 57.55\%. At distances of eight and ten, accuracy remains close to 57\%, only slightly above the expected chance level of 50\% for the binary classification task.
+
+Since the network depth equals the source-target distance, the corresponding source remains within the theoretical receptive field of the target. The observed degradation therefore cannot be explained by under-reaching alone.
+
+Increasing the bottleneck width produces a different pattern. At $d=4$, increasing $B$ from one to eight
+improves accuracy from 60.15\% to 82.35\%. At $d=6$, the corresponding improvement is even larger, reaching 25.80 percentage points. Similar improvements are observed at distances of eight and ten.
+
+These fixed-distance comparisons are particularly informative because increasing the bottleneck width reduces the number
+of source signals sharing each channel without changing network depth or source-target distance. The results
+suggest that distributing information across separate communication channels reduces the difficulty of recovering individual source signals.
+
+However, the relationship does not exhibit a consistently increasing trend across all conditions. At $d=2$, accuracy decreases
+from 97.22\% to 89.82\% when the width increases from four to eight. Reducing the number of competing sources
+therefore does not automatically improve predictive performance.
+
+Furthermore, increasing the source-target distance also increases network depth, while changing bottleneck width
+modifies other structural properties, including graph size and node degrees. The results support an association
+between structural restrictions and predictive degradation without establishing oversquashing as the sole explanation.
+
+The following analysis focuses on the conditions in which the baseline exhibits the strongest learning difficulties.
+
+
+\subsection{Predictive and Source-Specific Recovery}
+\label{sec:longrange-hard-regime}
+\label{sec:longrange-specificity-results}
+
+Based on the baseline results, the hard long-range regime is defined by $d\geq6$ and $B\leq2$, comprising six structural conditions. This regime provides a particularly suitable setting for investigating whether normalization or structural rewiring can recover predictive performance and improve sensitivity to the relevant source.
+
+For each model and structural condition, results are first averaged across the three initialization seeds and then across the six structural conditions within each graph seed. The reported means and standard deviations are calculated across the five resulting graph-seed-level means, representing 90 training runs per model variant.
+
+\begin{table}[htbp]
+\centering
+\caption{Predictive performance and matched-source specificity
+in the hard long-range regime ($d\geq6$, $B\leq2$).
+Values are means and standard deviations across five
+graph-seed-level means.}
+\label{tab:longrange-hard-results}
+\small
+\begin{tabular}{lrr}
+\toprule
+Variant & Test accuracy (\%) & Specificity \\
+\midrule
+GS    & $58.59\pm1.64$  & $0.5166\pm0.0304$ \\
+PN    & $97.56\pm0.53$  & $0.9438\pm0.0099$ \\
+RW    & $100.00\pm0.00$ & $0.9994\pm0.0009$ \\
+PN+RW & $99.99\pm0.03$  & $0.9579\pm0.0053$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+As shown in Table~\ref{tab:longrange-hard-results}, baseline GraphSAGE achieves only 58.59\% test accuracy, while its matched-source specificity remains close to 0.5. The poor predictive performance is therefore accompanied by a weak measured distinction between the task-relevant source and competing information transmitted through the same channel.
+
+Applying PairNorm increases accuracy to 97.56\%, corresponding to an improvement of 38.97 percentage points. At the
+same time, specificity increases to 0.9438, indicating that the predictive recovery is accompanied by a stronger relative response to the matched source.
+
+This result is particularly relevant because PairNorm neither adds graph edges nor reduces the original
+source-target distance. Nevertheless, its graph-level normalization statistics can introduce additional computational
+dependencies between nodes. The recovery therefore cannot be attributed exclusively to improved information
+transmission through the original graph edges.
+
+Structural rewiring produces an even stronger recovery, reaching 100.00\% accuracy and a specificity of 0.9994.
+By directly connecting each source to its corresponding target, the intervention provides a communication pathway
+that is not available to the distractor and bypasses the original shared channel. However, this modification changes
+both connectivity and shortest-path distance rather than isolating bottleneck width alone.
+
+Combining PairNorm with rewiring reaches 99.99\% accuracy, but specificity decreases to 0.9579 compared with rewiring
+alone. The absence of further predictive improvement is partly explained by the limited improvement possible when
+the individual interventions already achieve near-perfect accuracy. Moreover, the difference in specificity demonstrates
+that almost identical predictive performance can be achieved with different relative source-target sensitivities.
+
+Taken together, the results provide evidence that the difficult baseline conditions involve limitations in
+recovering task-relevant source information. Both structural rewiring and PairNorm substantially improve predictive
+performance and source-specific influence, although their success does not necessarily arise from the same mechanism.
+
+Since these findings depend on a particular finite modification of the source features, the following experiment investigates
+whether Jacobian-based sensitivity measurements support the same interpretation.
+
+% ============================================================
+% 13 Direct Source-Target Sensitivity
+% ============================================================
+
+\section{Direct Source-Target Sensitivity}
+\label{sec:direct-source-target-sensitivity}
+
+The preceding experiment demonstrated that predictive recovery in the controlled long-range benchmark is accompanied by increased matched-source specificity. However, the interpretation of this relationship depends partly on the diagnostic used to measure source-target influence.
+
+To investigate whether the observed behavior is also present when sensitivity is measured locally through derivatives, the following experiment compares the finite-difference diagnostic with two Jacobian-based measurements. This additionally allows sensitivity to task-relevant features to be distinguished from overall sensitivity to a source node.
+
+
+\subsection{Experimental Design and Sensitivity Diagnostics}
+\label{sec:direct-sensitivity-design}
+
+Rather than repeating the complete structural parameter grid, the experiment focuses on four representative conditions,
+
+\[
+    (d,B)\in\{(2,1),(2,8),(8,1),(8,8)\}.
+\]
+
+These conditions combine short and long source-target distances with the smallest and largest bottleneck widths.
+
+The graph construction, model architectures, training hyperparameters, and seeds remain unchanged compared with
+Section~\ref{sec:longrange-design}. Evaluating the four model variants with five graph seeds and three initialization
+seeds produces 240 additional training runs.
+
+For each validation-selected checkpoint, the finite-difference diagnostic introduced in Equation~\eqref{eq:finite-difference-influence}
+is compared with two Jacobian-based diagnostics. Following the sensitivity formulation of Topping et al.\ \cite{topping2022oversquashing}, introduced in Equation~\eqref{eq:oversquashing-jacobian}, the Jacobian is computed with respect to the target logits rather than the hidden target representations.
+
+\paragraph{Signal-coordinate Jacobian.}
+\label{sec:signal-coordinate-jacobian}
+
+The first diagnostic measures sensitivity with respect to the same source-specific coordinate modified by the finite-difference intervention,
+
+\[
+    I_{\mathrm{sig}}(t,s_i)
+    =
+    \left\|
+        \frac{\partial\mathbf{z}_t}
+             {\partial x_{s_i,i}}
+    \right\|_2,
+\]
+
+where $x_{s_i,i}$ denotes the source-specific input feature of node $s_i$. Unlike the finite-difference diagnostic, the Jacobian measures the local response of the target logits at the original input. Since the network contains nonlinear operations, the two measurements need not produce identical results.
+
+\paragraph{Full-source Jacobian.}
+\label{sec:frobenius-jacobian}
+
+The second diagnostic considers the complete 68-dimensional feature vector of the source node. Its influence is summarized by the Frobenius norm,
+
+\[
+    I_{\mathrm{Full}}(t,s_i)
+    =
+    \left\|
+        \frac{\partial\mathbf{z}_t}
+             {\partial\mathbf{x}_{s_i}}
+    \right\|_F.
+\]
+
+The Frobenius norm is the square root of the sum of the squared matrix entries \cite{golub2013matrix}. In this context, it combines the partial derivatives of both target logits with respect to all 68 source-feature coordinates into a single sensitivity value, regardless of whether the individual coordinates encode task-relevant information.
+
+Both Jacobian-based diagnostics are calculated through automatic differentiation using the same test graphs, targets, and distractors as the finite-difference diagnostic. For each measurement, matched-source and distractor influences are averaged separately, and specificity is calculated according to Equation~\eqref{eq:source-specificity}.
+
+Consequently, all three diagnostics use the same definition of specificity but differ in how the underlying influence is measured.
+
+\subsection{Agreement Between Sensitivity Diagnostics}
+\label{sec:sensitivity-agreement}
+
+Since the finite-difference and signal-coordinate Jacobian diagnostics examine the same input feature, their agreement provides insight into whether the previously observed source-specific behavior is also reflected in local derivatives.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.65\linewidth]
+{figures/test16_fd_vs_signal_jacobian.pdf}
+\caption{Agreement between finite-difference and
+signal-coordinate Jacobian specificity across 16
+condition-level means. The dashed diagonal indicates
+equality between the measurements.}
+\label{fig:fd-jacobian-agreement}
+\end{figure}
+
+Figure~\ref{fig:fd-jacobian-agreement} reveals a strong
+positive relationship between the two measurements, with
+a Pearson correlation of $r=0.9786$ and a Spearman rank
+correlation of $\rho=0.9658$.
+
+While Pearson correlation measures the strength of a linear relationship between the diagnostic values,
+Spearman correlation measures the strength of their monotonic relationship based on their ranks.
+
+Both diagnostics therefore identify similar relationships across the investigated conditions, supporting the
+interpretation of finite-difference specificity as a measure of relative source-target influence in the controlled benchmark.
+
+However, the measurements do not always coincide. Several PairNorm configurations exhibit higher finite-difference specificity than signal-coordinate
+Jacobian specificity. Such differences can arise because the finite-difference intervention evaluates the response across a finite input change, whereas the Jacobian characterizes the local response at the original input.
+
+Furthermore, the correlations are calculated across 16 condition-level means, each summarizing 15 training runs, rather than across 240 independent observations. They therefore provide descriptive evidence of agreement within the investigated benchmark, without establishing that the diagnostics are generally interchangeable.
+
+\subsection{Sensitivity and Predictive Performance}
+\label{sec:sensitivity-structural-results}
+\label{sec:sensitivity-performance}
+
+Although the two diagnostics exhibit strong agreement, this relationship does not establish whether increasing specificity consistently corresponds to improved classification. To investigate this question, Table~\ref{tab:direct-sensitivity-results} compares predictive accuracy with all three sensitivity diagnostics across the selected structural conditions.
+
+\begin{table}[htbp]
+\centering
+\caption{Predictive performance and direct source-target
+specificity across the selected structural conditions.
+Each row summarizes 15 training runs.}
+\label{tab:direct-sensitivity-results}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rrlrrrr}
+\toprule
+$d$ & $B$ & Variant & Acc. (\%) & FD & Signal-Jac & Full-Jac \\
+\midrule
+2 & 1 & GS    & 76.40  & 0.8137 & 0.8081 & 0.5000 \\
+2 & 1 & PN    & 96.18  & 0.9019 & 0.8257 & 0.4983 \\
+2 & 1 & RW    & 100.00 & 0.9883 & 0.9855 & 0.9860 \\
+2 & 1 & PN+RW & 100.00 & 0.9750 & 0.9543 & 0.9658 \\
+\midrule
+2 & 8 & GS    & 89.88  & 0.6635 & 0.6048 & 0.5000 \\
+2 & 8 & PN    & 99.94  & 0.7920 & 0.7527 & 0.5002 \\
+2 & 8 & RW    & 100.00 & 0.9240 & 0.9049 & 0.9035 \\
+2 & 8 & PN+RW & 100.00 & 0.9190 & 0.8935 & 0.8914 \\
+\midrule
+8 & 1 & GS    & 56.67  & 0.5045 & 0.5013 & 0.5000 \\
+8 & 1 & PN    & 97.09  & 0.9425 & 0.8610 & 0.5095 \\
+8 & 1 & RW    & 100.00 & 0.9998 & 0.9992 & 0.9994 \\
+8 & 1 & PN+RW & 99.98  & 0.9586 & 0.9561 & 0.9578 \\
+\midrule
+8 & 8 & GS    & 72.68  & 0.5239 & 0.5057 & 0.5000 \\
+8 & 8 & PN    & 99.49  & 0.8447 & 0.7501 & 0.5003 \\
+8 & 8 & RW    & 100.00 & 0.9956 & 0.9831 & 0.9870 \\
+8 & 8 & PN+RW & 100.00 & 0.9303 & 0.9406 & 0.9330 \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\parbox{\linewidth}{\footnotesize
+\textit{Note.} $d$ = source-target distance;
+$B$ = bottleneck width; Acc. = test accuracy;
+FD = finite-difference specificity;
+Signal-Jac = signal-coordinate Jacobian specificity;
+Full-Jac = full-source Jacobian specificity.
+}
+\end{table}
+
+For baseline GraphSAGE at $B=1$, increasing the
+source-target distance from two to eight reduces accuracy
+from 76.40\% to 56.67\%. At the same time, finite-difference
+specificity decreases from 0.8137 to 0.5045, while
+signal-coordinate Jacobian specificity decreases from
+0.8081 to 0.5013.
+
+Thus, both diagnostics identify a loss of relative
+source-specific influence in the difficult long-range
+condition. However, as in the preceding experiment,
+distance and network depth increase simultaneously.
+
+PairNorm substantially changes this behavior. At $d=8$
+and $B=1$, accuracy increases to 97.09\%, accompanied
+by finite-difference and signal-coordinate Jacobian
+specificities of 0.9425 and 0.8610, respectively.
+Structural rewiring produces an even stronger recovery,
+reaching 100.00\% accuracy and specificity values close
+to one.
+
+These results reproduce the relationship observed in
+Section~\ref{sec:controlled-longrange}, where predictive
+recovery under both interventions is accompanied by
+increased sensitivity to the task-relevant source.
+
+Nevertheless, increasing the bottleneck width reveals
+important counterexamples. At $d=8$, widening the
+bottleneck from one to eight improves baseline GraphSAGE
+accuracy from 56.67\% to 72.68\%, while signal-coordinate
+Jacobian specificity remains close to 0.5.
+
+At $d=2$, the discrepancy is even more pronounced:
+increasing the bottleneck width improves GraphSAGE
+accuracy from 76.40\% to 89.88\%, although both
+finite-difference and signal-coordinate Jacobian
+specificity decrease.
+
+The PairNorm configurations exhibit a similar pattern.
+At $d=8$, increasing the bottleneck width improves
+accuracy from 97.09\% to 99.49\%, while the corresponding
+specificity values decrease from 0.9425 to 0.8447 and
+from 0.8610 to 0.7501.
+
+These counterexamples demonstrate that improved predictive
+performance does not necessarily require higher
+matched-source specificity. Since specificity measures
+relative influence, a decrease may arise from increased
+distractor influence without necessarily indicating a
+reduction in the absolute influence of the relevant
+source. Furthermore, changes in the output logits do
+not directly determine whether the classification decision
+becomes more accurate.
+
+The full-source Jacobian provides an additional
+qualification. Across the non-rewired configurations,
+full-source specificity remains approximately 0.5, even
+when PairNorm achieves nearly perfect accuracy. For
+example, at $d=8$ and $B=1$, PairNorm reaches
+signal-coordinate Jacobian specificity of 0.8610 but
+full-source specificity of only 0.5095.
+
+A possible explanation lies in the shared communication
+structure of the benchmark. Without rewiring, matched
+sources and distractors contribute to the same initial
+aggregation operation. Their complete feature vectors
+can therefore exhibit similar overall influence, even
+when the derivatives associated with their respective
+source-specific coordinates differ.
+
+Structural rewiring introduces a direct connection between
+the matched source and its target, creating an asymmetry
+that is also reflected in the substantially higher
+full-source specificity.
+
+The results therefore do not imply that the Frobenius
+norm is generally unsuitable for measuring source-target
+sensitivity. Instead, they demonstrate that overall
+sensitivity to a node is not necessarily equivalent to
+sensitivity to the particular information required for
+the learning task.
+
+This distinction parallels the findings of the preceding
+oversmoothing experiments, where preserving representation
+diversity did not consistently improve predictive
+performance. In both cases, the interpretation of a
+diagnostic depends on its relationship to task-relevant
+information.
+
+The remaining investigation examines whether strengthening
+structural bottlenecks also improves predictive performance
+on natural real-world graphs, where the relevant
+source-target dependencies are not explicitly known.
+
+% ============================================================
+% 14 Real-World Structural Intervention and Budget Robustness
+% ============================================================
+
+\section{Real-World Structural Intervention and Budget Robustness}
+\label{sec:realworld-structural-intervention}
+
+The controlled long-range experiments demonstrated that
+structural rewiring can substantially improve predictive
+performance when the learning task explicitly requires
+information originating from distant source nodes.
+
+However, the existence of a structural bottleneck on a
+natural graph does not necessarily imply that the
+information transmitted across it is required for
+successful classification. The following experiment
+therefore investigates whether strengthening a predefined
+structural bottleneck provides predictive benefits on
+real-world datasets.
+
+To distinguish the effect of deliberately strengthening
+the bottleneck from the general effect of adding graph
+edges, targeted rewiring is compared with a degree-matched
+random intervention across different edge-addition budgets.
+
+
+\subsection{Dataset Selection and Structural Intervention}
+\label{sec:rewiring-datasets}
+\label{sec:structural-bottleneck-identification}
+\label{sec:degree-matched-rewiring}
+
+The experiment returns to PubMed and Roman-Empire,
+which exhibited substantially different responses to
+structural modifications and normalization in
+Section~\ref{sec:controlled-homophily}.
+
+Unlike the controlled-homophily experiments, the present
+investigation uses their natural graph topologies. The
+training, validation, and test masks are transferred from
+the corresponding low-label experiments at $h=0.1$,
+while the original node features, labels, and graph
+connectivity are retained.
+
+A structural bottleneck is identified using the conductance
+of a graph partition \cite{topping2022oversquashing}.
+For a nonempty proper subset $S\subset V$, cut conductance
+is defined as
+
+\begin{equation}
+    \phi_G(S)
+    =
+    \frac{|\partial_G S|}
+    {\min\{
+        \operatorname{vol}_G(S),
+        \operatorname{vol}_G(V\setminus S)
+    \}}.
+    \label{eq:fixed-cut-conductance}
+\end{equation}
+
+Here, $\partial_G S$ denotes the edges connecting
+$S$ to its complement, while $\operatorname{vol}_G(S)$
+denotes the sum of the degrees of the nodes in $S$.
+A low conductance indicates relatively weak connectivity
+between the two graph regions.
+
+The bottleneck is identified through a spectral sweep
+based on the normalized graph Laplacian
+$\mathcal{L}=I-D^{-1/2}AD^{-1/2}$, where $A$ denotes
+the adjacency matrix and $D$ the degree matrix
+\cite{vonluxburg2007spectral}.
+
+The nodes are ordered according to the components of
+the Fiedler vector, corresponding to the second-smallest
+eigenvalue of the normalized Laplacian. This vector is
+approximated using the LOBPCG eigensolver.
+
+Candidate partitions are obtained by dividing the node
+ordering at different positions, requiring each side
+to contain at least approximately 5\% of the graph's
+nodes and sufficiently many nodes for the intended
+edge-addition budget. The admissible partition with
+the lowest conductance is selected and held fixed
+across the original and modified graphs.
+
+This procedure identifies a low-conductance spectral
+partition without guaranteeing a globally optimal cut.
+Keeping the partition fixed ensures that the structural
+measurements describe changes in connectivity across
+the same graph regions.
+
+For an edge-addition budget of $K$ edges, the targeted
+intervention selects the $K$ nodes with the smallest
+Fiedler-vector components on one side and the $K$ nodes
+with the largest components on the other side. The
+selected nodes are connected through a randomized
+one-to-one matching across the cut.
+
+The degree-matched random control uses exactly the same
+endpoints but pairs them randomly without requiring
+the connections to cross the partition. Existing edges,
+duplicate edges, and self-loops are excluded, and a
+random matching identical to the targeted matching is
+rejected.
+
+Both interventions retain all original graph connections
+and use every selected endpoint exactly once. Consequently,
+the number of additional edges and the additional
+degree of each individual node are identical between
+the targeted and random configurations.
+
+Since the volumes of the two graph regions are therefore
+identical under both interventions, differences in
+fixed-cut conductance arise from the arrangement of
+the additional edges. Neither node features nor class
+labels are used to identify the bottleneck or construct
+these connections.
+
+Having established a degree-matched structural comparison,
+the next step is to investigate whether the predictive
+consequences depend on the strength of the intervention.
+
+
+\subsection{Intervention Budgets and Training Configuration}
+\label{sec:rewiring-budget-design}
+
+Three edge-addition budgets of 0.5\%, 1\%, and 2\%
+of the original undirected edge count are evaluated.
+These correspond to 222, 443, and 886 additional edges
+on PubMed, and 165, 329, and 659 edges on Roman-Empire.
+
+Considering multiple budgets allows the analysis to
+investigate whether an observed predictive advantage
+or disadvantage is specific to one intervention strength.
+
+Both GraphSAGE and GraphSAGE+PairNorm are evaluated
+with eight message-passing layers and 128 hidden
+dimensions. The first seven layers produce hidden
+representations, while the final layer produces the
+class logits. PairNorm is applied before ReLU activation
+and dropout in the hidden layers.
+
+Unlike the root-mean-square scaling used in the synthetic
+benchmark, the real-world PairNorm implementation uses
+centering followed by scaling with the mean of the
+individual stabilized Euclidean norms. Consequently,
+the two implementations are not mathematically identical,
+and their effects are interpreted within their respective
+experimental settings.
+
+Training follows the low-label protocol with 5\%
+training, 10\% validation, and 85\% test nodes.
+All configurations are trained for 2400 epochs using
+full-graph optimization with Adam \cite{kingma2015adam},
+cross-entropy loss, weight decay of 0.0005, and dropout
+of 0.5.
+
+The learning rate is 0.001 for baseline GraphSAGE
+on PubMed, 0.01 for baseline GraphSAGE on Roman-Empire,
+and 0.03 for both PairNorm configurations. These values
+remain unchanged across structural conditions and budgets
+within each dataset and model. Comparisons between
+targeted and random rewiring therefore use identical
+training hyperparameters, whereas comparisons between
+GraphSAGE and GraphSAGE+PairNorm do not isolate
+normalization at an identical learning rate.
+
+Five replicate seeds (1--5) are combined with three
+initialization seeds (11, 29, and 47). Including the
+original-topology baselines, which are shared across
+all budgets, the experiment comprises 420 training runs.
+
+Test accuracy is evaluated at the validation-selected
+checkpoint. Initialization results are averaged within
+each replicate seed, resulting in five paired observations
+per condition. These observations represent different
+split and intervention realizations on the same natural
+base graph rather than independent natural graph instances.
+
+
+\subsection{Structural and Predictive Results}
+\label{sec:rewiring-structural-results}
+\label{sec:rewiring-predictive-results}
+
+Before investigating predictive performance, it is
+necessary to verify whether targeted rewiring actually
+strengthens connectivity across the selected bottleneck
+more effectively than the degree-matched random control.
+Otherwise, similar predictive results could simply reflect
+the absence of a meaningful structural difference.
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}{0.49\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]
+    {figures/test15_fixed_cut_conductance_pubmed.pdf}
+\end{minipage}
+\hfill
+\begin{minipage}{0.49\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]
+    {figures/test15_fixed_cut_conductance_roman_empire.pdf}
+\end{minipage}
+\caption{Fixed-cut conductance on PubMed and Roman-Empire
+across edge-addition budgets. Higher values indicate
+stronger connectivity across the predefined partition.}
+\label{fig:rewiring-conductance}
+\end{figure}
+
+As shown in Figure~\ref{fig:rewiring-conductance},
+the targeted intervention consistently increases fixed-cut
+conductance more strongly than random rewiring on
+both datasets.
+
+On PubMed, conductance increases from approximately
+0.03147 on the original graph to 0.03810, 0.04461,
+and 0.05741 under the three targeted intervention
+budgets.
+
+Roman-Empire exhibits a substantially lower original
+conductance of approximately 0.00085. Targeted rewiring
+increases this value to 0.00666, 0.01237, and 0.02367,
+respectively. The relative structural improvement is
+therefore particularly pronounced on Roman-Empire,
+although its absolute conductance remains below that
+of PubMed.
+
+The random interventions also improve conductance because
+some additional connections cross the predefined partition.
+Nevertheless, their structural effects remain consistently
+below those of the targeted interventions.
+
+The intended structural manipulation is therefore
+successful. However, whether this additional connectivity
+provides information useful for classification remains
+an empirical question.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]
+{figures/test15_accuracy_budgets_combined.pdf}
+\caption{Test accuracy on PubMed and Roman-Empire across
+edge-addition budgets. Dashed horizontal lines indicate
+the original-topology baselines. Error bars represent
+standard deviations across five replicate-level means
+after averaging the three initialization seeds.}
+\label{fig:rewiring-accuracy-budgets}
+\end{figure}
+
+Figure~\ref{fig:rewiring-accuracy-budgets} reveals that
+the predictive results do not follow the consistent
+pattern observed in the conductance measurements.
+
+On PubMed, predictive differences remain comparatively
+small across all investigated graph conditions. At the
+1\% budget, baseline GraphSAGE achieves 81.57\% accuracy
+on the original graph, 81.77\% under random rewiring,
+and 81.67\% under targeted rewiring.
+
+Although targeted rewiring slightly improves performance
+relative to the original graph, the random control
+produces a larger improvement despite strengthening the
+selected bottleneck less effectively. The observed
+predictive improvement therefore cannot be attributed
+specifically to the targeted arrangement of the additional
+connections.
+
+The PairNorm configurations exhibit similarly small
+differences, reaching 82.85\%, 82.73\%, and 82.87\%
+on the original, random, and targeted graphs,
+respectively, at the same budget.
+
+Roman-Empire exhibits greater predictive variability,
+particularly for baseline GraphSAGE. At the 1\% budget,
+accuracy changes from 52.56\% on the original graph
+to 53.07\% under random rewiring and 51.75\% under
+targeted rewiring.
+
+This result is particularly informative because Roman-Empire
+exhibits a substantial relative improvement in fixed-cut
+conductance, yet the targeted intervention performs worse
+than both reference conditions.
+
+With PairNorm, the corresponding accuracies are 60.54\%,
+60.49\%, and 60.31\%. Although the normalized models
+achieve higher absolute accuracy, targeted rewiring does
+not provide an additional predictive benefit in this
+condition. The different learning rates must also be
+considered when comparing the normalized and unnormalized
+models.
+
+Across the remaining budgets, the predictive response
+continues to vary between datasets and model configurations.
+To assess whether these differences reveal a consistent
+advantage for targeted rewiring, the following comparison
+directly exploits the paired experimental design.
+
+
+\subsection{Paired Comparison and Interpretation}
+\label{sec:rewiring-paired-comparison}
+\label{sec:rewiring-interpretation}
+
+For each replicate seed, the paired predictive effect
+is calculated as the targeted test accuracy minus the
+random test accuracy after averaging the three initialization
+seeds. Positive differences therefore indicate a predictive
+advantage for targeted rewiring.
+
+The five paired differences are summarized using their
+mean, a 95\% Student-t confidence interval, and an exact
+two-sided sign-flip test under the assumption of sign
+symmetry.
+
+With only five paired observations, the smallest possible
+two-sided p-value is 0.0625. The statistical interpretation
+therefore focuses primarily on the magnitude, direction,
+and uncertainty of the observed effects rather than
+statistical significance alone.
+
+\begin{table}[htbp]
+\centering
+\caption{Paired targeted-minus-random test-accuracy effects
+across datasets, models, and intervention budgets.}
+\label{tab:rewiring-paired-effects}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrcc}
+\toprule
+Model & Budget & Mean (pp) & 95\% CI & Pos./Neg. & Exact $p$ \\
+\midrule
+\multicolumn{6}{l}{\textbf{PubMed}} \\
+GS & 0.5\% & -0.3405 & $[-0.9935,0.3125]$ & 2/3 & 0.2500 \\
+GS & 1.0\% & -0.0991 & $[-0.3717,0.1735]$ & 1/4 & 0.3750 \\
+GS & 2.0\% & -0.0430 & $[-0.4526,0.3666]$ & 3/2 & 0.8750 \\
+\addlinespace
+PN & 0.5\% & -0.1360 & $[-0.4913,0.2192]$ & 2/3 & 0.3750 \\
+PN & 1.0\% & +0.1408 & $[-0.2270,0.5086]$ & 3/2 & 0.3750 \\
+PN & 2.0\% & -0.1567 & $[-0.4847,0.1712]$ & 1/4 & 0.3125 \\
+\midrule
+\multicolumn{6}{l}{\textbf{Roman-Empire}} \\
+GS & 0.5\% & -1.9900 & $[-5.1867,1.2067]$ & 1/4 & 0.1875 \\
+GS & 1.0\% & -1.3169 & $[-3.9400,1.3062]$ & 1/4 & 0.2500 \\
+GS & 2.0\% & +2.2575 & $[-1.0980,5.6131]$ & 3/2 & 0.2500 \\
+\addlinespace
+PN & 0.5\% & +0.0042 & $[-1.3741,1.3824]$ & 3/2 & 1.0000 \\
+PN & 1.0\% & -0.1748 & $[-0.5366,0.1871]$ & 2/3 & 0.2500 \\
+PN & 2.0\% & -0.0149 & $[-0.4358,0.4060]$ & 3/2 & 0.9375 \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\parbox{\linewidth}{\footnotesize
+\textit{Note.} Effects and confidence intervals are expressed
+in percentage points (pp). Pos./Neg. denotes the number of
+positive and negative replicate-level differences. All
+statistics are based on five paired replicate-level
+observations.
+}
+\end{table}
+
+Table~\ref{tab:rewiring-paired-effects} demonstrates that
+all mean targeted-minus-random differences on PubMed
+remain below 0.35 percentage points in absolute magnitude.
+Baseline GraphSAGE exhibits negative mean differences
+across all three budgets, while the direction of the
+PairNorm effects varies.
+
+Roman-Empire exhibits larger effects for baseline
+GraphSAGE. Targeted rewiring performs worse than random
+rewiring at the two smaller budgets, but the direction
+reverses at the 2\% budget, where a positive mean effect
+of 2.2575 percentage points is observed.
+
+Although this improvement may be practically relevant,
+its confidence interval extends from $-1.0980$ to
+$5.6131$ percentage points, and only three of the five
+paired replicates exhibit a positive difference.
+Consequently, the result does not establish a reliable
+predictive advantage at the largest budget.
+
+The Roman-Empire PairNorm configurations exhibit much
+smaller mean differences, ranging from approximately
+$-0.175$ to $+0.004$ percentage points. Across all
+twelve comparisons, the confidence intervals include
+zero. However, the limited number of paired observations
+prevents a conclusion that the interventions are
+predictively equivalent.
+
+The results therefore establish a distinction between
+structural improvement and predictive improvement.
+Although targeted rewiring consistently strengthens
+the selected bottleneck more effectively than random
+rewiring, it does not produce a corresponding consistent
+advantage in node-classification accuracy.
+
+A possible explanation concerns the relevance of the
+information transmitted across the selected partition.
+In the controlled synthetic benchmark, the source-target
+dependency is explicitly defined by the learning task.
+In contrast, the real-world bottlenecks are identified
+exclusively from graph connectivity, without determining
+whether information originating on one side of the
+partition is required for predictions on the other side.
+
+This interpretation is consistent with the task-dependent
+perspective on oversquashing emphasized by Kormann et
+al.\ \cite{kormann2026position} and Arnaiz-Rodriguez and
+Errica \cite{arnaiz2026demystifying}.
+
+Nevertheless, the results do not establish that the
+evaluated real-world tasks are predominantly local.
+The interventions also modify neighborhood composition
+and edge homophily, which decreases slightly on PubMed
+and changes only marginally on Roman-Empire. These
+additional structural effects may influence predictive
+performance and are not isolated by the experiment.
+
+The appropriate conclusion is therefore not that
+structural rewiring is generally ineffective, but that
+strengthening a predefined structural bottleneck alone
+is insufficient to guarantee improved classification.
+
+Together with the controlled long-range benchmark and
+the direct sensitivity analysis, these findings support
+a task-dependent interpretation of oversquashing.
+
+% ============================================================
+% 15 Oversquashing Synthesis
+% ============================================================
+
+\section{Oversquashing Synthesis}
+\label{sec:oversquashing-synthesis}
+
+The empirical oversquashing analysis was designed to
+answer RQ3: how do source-target distance and structural
+bottlenecks affect long-range information propagation,
+and how do normalization and structural interventions
+alter this behavior?
+
+Similar to the preceding oversmoothing analysis, the
+results support a conditional rather than a universal
+explanation of deep-GNN degradation.
+
+The controlled long-range benchmark demonstrates that
+structural restrictions can substantially influence
+predictive performance when the learning task explicitly
+requires information originating from distant nodes.
+Increasing bottleneck width generally improves performance
+at fixed distances and depths by reducing the number
+of source signals sharing a communication channel.
+Increasing source-target distance produces substantial
+degradation in narrow-bottleneck conditions, although
+its effect cannot be separated from the accompanying
+increase in network depth.
+
+In the hard long-range regime, baseline GraphSAGE
+exhibits both poor predictive performance and weak
+relative sensitivity to the task-relevant source.
+Structural rewiring almost completely recovers both
+quantities by providing a direct communication pathway
+between corresponding source and target nodes.
+
+However, PairNorm also produces substantial predictive
+recovery without modifying the graph topology. This
+demonstrates that structural rewiring is not necessary
+for successful learning in the investigated benchmark.
+Nevertheless, the additional computational dependencies
+introduced by graph-level normalization prevent an
+interpretation based exclusively on improved transmission
+through the original graph edges.
+
+The direct sensitivity analysis further supports these
+findings through the strong agreement between finite-difference
+and signal-coordinate Jacobian specificity. However,
+several counterexamples demonstrate that improved predictive
+performance does not necessarily require increasing
+specificity. The full-source Jacobian additionally
+highlights the importance of distinguishing overall
+sensitivity to a node from sensitivity to its task-relevant
+features.
+
+The real-world experiments provide an important qualification
+of the controlled findings. Although targeted rewiring
+consistently increases fixed-cut conductance more strongly
+than degree-matched random rewiring, this structural
+advantage does not produce a corresponding consistent
+improvement in predictive performance.
+
+The contrast between the synthetic and real-world results
+is consistent with the arguments of Kormann et al.\
+\cite{kormann2026position} and Arnaiz-Rodriguez and Errica
+\cite{arnaiz2026demystifying}, who emphasize the importance
+of distinguishing structural restrictions, computational
+bottlenecks, and the requirements of the learning task.
+
+RQ3 can therefore be answered as follows. Structural
+bottlenecks can substantially limit predictive performance
+when the learning task requires information from distant
+nodes. Both normalization and structural interventions
+can mitigate the associated difficulties, although they
+do not necessarily operate through the same mechanism.
+
+However, neither stronger structural connectivity nor
+increased source-target specificity alone guarantees
+improved predictive performance. The practical relevance
+of oversquashing depends on whether the restricted
+information is required for solving the learning task.
+
+Together with the preceding oversmoothing analysis,
+these findings support treating both phenomena as
+conditional explanations for deep-GNN degradation.
+This provides the basis for the subsequent discussion
+of RQ4, which considers oversmoothing and oversquashing
+alongside alternative explanations for depth-related
+performance degradation.
+
 
 % ============================================================
 % Bibliography

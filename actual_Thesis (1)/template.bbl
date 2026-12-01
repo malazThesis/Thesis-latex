@@ -36,6 +36,11 @@ Justin Gilmer, Samuel~S. Schoenholz, Patrick~F. Riley, Oriol Vinyals, and
   Learning}, volume~70 of {\em Proceedings of Machine Learning Research}, pages
   1263--1272. PMLR, 2017.
 
+\bibitem[GVL13]{golub2013matrix}
+Gene~H. Golub and Charles~F. Van~Loan.
+\newblock {\em Matrix Computations}.
+\newblock Johns Hopkins University Press, 4 edition, 2013.
+
 \bibitem[Hol79]{holm1979procedure}
 Sture Holm.
 \newblock A Simple Sequentially Rejective Multiple Test Procedure.
@@ -46,6 +51,11 @@ William~L. Hamilton, Rex Ying, and Jure Leskovec.
 \newblock Inductive Representation Learning on Large Graphs.
 \newblock In {\em Advances in Neural Information Processing Systems},
   volume~30, pages 1024--1034, 2017.
+
+\bibitem[KB15]{kingma2015adam}
+Diederik~P. Kingma and Jimmy Ba.
+\newblock Adam: A Method for Stochastic Optimization.
+\newblock In {\em International Conference on Learning Representations}, 2015.
 
 \bibitem[KDL26]{kormann2026position}
 Niklas Kormann, Benjamin Doerr, and Johannes~F. Lutzeyer.
@@ -74,6 +84,12 @@ Andreas Loukas.
 Sergei Maslov and Kim Sneppen.
 \newblock Specificity and Stability in Topology of Protein Networks.
 \newblock {\em Science}, 296(5569):910--913, 2002.
+
+\bibitem[NH10]{nair2010rectified}
+Vinod Nair and Geoffrey~E. Hinton.
+\newblock Rectified Linear Units Improve Restricted Boltzmann Machines.
+\newblock In {\em Proceedings of the 27th International Conference on Machine
+  Learning}, pages 807--814, 2010.
 
 \bibitem[OS20]{oono2020oversmoothing}
 Kenta Oono and Taiji Suzuki.
@@ -122,6 +138,11 @@ Jake Topping, Francesco Di~Giovanni, Benjamin~Paul Chamberlain, Xiaowen Dong,
   and Michael~M. Bronstein.
 \newblock Understanding Over-Squashing and Bottlenecks on Graphs via Curvature.
 \newblock In {\em International Conference on Learning Representations}, 2022.
+
+\bibitem[vL07]{vonluxburg2007spectral}
+Ulrike von Luxburg.
+\newblock A Tutorial on Spectral Clustering.
+\newblock {\em Statistics and Computing}, 17(4):395--416, 2007.
 
 \bibitem[XLT{\etalchar{+}}18]{xu2018jk}
 Keyulu Xu, Chengtao Li, Yonglong Tian, Tomohiro Sonobe, Ken-ichi Kawarabayashi,

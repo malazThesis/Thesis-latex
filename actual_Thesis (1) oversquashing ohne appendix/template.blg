@@ -1,0 +1,56 @@
+This is BibTeX, Version 0.99d (TeX Live 2025)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: template.aux
+The style file: lni.bst
+Database file #1: references.bib
+Repeated entry---line 182 of file references.bib
+ : @inproceedings{zhao2020pairnorm
+ :                                ,
+I'm skipping whatever remains of this entry
+Repeated entry---line 239 of file references.bib
+ : @inproceedings{deshpande2018csbm
+ :                                 ,
+I'm skipping whatever remains of this entry
+Warning--can't use both volume and number fields in li2018oversmoothing
+You've used 28 entries,
+            2541 wiz_defined-function locations,
+            702 strings with 9419 characters,
+and the built_in function-call counts, 12823 in all, are:
+= -- 1243
+> -- 687
+< -- 21
++ -- 248
+- -- 243
+* -- 919
+:= -- 2060
+add.period$ -- 88
+call.type$ -- 28
+change.case$ -- 172
+chr.to.int$ -- 28
+cite$ -- 29
+duplicate$ -- 536
+empty$ -- 942
+format.name$ -- 267
+if$ -- 2672
+int.to.chr$ -- 1
+int.to.str$ -- 0
+missing$ -- 27
+newline$ -- 144
+num.names$ -- 84
+pop$ -- 223
+preamble$ -- 1
+purify$ -- 228
+quote$ -- 0
+skip$ -- 444
+stack$ -- 0
+substring$ -- 588
+swap$ -- 141
+text.length$ -- 21
+text.prefix$ -- 3
+top$ -- 0
+type$ -- 224
+warning$ -- 1
+while$ -- 112
+width$ -- 33
+write$ -- 365
+(There were 2 error messages)

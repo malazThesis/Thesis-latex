@@ -220,12 +220,12 @@
 \@writefile{toc}{\contentsline {subsection}{\numberline {11.2}Structural and Computational Bottlenecks}{48}{}\protected@file@percent }
 \newlabel{sec:oversquashing-bottlenecks}{{11.2}{48}{}{subsection.11.2}{}}
 \citation{topping2022oversquashing}
-\citation{topping2022oversquashing}
 \@writefile{lof}{\contentsline {figure}{\numberline {15}{\ignorespaces Conceptual illustration of different graph structures and their available communication pathways between a source and a target node. The crossed-ring structure introduces connections between opposite nodes, while the clique connects every pair of distinct nodes. The illustration represents structural differences rather than empirical results.}}{49}{}\protected@file@percent }
 \newlabel{fig:oversquashing-graph-structure}{{15}{49}{}{figure.15}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {11.3}Sensitivity of Node Representations}{49}{}\protected@file@percent }
 \newlabel{sec:oversquashing-sensitivity}{{11.3}{49}{}{subsection.11.3}{}}
 \newlabel{eq:oversquashing-jacobian}{{18}{49}{}{equation.18}{}}
+\citation{topping2022oversquashing}
 \citation{digiovanni2023oversquashing}
 \citation{rusch2023oversmoothing}
 \@writefile{toc}{\contentsline {subsection}{\numberline {11.4}Distinction from Oversmoothing}{50}{}\protected@file@percent }
@@ -234,19 +234,95 @@
 \citation{arnaiz2026demystifying}
 \@writefile{toc}{\contentsline {subsection}{\numberline {11.5}Experimental Approach}{51}{}\protected@file@percent }
 \newlabel{sec:oversquashing-experimental-approach}{{11.5}{51}{}{subsection.11.5}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {12}Controlled Long-Range Bottleneck Benchmark}{51}{}\protected@file@percent }
+\newlabel{sec:controlled-longrange}{{12}{51}{}{section.12}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {12.1}Graph Construction and Learning Task}{52}{}\protected@file@percent }
+\newlabel{sec:longrange-construction}{{12.1}{52}{}{subsection.12.1}{}}
+\citation{nair2010rectified}
+\citation{zhao2020pairnorm}
+\@writefile{toc}{\contentsline {subsection}{\numberline {12.2}Experimental Design}{53}{}\protected@file@percent }
+\newlabel{sec:longrange-design}{{12.2}{53}{}{subsection.12.2}{}}
+\citation{kingma2015adam}
+\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces Experimental design of the controlled long-range bottleneck benchmark.}}{54}{}\protected@file@percent }
+\newlabel{tab:longrange-design}{{9}{54}{}{table.9}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {12.3}Source-Target Specificity}{54}{}\protected@file@percent }
+\newlabel{sec:longrange-specificity}{{12.3}{54}{}{subsection.12.3}{}}
+\newlabel{eq:finite-difference-influence}{{19}{54}{}{equation.19}{}}
+\newlabel{eq:source-specificity}{{20}{55}{}{equation.20}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {12.4}Effects of Distance and Bottleneck Width}{55}{}\protected@file@percent }
+\newlabel{sec:longrange-baseline-results}{{12.4}{55}{}{subsection.12.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces Mean GraphSAGE test accuracy (\%) across source-target distances and bottleneck widths. Each condition summarizes 15 training runs. Network depth equals the original source-target distance.}}{55}{}\protected@file@percent }
+\newlabel{tab:longrange-accuracy-matrix}{{10}{55}{}{table.10}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {12.5}Predictive and Source-Specific Recovery}{56}{}\protected@file@percent }
+\newlabel{sec:longrange-hard-regime}{{12.5}{56}{}{subsection.12.5}{}}
+\newlabel{sec:longrange-specificity-results}{{12.5}{56}{}{subsection.12.5}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {11}{\ignorespaces Predictive performance and matched-source specificity in the hard long-range regime ($d\geq 6$, $B\leq 2$). Values are means and standard deviations across five graph-seed-level means.}}{56}{}\protected@file@percent }
+\newlabel{tab:longrange-hard-results}{{11}{56}{}{table.11}{}}
+\citation{topping2022oversquashing}
+\@writefile{toc}{\contentsline {section}{\numberline {13}Direct Source-Target Sensitivity}{57}{}\protected@file@percent }
+\newlabel{sec:direct-source-target-sensitivity}{{13}{57}{}{section.13}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {13.1}Experimental Design and Sensitivity Diagnostics}{57}{}\protected@file@percent }
+\newlabel{sec:direct-sensitivity-design}{{13.1}{57}{}{subsection.13.1}{}}
+\citation{golub2013matrix}
+\newlabel{sec:signal-coordinate-jacobian}{{13.1}{58}{}{subsection.13.1}{}}
+\@writefile{toc}{\contentsline {paragraph}{Signal-coordinate Jacobian.}{58}{}\protected@file@percent }
+\newlabel{sec:frobenius-jacobian}{{13.1}{58}{}{subsection.13.1}{}}
+\@writefile{toc}{\contentsline {paragraph}{Full-source Jacobian.}{58}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {13.2}Agreement Between Sensitivity Diagnostics}{58}{}\protected@file@percent }
+\newlabel{sec:sensitivity-agreement}{{13.2}{58}{}{subsection.13.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {16}{\ignorespaces Agreement between finite-difference and signal-coordinate Jacobian specificity across 16 condition-level means. The dashed diagonal indicates equality between the measurements.}}{59}{}\protected@file@percent }
+\newlabel{fig:fd-jacobian-agreement}{{16}{59}{}{figure.16}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {13.3}Sensitivity and Predictive Performance}{59}{}\protected@file@percent }
+\newlabel{sec:sensitivity-structural-results}{{13.3}{59}{}{subsection.13.3}{}}
+\newlabel{sec:sensitivity-performance}{{13.3}{59}{}{subsection.13.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {12}{\ignorespaces Predictive performance and direct source-target specificity across the selected structural conditions. Each row summarizes 15 training runs.}}{60}{}\protected@file@percent }
+\newlabel{tab:direct-sensitivity-results}{{12}{60}{}{table.12}{}}
+\citation{topping2022oversquashing}
+\citation{vonluxburg2007spectral}
+\@writefile{toc}{\contentsline {section}{\numberline {14}Real-World Structural Intervention and Budget Robustness}{61}{}\protected@file@percent }
+\newlabel{sec:realworld-structural-intervention}{{14}{61}{}{section.14}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {14.1}Dataset Selection and Structural Intervention}{61}{}\protected@file@percent }
+\newlabel{sec:rewiring-datasets}{{14.1}{61}{}{subsection.14.1}{}}
+\newlabel{sec:structural-bottleneck-identification}{{14.1}{61}{}{subsection.14.1}{}}
+\newlabel{sec:degree-matched-rewiring}{{14.1}{61}{}{subsection.14.1}{}}
+\newlabel{eq:fixed-cut-conductance}{{21}{61}{}{equation.21}{}}
+\citation{kingma2015adam}
+\@writefile{toc}{\contentsline {subsection}{\numberline {14.2}Intervention Budgets and Training Configuration}{62}{}\protected@file@percent }
+\newlabel{sec:rewiring-budget-design}{{14.2}{62}{}{subsection.14.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {14.3}Structural and Predictive Results}{63}{}\protected@file@percent }
+\newlabel{sec:rewiring-structural-results}{{14.3}{63}{}{subsection.14.3}{}}
+\newlabel{sec:rewiring-predictive-results}{{14.3}{63}{}{subsection.14.3}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {17}{\ignorespaces Fixed-cut conductance on PubMed and Roman-Empire across edge-addition budgets. Higher values indicate stronger connectivity across the predefined partition.}}{63}{}\protected@file@percent }
+\newlabel{fig:rewiring-conductance}{{17}{63}{}{figure.17}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {18}{\ignorespaces Test accuracy on PubMed and Roman-Empire across edge-addition budgets. Dashed horizontal lines indicate the original-topology baselines. Error bars represent standard deviations across five replicate-level means after averaging the three initialization seeds.}}{64}{}\protected@file@percent }
+\newlabel{fig:rewiring-accuracy-budgets}{{18}{64}{}{figure.18}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {14.4}Paired Comparison and Interpretation}{65}{}\protected@file@percent }
+\newlabel{sec:rewiring-paired-comparison}{{14.4}{65}{}{subsection.14.4}{}}
+\newlabel{sec:rewiring-interpretation}{{14.4}{65}{}{subsection.14.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {13}{\ignorespaces Paired targeted-minus-random test-accuracy effects across datasets, models, and intervention budgets.}}{65}{}\protected@file@percent }
+\newlabel{tab:rewiring-paired-effects}{{13}{65}{}{table.13}{}}
+\citation{kormann2026position}
+\citation{arnaiz2026demystifying}
+\@writefile{toc}{\contentsline {section}{\numberline {15}Oversquashing Synthesis}{66}{}\protected@file@percent }
+\newlabel{sec:oversquashing-synthesis}{{15}{66}{}{section.15}{}}
+\citation{kormann2026position}
+\citation{arnaiz2026demystifying}
 \bibdata{references}
 \bibcite{arnaiz2026demystifying}{ARE26}
 \bibcite{alon2021bottleneck}{AY21}
 \bibcite{digiovanni2023oversquashing}{DGGB{$^{+}$}23}
 \bibcite{deshpande2018csbm}{DSMM18}
 \bibcite{gilmer2017mpnn}{GSR{$^{+}$}17}
+\bibcite{golub2013matrix}{GVL13}
 \bibcite{holm1979procedure}{Hol79}
 \bibcite{hamilton2017graphsage}{HYL17}
+\bibcite{kingma2015adam}{KB15}
 \bibcite{kormann2026position}{KDL26}
 \bibcite{lakens2013effectsizes}{Lak13}
 \bibcite{li2018oversmoothing}{LHW18}
 \bibcite{loukas2020depthwidth}{Lou20}
 \bibcite{maslov2002specificity}{MS02}
+\bibcite{nair2010rectified}{NH10}
 \bibcite{oono2020oversmoothing}{OS20}
 \bibcite{platonov2023critical}{PKD{$^{+}$}23}
 \bibcite{pei2020geomgcn}{PWC{$^{+}$}20}
@@ -255,9 +331,10 @@
 \bibcite{roy2007effective}{RV07}
 \bibcite{shchur2018pitfalls}{SMBG18}
 \bibcite{topping2022oversquashing}{TDGC{$^{+}$}22}
+\bibcite{vonluxburg2007spectral}{vL07}
 \bibcite{xu2018jk}{XLT{$^{+}$}18}
 \bibcite{yang2016planetoid}{YCS16}
 \bibcite{zhao2020pairnorm}{ZA20}
 \bibcite{zhang2026measuring}{ZDHT26}
 \bibcite{zhu2020heterophily}{ZYZ{$^{+}$}20}
-\gdef \@abspage@last{54}
+\gdef \@abspage@last{70}

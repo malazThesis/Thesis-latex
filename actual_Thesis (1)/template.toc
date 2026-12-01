@@ -41,3 +41,21 @@
 \contentsline {subsection}{\numberline {11.3}Sensitivity of Node Representations}{49}{}%
 \contentsline {subsection}{\numberline {11.4}Distinction from Oversmoothing}{50}{}%
 \contentsline {subsection}{\numberline {11.5}Experimental Approach}{51}{}%
+\contentsline {section}{\numberline {12}Controlled Long-Range Bottleneck Benchmark}{51}{}%
+\contentsline {subsection}{\numberline {12.1}Graph Construction and Learning Task}{52}{}%
+\contentsline {subsection}{\numberline {12.2}Experimental Design}{53}{}%
+\contentsline {subsection}{\numberline {12.3}Source-Target Specificity}{54}{}%
+\contentsline {subsection}{\numberline {12.4}Effects of Distance and Bottleneck Width}{55}{}%
+\contentsline {subsection}{\numberline {12.5}Predictive and Source-Specific Recovery}{56}{}%
+\contentsline {section}{\numberline {13}Direct Source-Target Sensitivity}{57}{}%
+\contentsline {subsection}{\numberline {13.1}Experimental Design and Sensitivity Diagnostics}{57}{}%
+\contentsline {paragraph}{Signal-coordinate Jacobian.}{58}{}%
+\contentsline {paragraph}{Full-source Jacobian.}{58}{}%
+\contentsline {subsection}{\numberline {13.2}Agreement Between Sensitivity Diagnostics}{58}{}%
+\contentsline {subsection}{\numberline {13.3}Sensitivity and Predictive Performance}{59}{}%
+\contentsline {section}{\numberline {14}Real-World Structural Intervention and Budget Robustness}{61}{}%
+\contentsline {subsection}{\numberline {14.1}Dataset Selection and Structural Intervention}{61}{}%
+\contentsline {subsection}{\numberline {14.2}Intervention Budgets and Training Configuration}{62}{}%
+\contentsline {subsection}{\numberline {14.3}Structural and Predictive Results}{63}{}%
+\contentsline {subsection}{\numberline {14.4}Paired Comparison and Interpretation}{65}{}%
+\contentsline {section}{\numberline {15}Oversquashing Synthesis}{66}{}%
