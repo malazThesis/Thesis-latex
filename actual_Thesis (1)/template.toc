@@ -57,5 +57,5 @@
 \contentsline {subsection}{\numberline {14.1}Dataset Selection and Structural Intervention}{61}{}%
 \contentsline {subsection}{\numberline {14.2}Intervention Budgets and Training Configuration}{62}{}%
 \contentsline {subsection}{\numberline {14.3}Structural and Predictive Results}{63}{}%
-\contentsline {subsection}{\numberline {14.4}Paired Comparison and Interpretation}{65}{}%
+\contentsline {subsection}{\numberline {14.4}Paired Comparison and Interpretation}{64}{}%
 \contentsline {section}{\numberline {15}Oversquashing Synthesis}{66}{}%

@@ -824,7 +824,7 @@ Conversely, a high NDE or effective rank does not guarantee accurate predictions
 
 The first empirical study examines how predictive performance changes with message-passing depth across the 15 real-world datasets introduced in Section~\ref{sec:realworld-datasets}. Its purpose is to determine whether deeper graph neural networks exhibit a consistent performance decline or whether the effect depends on the dataset and model configuration. This broad comparison also identifies representative conditions for the more controlled experiments that follow.
 
-The screening was divided into two phases. The first phase considered relatively shallow networks with $L\in\{2,4\}$ message-passing layers. The second phase evaluated deeper networks with $L\in\{8,16,32\}$. Regarding hidden dimensions, both phases considered 64 and 128. The model families included GCN, GAT, and GraphSAGE, together with their corresponding PairNorm configurations.
+The screening was divided into two phases. The first phase considered relatively shallow networks with $L\in\{2,4\}$ message-passing layers. The second phase evaluated deeper networks with $L\in\{8,16,32\}$. Regarding hidden dimensions, both phases considered 64 and 128. The model families included GCN \cite{kipf2017gcn}, GAT \cite{velickovic2018gat} and GraphSAGE \cite{hamilton2017graphsage}, together with their corresponding PairNorm configurations.
 
 The two-phase design separates two related questions. The comparison between shallow and deeper phases indicates how the predictive performance of validation-selected configurations changes when the candidate depth range increases. Within each phase, the baseline-only search is compared with an expanded search that also includes PairNorm configurations. This comparison examines whether allowing PairNorm candidates changes the selected predictive performance. However, since the selected configurations may differ in architecture, hidden dimension, and network depth, these comparisons do not isolate the effect of PairNorm alone.
 
@@ -2182,10 +2182,7 @@ equality between the measurements.}
 \label{fig:fd-jacobian-agreement}
 \end{figure}
 
-Figure~\ref{fig:fd-jacobian-agreement} reveals a strong
-positive relationship between the two measurements, with
-a Pearson correlation of $r=0.9786$ and a Spearman rank
-correlation of $\rho=0.9658$.
+Figure~\ref{fig:fd-jacobian-agreement} reveals a strong positive relationship between the two measurements, with a Pearson correlation of $r=0.980$ and a Spearman rank correlation of $\rho=0.968$.
 
 While Pearson correlation measures the strength of a linear relationship between the diagnostic values,
 Spearman correlation measures the strength of their monotonic relationship based on their ranks.
@@ -2248,98 +2245,36 @@ Full-Jac = full-source Jacobian specificity.
 }
 \end{table}
 
-For baseline GraphSAGE at $B=1$, increasing the
-source-target distance from two to eight reduces accuracy
-from 76.40\% to 56.67\%. At the same time, finite-difference
-specificity decreases from 0.8137 to 0.5045, while
-signal-coordinate Jacobian specificity decreases from
-0.8081 to 0.5013.
+For baseline GraphSAGE at $B=1$, increasing the source-target distance from two to eight reduces accuracy from 76.40\% to 56.67\%. At the same time, finite-difference specificity decreases from 0.8137 to 0.5045, while signal-coordinate Jacobian specificity decreases from 0.8081 to 0.5013.
 
-Thus, both diagnostics identify a loss of relative
-source-specific influence in the difficult long-range
-condition. However, as in the preceding experiment,
+Thus, both diagnostics identify a loss of relative source-specific influence in the difficult long-range condition. However, as in the preceding experiment,
 distance and network depth increase simultaneously.
 
-PairNorm substantially changes this behavior. At $d=8$
-and $B=1$, accuracy increases to 97.09\%, accompanied
-by finite-difference and signal-coordinate Jacobian
-specificities of 0.9425 and 0.8610, respectively.
-Structural rewiring produces an even stronger recovery,
-reaching 100.00\% accuracy and specificity values close
-to one.
+PairNorm substantially changes this behavior. At $d=8$ and $B=1$, accuracy increases to 97.09\%, accompanied
+by finite-difference and signal-coordinate Jacobian specificities of 0.9425 and 0.8610, respectively. Structural rewiring produces an even stronger recovery, reaching 100.00\% accuracy and specificity values close to one.
 
-These results reproduce the relationship observed in
-Section~\ref{sec:controlled-longrange}, where predictive
-recovery under both interventions is accompanied by
-increased sensitivity to the task-relevant source.
+These results reproduce the relationship observed in Section~\ref{sec:controlled-longrange}, where predictive recovery under both interventions is accompanied by increased sensitivity to the task-relevant source.
 
-Nevertheless, increasing the bottleneck width reveals
-important counterexamples. At $d=8$, widening the
-bottleneck from one to eight improves baseline GraphSAGE
-accuracy from 56.67\% to 72.68\%, while signal-coordinate
-Jacobian specificity remains close to 0.5.
+Nevertheless, increasing the bottleneck width reveals important counterexamples. At $d=8$, widening the bottleneck from one to eight improves baseline GraphSAGE accuracy from 56.67\% to 72.68\%, while signal-coordinate Jacobian specificity remains close to 0.5.
 
-At $d=2$, the discrepancy is even more pronounced:
-increasing the bottleneck width improves GraphSAGE
-accuracy from 76.40\% to 89.88\%, although both
-finite-difference and signal-coordinate Jacobian
-specificity decrease.
+At $d=2$, the discrepancy becomes even more apparent. Increasing the bottleneck width raises GraphSAGE accuracy from 76.40\% to 89.88\%, while both finite-difference and signal-coordinate Jacobian specificity decrease.
 
-The PairNorm configurations exhibit a similar pattern.
-At $d=8$, increasing the bottleneck width improves
-accuracy from 97.09\% to 99.49\%, while the corresponding
-specificity values decrease from 0.9425 to 0.8447 and
-from 0.8610 to 0.7501.
+The PairNorm configurations exhibit a similar pattern. At $d=8$, increasing the bottleneck width improves accuracy from 97.09\% to 99.49\%, while the corresponding specificity values decrease from 0.9425 to 0.8447 and from 0.8610 to 0.7501.
 
-These counterexamples demonstrate that improved predictive
-performance does not necessarily require higher
-matched-source specificity. Since specificity measures
-relative influence, a decrease may arise from increased
-distractor influence without necessarily indicating a
-reduction in the absolute influence of the relevant
-source. Furthermore, changes in the output logits do
-not directly determine whether the classification decision
-becomes more accurate.
+These counterexamples demonstrate that improved predictive performance does not necessarily require higher matched-source specificity. Since specificity measures relative influence, a decrease may arise from increased distractor influence without necessarily indicating a
+reduction in the absolute influence of the relevant source. Furthermore, changes in the output logits do not directly determine whether the classification decision becomes more accurate.
 
-The full-source Jacobian provides an additional
-qualification. Across the non-rewired configurations,
-full-source specificity remains approximately 0.5, even
-when PairNorm achieves nearly perfect accuracy. For
-example, at $d=8$ and $B=1$, PairNorm reaches
-signal-coordinate Jacobian specificity of 0.8610 but
-full-source specificity of only 0.5095.
+The full-source Jacobian provides an additional qualification. Across the non-rewired configurations, full-source specificity remains approximately 0.5, even when PairNorm achieves nearly perfect accuracy. For example, at $d=8$ and $B=1$, PairNorm reaches signal-coordinate Jacobian specificity of 0.8610 but full-source specificity of only 0.5095.
 
-A possible explanation lies in the shared communication
-structure of the benchmark. Without rewiring, matched
-sources and distractors contribute to the same initial
-aggregation operation. Their complete feature vectors
-can therefore exhibit similar overall influence, even
-when the derivatives associated with their respective
-source-specific coordinates differ.
+A possible explanation lies in the shared communication structure of the benchmark. Without rewiring, matched sources and distractors contribute to the same initial aggregation operation. Their complete feature vectors can therefore exhibit similar overall influence, even when the derivatives associated with their respective source-specific coordinates differ.
 
-Structural rewiring introduces a direct connection between
-the matched source and its target, creating an asymmetry
-that is also reflected in the substantially higher
-full-source specificity.
+Structural rewiring introduces a direct connection between the matched source and its target, creating an asymmetry that is also reflected in the substantially higher full-source specificity.
 
-The results therefore do not imply that the Frobenius
-norm is generally unsuitable for measuring source-target
-sensitivity. Instead, they demonstrate that overall
-sensitivity to a node is not necessarily equivalent to
-sensitivity to the particular information required for
-the learning task.
+The results therefore do not imply that the Frobenius norm is generally unsuitable for measuring source-target sensitivity. Instead, they demonstrate that overall sensitivity to a node is not necessarily equivalent to sensitivity to the particular information required for the learning task.
 
-This distinction parallels the findings of the preceding
-oversmoothing experiments, where preserving representation
-diversity did not consistently improve predictive
-performance. In both cases, the interpretation of a
-diagnostic depends on its relationship to task-relevant
-information.
+This distinction parallels the findings of the preceding oversmoothing experiments, where preserving representation diversity did not consistently improve predictive performance. In both cases, the interpretation of a diagnostic depends on its relationship to task-relevant information.
 
-The remaining investigation examines whether strengthening
-structural bottlenecks also improves predictive performance
-on natural real-world graphs, where the relevant
-source-target dependencies are not explicitly known.
+The remaining investigation examines whether strengthening structural bottlenecks also improves predictive performance on natural real-world graphs, where the relevant source-target dependencies are not explicitly known.
 
 % ============================================================
 % 14 Real-World Structural Intervention and Budget Robustness
@@ -2348,188 +2283,82 @@ source-target dependencies are not explicitly known.
 \section{Real-World Structural Intervention and Budget Robustness}
 \label{sec:realworld-structural-intervention}
 
-The controlled long-range experiments demonstrated that
-structural rewiring can substantially improve predictive
-performance when the learning task explicitly requires
-information originating from distant source nodes.
+The controlled long-range experiments demonstrated that structural rewiring can substantially improve predictive
+performance when the learning task explicitly requires information originating from distant source nodes.
 
-However, the existence of a structural bottleneck on a
-natural graph does not necessarily imply that the
-information transmitted across it is required for
-successful classification. The following experiment
-therefore investigates whether strengthening a predefined
-structural bottleneck provides predictive benefits on
-real-world datasets.
+However, the existence of a structural bottleneck on a natural graph does not necessarily imply that the information transmitted across it is required for
+successful classification. The following experiment therefore investigates whether strengthening a predefined structural bottleneck provides predictive benefits on real-world datasets.
 
-To distinguish the effect of deliberately strengthening
-the bottleneck from the general effect of adding graph
-edges, targeted rewiring is compared with a degree-matched
-random intervention across different edge-addition budgets.
-
+To distinguish the effect of deliberately strengthening the bottleneck from the general effect of adding graph edges, targeted rewiring is compared with a degree-matched random intervention across different edge-addition budgets.
 
 \subsection{Dataset Selection and Structural Intervention}
 \label{sec:rewiring-datasets}
 \label{sec:structural-bottleneck-identification}
 \label{sec:degree-matched-rewiring}
 
-The experiment returns to PubMed and Roman-Empire,
-which exhibited substantially different responses to
-structural modifications and normalization in
-Section~\ref{sec:controlled-homophily}.
+The experiment returns to PubMed and Roman-Empire, which exhibited substantially different responses to structural modifications and normalization in Section~\ref{sec:controlled-homophily}.
 
-Unlike the controlled-homophily experiments, the present
-investigation uses their natural graph topologies. The
-training, validation, and test masks are transferred from
-the corresponding low-label experiments at $h=0.1$,
-while the original node features, labels, and graph
-connectivity are retained.
+Unlike the earlier controlled-homophily experiments, the present investigation uses the original graph structure of both datasets. The same training,
+validation, and test splits from the low-label experiments at $h=0.1$ are reused, but the previously modified graph edges are not retained.
 
-A structural bottleneck is identified using the conductance
-of a graph partition \cite{topping2022oversquashing}.
-For a nonempty proper subset $S\subset V$, cut conductance
-is defined as
+The objective is to identify two regions of the graph that are relatively weakly connected and investigate whether introducing additional connections between them improves predictive performance.
 
-\begin{equation}
-    \phi_G(S)
-    =
-    \frac{|\partial_G S|}
-    {\min\{
-        \operatorname{vol}_G(S),
-        \operatorname{vol}_G(V\setminus S)
-    \}}.
-    \label{eq:fixed-cut-conductance}
-\end{equation}
+To identify such a structural bottleneck, the experiment uses cut conductance \cite{topping2022oversquashing}. This measure compares the number of edges connecting two graph regions with the smaller of their total node-degree sums. A low conductance indicates weak connectivity between the two regions, potentially restricting the exchange of information between them.
 
-Here, $\partial_G S$ denotes the edges connecting
-$S$ to its complement, while $\operatorname{vol}_G(S)$
-denotes the sum of the degrees of the nodes in $S$.
-A low conductance indicates relatively weak connectivity
-between the two graph regions.
+The partition is identified using a spectral approach based on the normalized graph Laplacian \cite{vonluxburg2007spectral}. This approach provides
+an ordering of the nodes based on the graph connectivity using the so-called Fiedler vector.
 
-The bottleneck is identified through a spectral sweep
-based on the normalized graph Laplacian
-$\mathcal{L}=I-D^{-1/2}AD^{-1/2}$, where $A$ denotes
-the adjacency matrix and $D$ the degree matrix
-\cite{vonluxburg2007spectral}.
+Several candidate partitions are obtained by dividing this ordering at different positions. To avoid selecting very small graph regions, each side must contain at least approximately 5\% of the nodes and sufficiently many nodes for the intended edge-addition budget.
 
-The nodes are ordered according to the components of
-the Fiedler vector, corresponding to the second-smallest
-eigenvalue of the normalized Laplacian. This vector is
-approximated using the LOBPCG eigensolver.
+Among these candidates, the partition with the lowest conductance is selected. The same partition is then
+used throughout the comparison between the original and modified graphs, ensuring that the measurements
+describe changes in connectivity across the same structural bottleneck.
 
-Candidate partitions are obtained by dividing the node
-ordering at different positions, requiring each side
-to contain at least approximately 5\% of the graph's
-nodes and sufficiently many nodes for the intended
-edge-addition budget. The admissible partition with
-the lowest conductance is selected and held fixed
-across the original and modified graphs.
+Two structural interventions are compared. The targeted intervention selects nodes from opposite ends of the spectral ordering and randomly connects them across the identified partition.
 
-This procedure identifies a low-conductance spectral
-partition without guaranteeing a globally optimal cut.
-Keeping the partition fixed ensures that the structural
-measurements describe changes in connectivity across
-the same graph regions.
+The degree-matched random control uses exactly the same selected nodes but connects them randomly without
+requiring the additional edges to cross the partition. Some connections may therefore cross the bottleneck, while others remain within the same graph region.
 
-For an edge-addition budget of $K$ edges, the targeted
-intervention selects the $K$ nodes with the smallest
-Fiedler-vector components on one side and the $K$ nodes
-with the largest components on the other side. The
-selected nodes are connected through a randomized
-one-to-one matching across the cut.
+Both interventions retain all original edges and use each selected node exactly once. Existing edges, duplicate edges and self-loops are excluded.
 
-The degree-matched random control uses exactly the same
-endpoints but pairs them randomly without requiring
-the connections to cross the partition. Existing edges,
-duplicate edges, and self-loops are excluded, and a
-random matching identical to the targeted matching is
-rejected.
+Consequently, both interventions introduce the same number of edges and produce identical node degrees. Their difference lies in how the additional edges are arranged. This allows the analysis to investigate whether deliberately improving connectivity across
+the selected bottleneck provides a predictive benefit beyond random edge addition.
 
-Both interventions retain all original graph connections
-and use every selected endpoint exactly once. Consequently,
-the number of additional edges and the additional
-degree of each individual node are identical between
-the targeted and random configurations.
+Neither node features nor class labels are used to identify the bottleneck or construct the additional connections.
 
-Since the volumes of the two graph regions are therefore
-identical under both interventions, differences in
-fixed-cut conductance arise from the arrangement of
-the additional edges. Neither node features nor class
-labels are used to identify the bottleneck or construct
-these connections.
-
-Having established a degree-matched structural comparison,
-the next step is to investigate whether the predictive
-consequences depend on the strength of the intervention.
-
+The following experiment evaluates both interventions across different edge-addition budgets to investigate
+whether stronger structural modifications lead to greater predictive improvements.
 
 \subsection{Intervention Budgets and Training Configuration}
 \label{sec:rewiring-budget-design}
 
-Three edge-addition budgets of 0.5\%, 1\%, and 2\%
-of the original undirected edge count are evaluated.
-These correspond to 222, 443, and 886 additional edges
-on PubMed, and 165, 329, and 659 edges on Roman-Empire.
+Three edge-addition budgets of 0.5\%, 1\%, and 2\% of the original undirected edge count are evaluated.
+These correspond to 222, 443, and 886 additional edges on PubMed, and 165, 329, and 659 edges on Roman-Empire.
 
-Considering multiple budgets allows the analysis to
-investigate whether an observed predictive advantage
-or disadvantage is specific to one intervention strength.
+Considering multiple budgets allows the analysis to investigate whether an observed predictive advantage or disadvantage is specific to one intervention strength.
 
-Both GraphSAGE and GraphSAGE+PairNorm are evaluated
-with eight message-passing layers and 128 hidden
-dimensions. The first seven layers produce hidden
-representations, while the final layer produces the
-class logits. PairNorm is applied before ReLU activation
-and dropout in the hidden layers.
+Both GraphSAGE and GraphSAGE+PairNorm are evaluated with eight message-passing layers and 128 hidden dimensions. The first seven layers produce hidden representations, while the final layer produces the class logits. PairNorm is applied before ReLU activation and dropout in the hidden layers.
 
-Unlike the root-mean-square scaling used in the synthetic
-benchmark, the real-world PairNorm implementation uses
-centering followed by scaling with the mean of the
-individual stabilized Euclidean norms. Consequently,
-the two implementations are not mathematically identical,
-and their effects are interpreted within their respective
-experimental settings.
+Unlike the root-mean-square scaling used in the synthetic benchmark, the real-world PairNorm implementation uses centering followed by scaling with the mean of the individual stabilized Euclidean norms. Consequently, the two implementations are not mathematically identical,
+and their effects are interpreted within their respective experimental settings.
 
-Training follows the low-label protocol with 5\%
-training, 10\% validation, and 85\% test nodes.
-All configurations are trained for 2400 epochs using
-full-graph optimization with Adam \cite{kingma2015adam},
-cross-entropy loss, weight decay of 0.0005, and dropout
-of 0.5.
+Training follows the low-label protocol with 5\% training, 10\% validation, and 85\% test nodes. All configurations are trained for 2400 epochs using
+full-graph optimization with Adam \cite{kingma2015adam}, cross-entropy loss, weight decay of 0.0005, and dropout of 0.5.
 
-The learning rate is 0.001 for baseline GraphSAGE
-on PubMed, 0.01 for baseline GraphSAGE on Roman-Empire,
-and 0.03 for both PairNorm configurations. These values
-remain unchanged across structural conditions and budgets
-within each dataset and model. Comparisons between
-targeted and random rewiring therefore use identical
-training hyperparameters, whereas comparisons between
-GraphSAGE and GraphSAGE+PairNorm do not isolate
-normalization at an identical learning rate.
+The learning rate is 0.001 for baseline GraphSAGE on PubMed, 0.01 for baseline GraphSAGE on Roman-Empire and 0.03 for both PairNorm configurations. These values remain unchanged across structural conditions and budgets within each dataset and model. Comparisons between
+targeted and random rewiring therefore use identical training hyperparameters, whereas comparisons between GraphSAGE and GraphSAGE+PairNorm do not isolate normalization at an identical learning rate.
 
-Five replicate seeds (1--5) are combined with three
-initialization seeds (11, 29, and 47). Including the
-original-topology baselines, which are shared across
+Five replicate seeds are combined with three initialization seeds. Including the original-topology baselines, which are shared across
 all budgets, the experiment comprises 420 training runs.
 
-Test accuracy is evaluated at the validation-selected
-checkpoint. Initialization results are averaged within
-each replicate seed, resulting in five paired observations
-per condition. These observations represent different
-split and intervention realizations on the same natural
-base graph rather than independent natural graph instances.
+Test accuracy is evaluated at the validation-selected checkpoint. Initialization results are averaged within each replicate seed, resulting in five paired observations per condition. These observations represent different split and intervention realizations on the same natural base graph rather than independent natural graph instances.
 
 
 \subsection{Structural and Predictive Results}
 \label{sec:rewiring-structural-results}
 \label{sec:rewiring-predictive-results}
 
-Before investigating predictive performance, it is
-necessary to verify whether targeted rewiring actually
-strengthens connectivity across the selected bottleneck
-more effectively than the degree-matched random control.
-Otherwise, similar predictive results could simply reflect
-the absence of a meaningful structural difference.
+Before investigating predictive performance, it is necessary to verify whether targeted rewiring actually strengthens connectivity across the selected bottleneck more effectively than the degree-matched random control. Otherwise, similar predictive results could simply reflect the absence of a meaningful structural difference.
 
 \begin{figure}[htbp]
 \centering
@@ -2550,33 +2379,16 @@ stronger connectivity across the predefined partition.}
 \label{fig:rewiring-conductance}
 \end{figure}
 
-As shown in Figure~\ref{fig:rewiring-conductance},
-the targeted intervention consistently increases fixed-cut
-conductance more strongly than random rewiring on
-both datasets.
+As shown in Figure~\ref{fig:rewiring-conductance}, the targeted intervention consistently increases fixed-cut conductance more strongly than random rewiring on both datasets.
 
-On PubMed, conductance increases from approximately
-0.03147 on the original graph to 0.03810, 0.04461,
-and 0.05741 under the three targeted intervention
-budgets.
+On PubMed, conductance increases from approximately 0.03147 on the original graph to 0.03810, 0.04461 and 0.05741 under the three targeted intervention budgets.
 
-Roman-Empire exhibits a substantially lower original
-conductance of approximately 0.00085. Targeted rewiring
-increases this value to 0.00666, 0.01237, and 0.02367,
-respectively. The relative structural improvement is
-therefore particularly pronounced on Roman-Empire,
-although its absolute conductance remains below that
-of PubMed.
+Roman-Empire exhibits a substantially lower original conductance of approximately 0.00085. Targeted rewiring increases this value to 0.00666, 0.01237 and 0.02367, respectively. The relative structural improvement is therefore particularly pronounced on Roman-Empire, although its absolute conductance remains below that of PubMed.
 
-The random interventions also improve conductance because
-some additional connections cross the predefined partition.
-Nevertheless, their structural effects remain consistently
-below those of the targeted interventions.
+The random interventions also improve conductance because some additional connections cross the predefined partition.
+Nevertheless, their structural effects remain consistently below those of the targeted interventions.
 
-The intended structural manipulation is therefore
-successful. However, whether this additional connectivity
-provides information useful for classification remains
-an empirical question.
+The intended structural manipulation is therefore successful. However, whether this additional connectivity provides information useful for classification remains an empirical question.
 
 \begin{figure}[htbp]
 \centering
@@ -2590,75 +2402,40 @@ after averaging the three initialization seeds.}
 \label{fig:rewiring-accuracy-budgets}
 \end{figure}
 
-Figure~\ref{fig:rewiring-accuracy-budgets} reveals that
-the predictive results do not follow the consistent
-pattern observed in the conductance measurements.
+Figure~\ref{fig:rewiring-accuracy-budgets} reveals that the predictive results do not follow the consistent pattern observed in the conductance measurements.
 
-On PubMed, predictive differences remain comparatively
-small across all investigated graph conditions. At the
-1\% budget, baseline GraphSAGE achieves 81.57\% accuracy
-on the original graph, 81.77\% under random rewiring,
-and 81.67\% under targeted rewiring.
+On PubMed, predictive differences remain comparatively small across all investigated graph conditions. At the
+1\% budget, baseline GraphSAGE achieves 81.57\% accuracy on the original graph, 81.77\% under random rewiring and 81.67\% under targeted rewiring.
 
-Although targeted rewiring slightly improves performance
-relative to the original graph, the random control
-produces a larger improvement despite strengthening the
-selected bottleneck less effectively. The observed
-predictive improvement therefore cannot be attributed
-specifically to the targeted arrangement of the additional
+Although targeted rewiring slightly improves performance relative to the original graph, the random control
+produces a larger improvement despite strengthening the selected bottleneck less effectively. The observed
+predictive improvement therefore cannot be attributed specifically to the targeted arrangement of the additional
 connections.
 
-The PairNorm configurations exhibit similarly small
-differences, reaching 82.85\%, 82.73\%, and 82.87\%
-on the original, random, and targeted graphs,
-respectively, at the same budget.
+The PairNorm configurations exhibit similarly small differences, reaching 82.85\%, 82.73\% and 82.87\%
+on the original, random, and targeted graphs, respectively, at the same budget.
 
-Roman-Empire exhibits greater predictive variability,
-particularly for baseline GraphSAGE. At the 1\% budget,
-accuracy changes from 52.56\% on the original graph
-to 53.07\% under random rewiring and 51.75\% under
-targeted rewiring.
+Roman-Empire exhibits greater predictive variability, particularly for baseline GraphSAGE. At the 1\% budget, accuracy changes from 52.56\% on the original graph to 53.07\% under random rewiring and 51.75\% under targeted rewiring.
 
-This result is particularly informative because Roman-Empire
-exhibits a substantial relative improvement in fixed-cut
-conductance, yet the targeted intervention performs worse
-than both reference conditions.
+This result is particularly informative because Roman-Empire exhibits a substantial relative improvement in fixed-cut
+conductance, yet the targeted intervention performs worse than both reference conditions.
 
-With PairNorm, the corresponding accuracies are 60.54\%,
-60.49\%, and 60.31\%. Although the normalized models
-achieve higher absolute accuracy, targeted rewiring does
-not provide an additional predictive benefit in this
-condition. The different learning rates must also be
-considered when comparing the normalized and unnormalized
-models.
+With PairNorm, the corresponding accuracies are 60.54\%, 60.49\% and 60.31\%. Although the normalized models
+achieve higher absolute accuracy, targeted rewiring does not provide an additional predictive benefit in this condition. The different learning rates must also be considered when comparing the normalized and unnormalized models.
 
-Across the remaining budgets, the predictive response
-continues to vary between datasets and model configurations.
-To assess whether these differences reveal a consistent
-advantage for targeted rewiring, the following comparison
-directly exploits the paired experimental design.
-
+Across the remaining budgets, the predictive response continues to vary between datasets and model configurations. To assess whether these differences reveal a consistent advantage for targeted rewiring, the following comparison directly exploits the paired experimental design.
 
 \subsection{Paired Comparison and Interpretation}
 \label{sec:rewiring-paired-comparison}
 \label{sec:rewiring-interpretation}
 
-For each replicate seed, the paired predictive effect
-is calculated as the targeted test accuracy minus the
-random test accuracy after averaging the three initialization
-seeds. Positive differences therefore indicate a predictive
-advantage for targeted rewiring.
+For each replicate seed, the paired predictive effect is calculated as the targeted test accuracy minus the random test accuracy after averaging the three initialization seeds. Positive differences therefore indicate a predictive advantage for targeted rewiring.
 
-The five paired differences are summarized using their
-mean, a 95\% Student-t confidence interval, and an exact
-two-sided sign-flip test under the assumption of sign
-symmetry.
+The five paired differences are summarized using their mean, a 95\% Student-t confidence interval, and an exact
+two-sided sign-flip test under the assumption of sign symmetry.
 
-With only five paired observations, the smallest possible
-two-sided p-value is 0.0625. The statistical interpretation
-therefore focuses primarily on the magnitude, direction,
-and uncertainty of the observed effects rather than
-statistical significance alone.
+With only five paired observations, the smallest possible two-sided p-value is 0.0625. The statistical interpretation
+therefore focuses primarily on the magnitude, direction and uncertainty of the observed effects rather than statistical significance alone.
 
 \begin{table}[htbp]
 \centering
@@ -2701,71 +2478,38 @@ observations.
 }
 \end{table}
 
-Table~\ref{tab:rewiring-paired-effects} demonstrates that
-all mean targeted-minus-random differences on PubMed
-remain below 0.35 percentage points in absolute magnitude.
-Baseline GraphSAGE exhibits negative mean differences
-across all three budgets, while the direction of the
-PairNorm effects varies.
+Table~\ref{tab:rewiring-paired-effects} demonstrates that all mean targeted-minus-random differences on PubMed remain below 0.35 percentage points in absolute magnitude. Baseline GraphSAGE exhibits negative mean differences across all three budgets, while the direction of the PairNorm effects varies.
 
-Roman-Empire exhibits larger effects for baseline
-GraphSAGE. Targeted rewiring performs worse than random
-rewiring at the two smaller budgets, but the direction
-reverses at the 2\% budget, where a positive mean effect
-of 2.2575 percentage points is observed.
+Roman-Empire exhibits larger effects for baseline GraphSAGE. Targeted rewiring performs worse than random
+rewiring at the two smaller budgets, but the direction reverses at the 2\% budget, where a positive mean effect of 2.2575 percentage points is observed.
 
-Although this improvement may be practically relevant,
-its confidence interval extends from $-1.0980$ to
-$5.6131$ percentage points, and only three of the five
-paired replicates exhibit a positive difference.
-Consequently, the result does not establish a reliable
-predictive advantage at the largest budget.
+Although this improvement may be practically relevant, its confidence interval extends from $-1.0980$ to
+$5.6131$ percentage points and only three of the five paired replicates exhibit a positive difference.
+Consequently, the result does not establish a reliable predictive advantage at the largest budget.
 
-The Roman-Empire PairNorm configurations exhibit much
-smaller mean differences, ranging from approximately
-$-0.175$ to $+0.004$ percentage points. Across all
-twelve comparisons, the confidence intervals include
-zero. However, the limited number of paired observations
-prevents a conclusion that the interventions are
-predictively equivalent.
+The Roman-Empire PairNorm configurations exhibit much smaller mean differences, ranging from approximately
+$-0.175$ to $+0.004$ percentage points. Across all twelve comparisons, the confidence intervals include
+zero. However, the limited number of paired observations prevents a conclusion that the interventions are predictively equivalent.
 
-The results therefore establish a distinction between
-structural improvement and predictive improvement.
-Although targeted rewiring consistently strengthens
-the selected bottleneck more effectively than random
-rewiring, it does not produce a corresponding consistent
-advantage in node-classification accuracy.
+The results therefore establish a distinction between structural improvement and predictive improvement.
+Although targeted rewiring consistently strengthens the selected bottleneck more effectively than random
+rewiring, it does not produce a corresponding consistent advantage in node-classification accuracy.
 
-A possible explanation concerns the relevance of the
-information transmitted across the selected partition.
-In the controlled synthetic benchmark, the source-target
-dependency is explicitly defined by the learning task.
-In contrast, the real-world bottlenecks are identified
-exclusively from graph connectivity, without determining
-whether information originating on one side of the
-partition is required for predictions on the other side.
+A possible explanation concerns the relevance of the information transmitted across the selected partition.
+In the controlled synthetic benchmark, the source-target dependency is explicitly defined by the learning task.
+In contrast, the real-world bottlenecks are identified exclusively from graph connectivity, without determining
+whether information originating on one side of the partition is required for predictions on the other side.
 
-This interpretation is consistent with the task-dependent
-perspective on oversquashing emphasized by Kormann et
-al.\ \cite{kormann2026position} and Arnaiz-Rodriguez and
-Errica \cite{arnaiz2026demystifying}.
+This interpretation is consistent with the task-dependent perspective on oversquashing emphasized by Kormann et
+al.\ \cite{kormann2026position} and Arnaiz-Rodriguez and Errica \cite{arnaiz2026demystifying}.
 
-Nevertheless, the results do not establish that the
-evaluated real-world tasks are predominantly local.
-The interventions also modify neighborhood composition
-and edge homophily, which decreases slightly on PubMed
-and changes only marginally on Roman-Empire. These
-additional structural effects may influence predictive
-performance and are not isolated by the experiment.
+Nevertheless, the results do not establish that the evaluated real-world tasks are predominantly local.
+The interventions also modify neighborhood composition and edge homophily, which decreases slightly on PubMed
+and changes only marginally on Roman-Empire. These additional structural effects may influence predictive performance and are not isolated by the experiment.
 
-The appropriate conclusion is therefore not that
-structural rewiring is generally ineffective, but that
-strengthening a predefined structural bottleneck alone
-is insufficient to guarantee improved classification.
+The appropriate conclusion is therefore not that structural rewiring is generally ineffective, but that strengthening a predefined structural bottleneck alone is insufficient to guarantee improved classification.
 
-Together with the controlled long-range benchmark and
-the direct sensitivity analysis, these findings support
-a task-dependent interpretation of oversquashing.
+Together with the controlled long-range benchmark and the direct sensitivity analysis, these findings support a task-dependent interpretation of oversquashing.
 
 % ============================================================
 % 15 Oversquashing Synthesis

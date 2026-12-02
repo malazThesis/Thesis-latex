@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.7.9)  1 DEC 2026 20:04
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.7.9)  2 DEC 2026 15:16
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -766,7 +766,7 @@ t line 2177.
 File: figures/test15_fixed_cut_conductance_pubmed.pdf Graphic file (type pdf)
 <use figures/test15_fixed_cut_conductance_pubmed.pdf>
 Package pdftex.def Info: figures/test15_fixed_cut_conductance_pubmed.pdf  used 
-on input line 2539.
+on input line 2368.
 (pdftex.def)             Requested size: 204.9466pt x 131.69106pt.
 <figures/test15_fixed_cut_conductance_roman_empire.pdf, id=524, 469.53105pt x 3
 01.75612pt>
@@ -774,12 +774,12 @@ File: figures/test15_fixed_cut_conductance_roman_empire.pdf Graphic file (type
 pdf)
 <use figures/test15_fixed_cut_conductance_roman_empire.pdf>
 Package pdftex.def Info: figures/test15_fixed_cut_conductance_roman_empire.pdf 
- used on input line 2545.
+ used on input line 2374.
 (pdftex.def)             Requested size: 204.9466pt x 131.71408pt.
 
-Overfull \hbox (5.51372pt too wide) in paragraph at lines 2558--2562
+Overfull \hbox (3.01372pt too wide) in paragraph at lines 2384--2385
 []\OT1/ptm/m/n/10 On PubMed, con-duc-tance in-creases from ap-prox-i-mately 0.0
-3147 on the orig-i-nal graph to 0.03810, 0.04461,
+3147 on the orig-i-nal graph to 0.03810, 0.04461
  []
 
 <figures/test15_accuracy_budgets_combined.pdf, id=525, 861.87431pt x 400.27242p
@@ -787,7 +787,7 @@ t>
 File: figures/test15_accuracy_budgets_combined.pdf Graphic file (type pdf)
 <use figures/test15_accuracy_budgets_combined.pdf>
 Package pdftex.def Info: figures/test15_accuracy_budgets_combined.pdf  used on 
-input line 2584.
+input line 2396.
 (pdftex.def)             Requested size: 418.25368pt x 194.24792pt.
 
 
@@ -813,10 +813,10 @@ L3 programming layer <2025-01-18>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 7138 strings out of 473190
- 125716 string characters out of 5715801
- 565992 words of memory out of 5000000
- 30252 multiletter control sequences out of 15000+600000
+ 7141 strings out of 473190
+ 125738 string characters out of 5715801
+ 565988 words of memory out of 5000000
+ 30255 multiletter control sequences out of 15000+600000
  589987 words of font info for 99 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  66i,16n,68p,1137b,370s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -842,7 +842,7 @@ mf-dist/fonts/type1/urw/courier/ucrr8a.pfb></usr/local/texlive/2025/texmf-dist/
 fonts/type1/urw/times/utmb8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type
 1/urw/times/utmr8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/time
 s/utmri8a.pfb>
-Output written on template.pdf (70 pages, 748033 bytes).
+Output written on template.pdf (70 pages, 746141 bytes).
 PDF statistics:
  788 PDF objects out of 1000 (max. 8388607)
  353 compressed objects within 4 object streams

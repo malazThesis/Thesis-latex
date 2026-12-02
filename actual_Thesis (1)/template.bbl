@@ -62,6 +62,11 @@ Niklas Kormann, Benjamin Doerr, and Johannes~F. Lutzeyer.
 \newblock Position: Don't be Afraid of Over-Smoothing And Over-Squashing.
 \newblock {\em arXiv preprint arXiv:2601.07419}, 2026.
 
+\bibitem[KW17]{kipf2017gcn}
+Thomas~N. Kipf and Max Welling.
+\newblock Semi-Supervised Classification with Graph Convolutional Networks.
+\newblock In {\em International Conference on Learning Representations}, 2017.
+
 \bibitem[Lak13]{lakens2013effectsizes}
 Dani{\"e}l Lakens.
 \newblock Calculating and Reporting Effect Sizes to Facilitate Cumulative
@@ -138,6 +143,12 @@ Jake Topping, Francesco Di~Giovanni, Benjamin~Paul Chamberlain, Xiaowen Dong,
   and Michael~M. Bronstein.
 \newblock Understanding Over-Squashing and Bottlenecks on Graphs via Curvature.
 \newblock In {\em International Conference on Learning Representations}, 2022.
+
+\bibitem[VCC{\etalchar{+}}18]{velickovic2018gat}
+Petar Veli{\v{c}}kovi{\'c}, Guillem Cucurull, Arantxa Casanova, Adriana Romero,
+  Pietro Li{\`o}, and Yoshua Bengio.
+\newblock Graph Attention Networks.
+\newblock In {\em International Conference on Learning Representations}, 2018.
 
 \bibitem[vL07]{vonluxburg2007spectral}
 Ulrike von Luxburg.
