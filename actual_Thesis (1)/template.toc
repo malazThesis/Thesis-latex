@@ -2,60 +2,64 @@
 \babel@toc {english}{}\relax 
 \contentsline {section}{\numberline {1}Introduction}{4}{}%
 \contentsline {subsection}{\numberline {1.1}Motivation}{4}{}%
-\contentsline {subsection}{\numberline {1.2}Research Questions}{4}{}%
-\contentsline {section}{\numberline {2}Background}{4}{}%
-\contentsline {subsection}{\numberline {2.1}Message Passing and Receptive Fields}{4}{}%
-\contentsline {subsection}{\numberline {2.2}Depth versus Hidden Dimension}{6}{}%
-\contentsline {subsection}{\numberline {2.3}Homophily and Heterophily}{7}{}%
-\contentsline {subsection}{\numberline {2.4}Oversmoothing}{9}{}%
-\contentsline {subsection}{\numberline {2.5}PairNorm}{11}{}%
-\contentsline {section}{\numberline {3}Experimental Methodology}{13}{}%
-\contentsline {subsection}{\numberline {3.1}Real-World Datasets}{14}{}%
-\contentsline {subsection}{\numberline {3.2}Evaluation Protocol}{14}{}%
-\contentsline {subsection}{\numberline {3.3}Oversmoothing Diagnostics}{15}{}%
-\contentsline {paragraph}{Normalized Dirichlet energy.}{16}{}%
-\contentsline {paragraph}{Effective rank.}{16}{}%
-\contentsline {paragraph}{Cosine-distance diagnostics.}{17}{}%
-\contentsline {paragraph}{Interpretation of diagnostic evidence.}{18}{}%
-\contentsline {section}{\numberline {4}Broad Real-World Screening}{18}{}%
-\contentsline {subsection}{\numberline {4.1}Experimental Design}{18}{}%
-\contentsline {subsection}{\numberline {4.2}Results}{19}{}%
-\contentsline {section}{\numberline {5}Selected Real-World Cases}{23}{}%
-\contentsline {subsection}{\numberline {5.1}Depth Interaction}{23}{}%
-\contentsline {subsection}{\numberline {5.2}Representation Diagnostics}{26}{}%
-\contentsline {section}{\numberline {6}Controlled Homophily}{27}{}%
-\contentsline {subsection}{\numberline {6.1}Controlled Graph Construction}{27}{}%
-\contentsline {subsection}{\numberline {6.2}Endpoint Results}{29}{}%
-\contentsline {subsection}{\numberline {6.3}Temporal Representation Dynamics}{33}{}%
-\contentsline {section}{\numberline {7}Controlled cSBM Experiments}{35}{}%
-\contentsline {subsection}{\numberline {7.1}Synthetic Graph and Feature Construction}{35}{}%
-\contentsline {subsection}{\numberline {7.2}Predictive Performance Across Controlled Conditions}{37}{}%
-\contentsline {subsection}{\numberline {7.3}Critical Depth and Representation Collapse}{38}{}%
-\contentsline {section}{\numberline {8}Learning-Rate Sensitivity}{39}{}%
-\contentsline {section}{\numberline {9}PairNorm Component Ablation}{41}{}%
-\contentsline {subsection}{\numberline {9.1}Ablation Results}{42}{}%
-\contentsline {section}{\numberline {10}Oversmoothing Synthesis}{46}{}%
-\contentsline {section}{\numberline {11}Oversquashing}{47}{}%
-\contentsline {subsection}{\numberline {11.1}Long-Range Information Propagation}{47}{}%
-\contentsline {subsection}{\numberline {11.2}Structural and Computational Bottlenecks}{48}{}%
-\contentsline {subsection}{\numberline {11.3}Sensitivity of Node Representations}{49}{}%
-\contentsline {subsection}{\numberline {11.4}Distinction from Oversmoothing}{50}{}%
-\contentsline {subsection}{\numberline {11.5}Experimental Approach}{51}{}%
-\contentsline {section}{\numberline {12}Controlled Long-Range Bottleneck Benchmark}{51}{}%
-\contentsline {subsection}{\numberline {12.1}Graph Construction and Learning Task}{52}{}%
-\contentsline {subsection}{\numberline {12.2}Experimental Design}{53}{}%
-\contentsline {subsection}{\numberline {12.3}Source-Target Specificity}{54}{}%
-\contentsline {subsection}{\numberline {12.4}Effects of Distance and Bottleneck Width}{55}{}%
-\contentsline {subsection}{\numberline {12.5}Predictive and Source-Specific Recovery}{56}{}%
-\contentsline {section}{\numberline {13}Direct Source-Target Sensitivity}{57}{}%
-\contentsline {subsection}{\numberline {13.1}Experimental Design and Sensitivity Diagnostics}{57}{}%
-\contentsline {paragraph}{Signal-coordinate Jacobian.}{58}{}%
-\contentsline {paragraph}{Full-source Jacobian.}{58}{}%
-\contentsline {subsection}{\numberline {13.2}Agreement Between Sensitivity Diagnostics}{58}{}%
-\contentsline {subsection}{\numberline {13.3}Sensitivity and Predictive Performance}{59}{}%
-\contentsline {section}{\numberline {14}Real-World Structural Intervention and Budget Robustness}{61}{}%
-\contentsline {subsection}{\numberline {14.1}Dataset Selection and Structural Intervention}{61}{}%
-\contentsline {subsection}{\numberline {14.2}Intervention Budgets and Training Configuration}{62}{}%
-\contentsline {subsection}{\numberline {14.3}Structural and Predictive Results}{63}{}%
-\contentsline {subsection}{\numberline {14.4}Paired Comparison and Interpretation}{64}{}%
-\contentsline {section}{\numberline {15}Oversquashing Synthesis}{66}{}%
+\contentsline {subsection}{\numberline {1.2}Research Questions}{5}{}%
+\contentsline {section}{\numberline {2}Background}{6}{}%
+\contentsline {subsection}{\numberline {2.1}Message Passing and Receptive Fields}{6}{}%
+\contentsline {subsection}{\numberline {2.2}Depth versus Hidden Dimension}{7}{}%
+\contentsline {subsection}{\numberline {2.3}Homophily and Heterophily}{9}{}%
+\contentsline {subsection}{\numberline {2.4}Oversmoothing}{11}{}%
+\contentsline {subsection}{\numberline {2.5}PairNorm}{13}{}%
+\contentsline {section}{\numberline {3}Experimental Methodology}{15}{}%
+\contentsline {subsection}{\numberline {3.1}Real-World Datasets}{16}{}%
+\contentsline {subsection}{\numberline {3.2}Evaluation Protocol}{16}{}%
+\contentsline {subsection}{\numberline {3.3}Oversmoothing Diagnostics}{17}{}%
+\contentsline {paragraph}{Normalized Dirichlet energy.}{18}{}%
+\contentsline {paragraph}{Effective rank.}{18}{}%
+\contentsline {paragraph}{Cosine-distance diagnostics.}{19}{}%
+\contentsline {paragraph}{Interpretation of diagnostic evidence.}{20}{}%
+\contentsline {section}{\numberline {4}Broad Real-World Screening}{20}{}%
+\contentsline {subsection}{\numberline {4.1}Experimental Design}{20}{}%
+\contentsline {subsection}{\numberline {4.2}Results}{21}{}%
+\contentsline {section}{\numberline {5}Selected Real-World Cases}{25}{}%
+\contentsline {subsection}{\numberline {5.1}Depth Interaction}{25}{}%
+\contentsline {subsection}{\numberline {5.2}Representation Diagnostics}{28}{}%
+\contentsline {section}{\numberline {6}Controlled Homophily}{29}{}%
+\contentsline {subsection}{\numberline {6.1}Controlled Graph Construction}{29}{}%
+\contentsline {subsection}{\numberline {6.2}Endpoint Results}{31}{}%
+\contentsline {subsection}{\numberline {6.3}Temporal Representation Dynamics}{35}{}%
+\contentsline {section}{\numberline {7}Controlled cSBM Experiments}{37}{}%
+\contentsline {subsection}{\numberline {7.1}Synthetic Graph and Feature Construction}{37}{}%
+\contentsline {subsection}{\numberline {7.2}Predictive Performance Across Controlled Conditions}{39}{}%
+\contentsline {subsection}{\numberline {7.3}Critical Depth and Representation Collapse}{40}{}%
+\contentsline {section}{\numberline {8}Learning-Rate Sensitivity}{41}{}%
+\contentsline {section}{\numberline {9}PairNorm Component Ablation}{43}{}%
+\contentsline {subsection}{\numberline {9.1}Ablation Results}{44}{}%
+\contentsline {section}{\numberline {10}Oversmoothing Synthesis}{48}{}%
+\contentsline {section}{\numberline {11}Oversquashing}{48}{}%
+\contentsline {subsection}{\numberline {11.1}Long-Range Information Propagation}{49}{}%
+\contentsline {subsection}{\numberline {11.2}Structural and Computational Bottlenecks}{49}{}%
+\contentsline {subsection}{\numberline {11.3}Sensitivity of Node Representations}{51}{}%
+\contentsline {subsection}{\numberline {11.4}Distinction from Oversmoothing}{52}{}%
+\contentsline {subsection}{\numberline {11.5}Experimental Approach}{52}{}%
+\contentsline {section}{\numberline {12}Controlled Long-Range Bottleneck Benchmark}{53}{}%
+\contentsline {subsection}{\numberline {12.1}Graph Construction and Learning Task}{53}{}%
+\contentsline {subsection}{\numberline {12.2}Experimental Design}{54}{}%
+\contentsline {subsection}{\numberline {12.3}Source-Target Specificity}{56}{}%
+\contentsline {subsection}{\numberline {12.4}Effects of Distance and Bottleneck Width}{56}{}%
+\contentsline {subsection}{\numberline {12.5}Predictive and Source-Specific Recovery}{57}{}%
+\contentsline {section}{\numberline {13}Direct Source-Target Sensitivity}{58}{}%
+\contentsline {subsection}{\numberline {13.1}Experimental Design and Sensitivity Diagnostics}{59}{}%
+\contentsline {paragraph}{Signal-coordinate Jacobian.}{59}{}%
+\contentsline {paragraph}{Full-source Jacobian.}{59}{}%
+\contentsline {subsection}{\numberline {13.2}Agreement Between Sensitivity Diagnostics}{60}{}%
+\contentsline {subsection}{\numberline {13.3}Sensitivity and Predictive Performance}{61}{}%
+\contentsline {section}{\numberline {14}Real-World Structural Intervention and Budget Robustness}{62}{}%
+\contentsline {subsection}{\numberline {14.1}Dataset Selection and Structural Intervention}{63}{}%
+\contentsline {subsection}{\numberline {14.2}Intervention Budgets and Training Configuration}{63}{}%
+\contentsline {subsection}{\numberline {14.3}Structural and Predictive Results}{64}{}%
+\contentsline {subsection}{\numberline {14.4}Paired Comparison and Interpretation}{66}{}%
+\contentsline {section}{\numberline {15}Oversquashing Synthesis}{67}{}%
+\contentsline {section}{\numberline {16}Discussion}{68}{}%
+\contentsline {subsection}{\numberline {16.1}Interpretation and Practical Implications}{68}{}%
+\contentsline {subsection}{\numberline {16.2}Limitations and Future Work}{70}{}%
+\contentsline {section}{\numberline {17}Conclusion}{70}{}%
