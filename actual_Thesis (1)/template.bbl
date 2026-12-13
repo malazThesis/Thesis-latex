@@ -102,6 +102,13 @@ Kenta Oono and Taiji Suzuki.
   Classification.
 \newblock In {\em International Conference on Learning Representations}, 2020.
 
+\bibitem[PKBP23]{platonov2023characterizing}
+Oleg Platonov, Denis Kuznedelev, Artem Babenko, and Liudmila Prokhorenkova.
+\newblock Characterizing Graph Datasets for Node Classification:
+  Homophily-Heterophily Dichotomy and Beyond.
+\newblock In {\em Advances in Neural Information Processing Systems},
+  volume~36, 2023.
+
 \bibitem[PKD{\etalchar{+}}23]{platonov2023critical}
 Oleg Platonov, Denis Kuznedelev, Michael Diskin, Artem Babenko, and Liudmila
   Prokhorenkova.

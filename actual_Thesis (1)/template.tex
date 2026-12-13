@@ -23,6 +23,11 @@
 \usepackage{booktabs}
 \usepackage{float}
 \usepackage{makecell}
+\usepackage{adjustbox}
+\usepackage{amsthm}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\usepackage{setspace}
 
 % ============================================================
 % Paths and layout helpers
@@ -125,6 +130,11 @@
 
 \begin{abstract}
 
+\begingroup
+\setstretch{1.075}
+\setlength{\parskip}{0.4em}
+\setlength{\parindent}{0pt}
+
 Increasing the depth of graph neural networks (GNNs) extends the range of information accessible through message passing, but can also lead to substantial degradation in predictive performance. Two commonly discussed explanations for this behavior are oversmoothing and oversquashing. This thesis investigates their practical relevance through a combination of real-world and controlled synthetic node-classification experiments.
 
 The oversmoothing analysis combines a broad screening across 15 real-world datasets with matched model comparisons, controlled homophily experiments, synthetic contextual stochastic block models, learning-rate sensitivity analysis and an ablation
@@ -141,6 +151,9 @@ The results support a task-dependent interpretation of both phenomena. Oversmoot
 are relevant explanations for deep-GNN degradation under specific conditions, but neither representation
 diversity nor structural connectivity alone determines predictive performance. Their practical significance
 must therefore be evaluated together with optimization, graph structure and the information required by the learning task.
+
+\par
+\endgroup
 \end{abstract}
 
 
@@ -288,7 +301,15 @@ followed by
     \label{eq:message-update}
 \end{equation}
 
-Here, $M^{(l)}$ is the message function of layer $l$, $\operatorname{AGG}^{(l)}$ combines the messages arriving from the neighbors of $v$ and $U^{(l)}$ updates the representation of the target node. The optional vector $\mathbf{e}_{vu}$ represents features associated with the edge between nodes $v$ and $u$. Since the neighbors of a node do not have a fixed order, the aggregation should not depend on the order in which these neighbors are presented. Common examples are sum, mean or maximum aggregation. The way these functions are used may differ depending on the GNN architecture \cite{gilmer2017mpnn,hamilton2017graphsage}.
+Here, $\mathbf{h}_v^{(l)}\in\mathbb{R}^{p_l}$ denotes the node representation at layer $l$ and $\mathbf{m}_v^{(l+1)}\in\mathbb{R}^{q_l}$ the aggregated message, where $p_l$ and $q_l$ denote their respective dimensions. The representation matrix of all nodes is $H^{(l)}\in\mathbb{R}^{|V|\times p_l}$.
+
+$M^{(l)}$ is the message function of layer $l$, $\operatorname{AGG}^{(l)}$ combines the incoming messages
+into a single vector by applying an aggregation operation component-wise. For example, sum aggregation adds the
+corresponding components, mean aggregation computes their average, and max aggregation selects their maximum.
+The update function $U^{(l)}$ then combines the aggregated message with the current node representation to produce $\mathbf{h}_v^{(l+1)}\in\mathbb{R}^{p_{l+1}}$. The optional vector $\mathbf{e}_{vu}\in\mathbb{R}^{d_e}$ represents the $d_e$ edge features associated with the
+edge between nodes $v$ and $u$. 
+
+Since the neighbors of a node do not have a fixed order, the aggregation operation must be invariant to their ordering. The choice of aggregation depends on the GNN architecture \cite{gilmer2017mpnn,hamilton2017graphsage}.
 
 One such GNN model is GraphSAGE, which is extensively used in the experiments of this thesis and provides a concrete example of this procedure. At each layer, GraphSAGE first aggregates information from the immediate neighborhood of a node. The aggregated information is then combined with the node's own representation to obtain an updated node representation. Following Hamilton et al. \cite{hamilton2017graphsage}, this update can be expressed as
 
@@ -336,7 +357,9 @@ This recursive expansion motivates the notion of a \emph{receptive field}. For a
     \label{fig:receptive-field}
 \end{figure}
 
-The theoretical receptive field should, however, be distinguished from the amount of information that actually influences a learned representation. For example, a node can be inside the $L$-hop neighborhood because a path to the target exists within $L$ message-passing steps. However, this does not mean that all nodes in this neighborhood have the same influence. The learned parameters, aggregation operation, nonlinearities, graph structure and possible neighborhood sampling determine the strength of the influence from different nodes on the final representation. Xu et al.\ formalize this distinction by studying the sensitivity of a target representation to features at other nodes and show that the effective range of influence depends strongly on the local graph structure \cite{xu2018jk}. Therefore, two target nodes processed by networks of the same depth can have the same maximum hop range while exhibiting substantially different effective information propagation.
+The theoretical receptive field describes which nodes can potentially influence a target representation, but not the strength of their influence. Even when a node lies within the $L$-hop neighborhood, its contribution depends on the learned parameters, aggregation operation, nonlinearities, graph structure and possible neighborhood sampling. Xu et al.\ examine this distinction through
+the sensitivity of target representations to other node features, demonstrating that the effective range of influence depends on the local graph
+structure \cite{xu2018jk}. Consequently, target nodes processed by networks of the same depth may exhibit substantially different information propagation despite having the same theoretical hop range.
 
 This distinction is central to the remainder of this thesis. Increasing depth provides a larger theoretical receptive field and therefore creates the possibility of incorporating information from more distant parts of a graph. It does not, by itself, guarantee that this information is preserved or used effectively. The following sections therefore separate the number of propagation steps from the capacity of the intermediate representations and subsequently examine how repeated message passing can affect the geometry and usefulness of node representations.
 
@@ -349,11 +372,7 @@ This distinction is central to the remainder of this thesis. Increasing depth pr
 
 The previous section established that stacking message-passing layers increases the maximum graph distance over which information can potentially reach a target node. Network depth therefore determines how many propagation steps are possible. Nevertheless, the information that a graph neural network can represent is not determined by its depth alone. Another key architectural factor is the dimensionality of the intermediate node representations, often referred to as the \emph{hidden dimension} or network width.
 
-Using the notation from Section ~\ref{sec:message-passing}, let the representation of node $v$ at layer $l$ be $\mathbf{h}_v^{(l)}$. If the hidden representation contains $p$ components, then
-
-\[
-    \mathbf{h}_v^{(l)} \in \mathbb{R}^{p}.
-\]
+Using the notation from Section ~\ref{sec:message-passing}, let the representation of node $v$ at layer $l$ be $\mathbf{h}_v^{(l)}$. If the hidden representation contains $p$ components, then $\mathbf{h}_v^{(l)}\in\mathbb{R}^{p}$.
 
 Network depth $L$ and hidden dimension $p$ describe two different aspects of the network. Depth specifies how many successive message-passing steps are applied. In architectures based on local one-hop message passing, greater depth means information can propagate over larger distances, thereby expanding the theoretical receptive field. Hidden dimension, on the other hand, specifies the size of the vector used to store and transform a node’s intermediate representation. Therefore, increasing $p$ does not add another propagation step, which means it does not extend the receptive field \cite{loukas2020depthwidth}.
 
@@ -363,7 +382,7 @@ The distinction between these quantities is also relevant from an expressive-pow
 
 This difference is especially relevant when information from distant nodes must be preserved across several message-passing steps. Increasing the hidden dimension provides more space for intermediate representations but does not shorten the paths along which information travels. Conversely, increasing depth enables the network to gather information from nodes that are further away without changing the size of the hidden representations. Di Giovanni et al.\ analyze these effects separately in the context of long-range information propagation and show that increasing width and increasing depth can have fundamentally different effects on the sensitivity of message-passing neural networks to distant node information \cite{digiovanni2023oversquashing}. Their findings also highlight that increasing network depth cannot generally compensate for a limited representation width. Therefore, when comparing shallow and deep graph neural networks, it is important to distinguish between the impact of additional message-passing steps and changes in the dimensionality of node representations.
 
-This thesis follows that distinction throughout the empirical analysis. Network depth is varied to investigate the effects of successive message-passing steps, whereas the hidden dimension is recorded or controlled independently. Separating these two architectural factors is necessary for understanding whether performance differences in deeper networks can be attributed to graph structure, representation geometry, or other characteristics of the learning task.
+To examine the effect of successive message-passing steps independently of representation dimensionality, the controlled experiments vary network depth while keeping the hidden dimension fixed.
 
 \begin{figure}[H]
     \centering
@@ -394,34 +413,28 @@ This thesis follows that distinction throughout the empirical analysis. Network 
 
 The previous sections provided an overview of how message passing enables information to propagate between nodes in a graph and how network depth and hidden dimension influence different aspects of the GNN architecture. However, the usefulness of information aggregated from neighboring nodes also depends on the relation between the graph topology and the learning task. In node classification, this relation is often described in terms of \emph{homophily} and \emph{heterophily}.
 
-In general, homophily describes a tendency of connected nodes to be similar, whereas heterophily describes a tendency of connected nodes to be dissimilar. The notion of similarity must be specified explicitly, since it may refer to class labels, node features, or other node attributes. In the graph-learning literature and in the experiments of this thesis, the term is primarily used with respect to class labels \cite{zhu2020heterophily,arnaiz2026demystifying}. Accordingly, a graph is more class-homophilous if connections frequently occur between nodes of the same class. In contrast, it is more class-heterophilous when edges frequently connect nodes belonging to different classes.
+In general, homophily describes a tendency of connected nodes to be similar, whereas heterophily describes a
+tendency of connected nodes to be dissimilar. Similarity may refer to class labels, node features, or other node
+attributes. In this thesis, both concepts are considered with respect to class labels \cite{zhu2020heterophily,arnaiz2026demystifying}.
 
-A simple measure of this property is the \emph{edge homophily ratio}.
-For a graph $G=(V,E)$ with class label $y_v$ assigned to each node
-$v$, it is defined as
+For a graph $G=(V,E)$ with class label $y_v$ assigned to each node $v$, the \emph{edge homophily ratio} is defined as
 
 \begin{equation}
     h_{\mathrm{edge}}
     =
-    \frac{
-        \left|
-            \left\{
-                (u,v)\in E
-                \mid
-                y_u = y_v
-            \right\}
-        \right|
-    }{|E|}.
+    \frac{|\{(u,v)\in E \mid y_u=y_v\}|}{|E|}.
     \label{eq:edge-homophily}
 \end{equation}
 
-The value $h_{\mathrm{edge}}$ therefore represents the fraction of
-edges whose endpoints have the same class label
-\cite{zhu2020heterophily,platonov2023critical}. Values close to one
-indicate that most edges are within classes, while values close to
-zero indicate that most edges connect nodes from different classes.
-Unless stated otherwise, the symbol $h$ in this thesis refers to this
-raw class-label edge homophily measure.
+Correspondingly, the edge heterophily ratio is given by
+\[
+    \frac{|\{(u,v)\in E \mid y_u\neq y_v\}|}{|E|}
+    = 1-h_{\mathrm{edge}}.
+\]
+
+Values of $h_{\mathrm{edge}}$ close to one indicate that most edges connect nodes of the same class,
+while values close to zero indicate that most edges connect nodes of different classes \cite{zhu2020heterophily,platonov2023critical}.
+Unless stated otherwise, the symbol $h$ in this thesis refers to this raw class-label edge homophily measure.
 
 The relation to message passing becomes intuitive when considering the aggregation mechanism introduced in
 Section~\ref{sec:message-passing}. In a strongly homophilous graph, nodes typically aggregate information from neighbors that share the same class label. If their features also contain class-relevant information, the aggregation process can strengthen the signals relevant to the classification task.
@@ -455,9 +468,10 @@ that neighboring nodes often belong to different classes does not imply that the
 
 This distinction is important because homophily describes the relationship between graph structure and the learning task rather than directly measuring how well a graph neural network will perform. Empirical studies have shown that standard GNNs can achieve strong predictive performance on some heterophilous graphs, while high homophily alone does not guarantee that a particular node-classification task is easy \cite{platonov2023critical,arnaiz2026demystifying}. The usefulness of neighborhood aggregation depends on additional factors, including the node features, the relationship between features and labels, the specific connectivity pattern, the learning objective and the architecture used to process the graph.
 
-A further limitation is that raw edge homophily should not be treated as an absolute measure that is directly comparable across arbitrary datasets. In particular, the fraction of same-class edges is affected by the number and relative sizes of the classes. Platonov et al. therefore distinguish raw edge homophily from adjusted measures that account for the amount of same-class connectivity expected from the class and degree distribution \cite{platonov2023critical}. This thesis nevertheless uses raw edge homophily when a direct and interpretable fraction of same-label edges is required, especially in the controlled experiments where target values of $h$ are imposed explicitly. Adjusted homophily is used as a supporting diagnostic where appropriate rather than as a replacement for the controlled variable. 
+A further limitation is that raw edge homophily should not be treated as an absolute measure that is directly comparable across arbitrary datasets. In particular, the fraction of same-class edges is affected by the number and relative sizes of the classes. Platonov et al. therefore distinguish raw edge homophily from adjusted measures that account for the amount of same-class connectivity expected from the class and degree distribution \cite{platonov2023characterizing}. This thesis nevertheless uses raw edge homophily when a direct and interpretable fraction of same-label edges is required, especially in the controlled experiments where target values of $h$ are imposed explicitly. Adjusted homophily is used as a supporting diagnostic where appropriate rather than as a replacement for the controlled variable. 
 
-In this thesis, homophily and heterophily are therefore used to describe how labels align with graph structure, not as a sufficient explanation for model behavior. Arnaiz-Rodriguez and Errica similarly caution against the universal claim that homophily is inherently beneficial and heterophily inherently detrimental, emphasizing instead the interaction between the task, features, labels and topology \cite{arnaiz2026demystifying}. This distinction is particularly relevant for the experiments presented later in this thesis, where homophily is varied under controlled conditions to examine whether differences in label–topology alignment are associated with changes in depth-related performance degradation and learned node representations.
+This distinction is important because homophily alone does not determine predictive performance. Instead, the usefulness of neighborhood information depends on the interaction between the learning task, node features, class labels and graph topology \cite{arnaiz2026demystifying}.
+The subsequent controlled experiments examine how varying homophily affects depth-related predictive degradation and node representations.
 
 % ============================================================
 % 2.4 Oversmoothing
@@ -505,7 +519,8 @@ While these asymptotic results help explain why oversmoothing can occur, they do
 
 Figure~\ref{fig:oversmoothing-concept} illustrates the qualitative idea considered in this thesis. Node representations that are initially separated can move closer together as neighborhood information is repeatedly aggregated. The figure is meant to provide a simplified illustration of how node representations can become less diverse. It does not suggest that this process occurs in the same way for every graph, network architecture, or training setup.
 
-A further distinction is essential for the empirical analysis in this thesis. Oversmoothing describes a change in the geometry or information content of node representations, but oversmoothing itself is not equivalent to a decrease in predictive accuracy. If all node representations become indistinguishable and lose their class-relevant information, a classifier can no longer distinguish between nodes that require different predictions. However, before complete representation collapse occurs, smoothing may reduce irrelevant differences between node representations while maintaining or even enhancing their class-related separability. Conversely, predictive performance can decrease for reasons other than oversmoothing, including optimization difficulties, an uninformative receptive field, or a mismatch between the graph structure and the learning task \cite{kormann2026position,arnaiz2026demystifying}.
+A further important distinction concerns the relationship between oversmoothing and predictive performance. While excessive smoothing can remove class-relevant information, moderate smoothing may preserve or even improve class separability. Predictive degradation may also arise from optimization difficulties, uninformative receptive fields or a mismatch between graph structure and the learning task
+\cite{kormann2026position,arnaiz2026demystifying}.
 
 This distinction has received increasing attention in recent work. Kormann et al.\ report that methods designed to mitigate oversmoothing can preserve representation diversity without consistently producing corresponding improvements in predictive performance \cite{kormann2026position}. Arnaiz-Rodriguez and Errica similarly argue that performance degradation should not be attributed to oversmoothing by default and emphasize that task-relevant representation separability is more directly linked to predictive performance \cite{arnaiz2026demystifying}. For this reason, the experiments in this thesis evaluate predictive performance and representation diagnostics separately. Evidence of representation collapse is considered an indication of oversmoothing only when it is considered together with the corresponding model performance.
 
@@ -616,8 +631,8 @@ representations remain centered and their total pairwise squared distance is fix
     \label{eq:pairnorm-tpsd-constant}
 \end{equation}
 
-PairNorm therefore does not prescribe which individual nodes should be close to or distant from one another. Instead, it constrains the global geometry of the complete set of node representations. Message passing can still make some representations more similar, but a simultaneous collapse of all node representations is prevented by maintaining their overall spread. This is important because PairNorm does not modify the graph
-topology or the number of message-passing steps. However, since its normalization statistics are computed across nodes, it can introduce computational dependencies beyond the local message-passing receptive field.
+PairNorm therefore does not prescribe which individual nodes should be close to or distant from one another. Instead, it constrains the global geometry of the complete set of node representations. Message passing can still make some representations more similar, but a simultaneous collapse of all node representations is prevented by maintaining their overall spread \cite{zhao2020pairnorm}. Although PairNorm does not modify the graph topology
+or the number of message-passing steps, its normalization statistics are computed across all nodes. Consequently, a change in one node representation can affect the normalized representations of other nodes, even if they are outside its local message-passing receptive field.
 
 This geometric effect is illustrated in Figure~\ref{fig:pairnorm-concept}. Repeated aggregation can initially move distinct node representations toward a more concentrated region of the embedding space. PairNorm first recenters these representations and after that it rescales their global spread. The figure should not be understood as suggesting that all distances between nodes are preserved or that their original positions are recovered. Rather, it visualizes the global constraint that prevents the complete representation set from contracting without bound.
 
@@ -667,7 +682,7 @@ followed by matched comparisons on four selected datasets. Controlled homophily 
 
 The second empirical part investigates oversquashing through a controlled long-range benchmark, direct source-target sensitivity measurements and structural interventions on natural real-world graphs. These experiments examine whether structural and computational limitations affect the transmission of information required for classification.
 
-Both empirical parts follow a common evaluation principle: predictive degradation alone is not considered sufficient to identify its underlying cause. Instead, the analysis examines whether performance, diagnostic measurements and controlled interventions provide consistent evidence for the investigated mechanisms.
+Both empirical parts follow a common evaluation principle according to which predictive degradation alone is insufficient to identify its underlying cause. Instead, the analysis examines whether performance, diagnostic measurements and controlled interventions provide consistent evidence for the investigated mechanisms.
 
 The following subsections introduce the real-world datasets, the general evaluation protocol and the
 representation diagnostics used in the oversmoothing analysis. The additional sensitivity diagnostics are introduced separately in the oversquashing experiments.
@@ -680,6 +695,8 @@ As outlined in the previous section, the real-world evaluation consists of 15 no
 Table~\ref{tab:dataset-overview} summarizes the dataset characteristics. The number of edges in the table refers to unique undirected node pairs. The feature count denotes the dimensionality of the input feature vector, and the number of classes specifies the possible prediction labels. The edge-homophily values use the raw class-label definition introduced in Section~2.3. The table also contains the dataset loader and corresponding source for each employed dataset version.
 
 The dataset collection deliberately includes both relatively homophilous and strongly heterophilous graphs to cover a broad range of graph characteristics. The datasets also differ substantially in size. This diversity is useful for evaluating whether a pattern associated with increasing network depth is specific to one benchmark or appears across substantially different graph-learning conditions.
+
+Results on Chameleon and Squirrel should be interpreted with caution due to the known risk of train-test leakage caused by duplicate nodes in the original dataset versions \cite{platonov2023critical}.
 
 \begin{table}[H]
 \centering
@@ -748,7 +765,9 @@ Throughout the experiments, model training, model selection and final performanc
 
 In each node-classification experiment, labeled nodes are divided into training, validation and test sets following the respective experimental protocol. Training labels are used to update the model parameters, while validation labels are used to select checkpoints and, where applicable, model configurations and hyperparameters. Test labels are used exclusively to evaluate the predictive performance of the selected model and do not influence model selection.
 
-The main predictive measure is test accuracy, which represents the proportion of test nodes that are correctly classified. It is calculated as
+Test accuracy is used as the primary predictive measure because it provides a consistent and directly interpretable basis for comparing model performance across experimental conditions, and the analysis focuses on overall predictive degradation rather than class-specific performance.
+
+Formally, test accuracy is defined as the proportion of correctly classified test nodes:
 
 \begin{equation}
 \operatorname{Acc}_{\mathrm{test}}
@@ -793,13 +812,13 @@ squared differences between neighboring nodes, NDE compares the average squared 
 \operatorname{NDE}(H)
 =
 \frac{
-\frac{1}{|E|}
-\sum_{\{u,v\}\in E}
-\|\mathbf{h}_u-\mathbf{h}_v\|_2^2
+    \frac{1}{|E|}
+    \sum_{(u,v)\in E}
+    \|\mathbf{h}_u-\mathbf{h}_v\|_2^2
 }{
-\frac{1}{|V|}
-\sum_{v\in V}\|\mathbf{h}_v\|_2^2
-+\varepsilon
+    \frac{1}{|V|}
+    \sum_{v\in V}\|\mathbf{h}_v\|_2^2
+    +\varepsilon
 },
 \label{eq:nde}
 \end{equation}
@@ -887,7 +906,7 @@ operation. For these reasons, cosine distances are used only as supporting measu
 
 The subsequent experiments therefore use three distinct types of evidence. Predictive accuracy is used to assess classification performance, while representation diagnostics measure properties of the learned hidden vectors and matched interventions examine how both quantities respond when depth, normalization, graph topology, or optimization settings change.
 
-When a deep model exhibits both a severe accuracy decrease and a strong reduction in representation diversity, this provides evidence consistent with an oversmoothing-related failure. If an intervention preserves representation diversity and improves accuracy in the same controlled condition, the evidence becomes stronger. Nevertheless, such co-occurrence does not establish that the measured diagnostic causally mediates the accuracy improvement. PairNorm can also change optimization dynamics, and graph interventions can alter the information available to the model.
+When a deep model exhibits both a severe accuracy decrease and a strong reduction in representation diversity, this provides evidence consistent with an oversmoothing-related failure \cite{zhao2020pairnorm}. If an intervention preserves representation diversity and improves accuracy in the same controlled condition, the evidence becomes stronger \cite{zhao2020pairnorm,kormann2026position}. Nevertheless, such co-occurrence does not establish that the measured diagnostic causally mediates the accuracy improvement. PairNorm can also change optimization dynamics, and graph interventions can alter the information available to the model.
 
 Conversely, a high NDE or effective rank does not guarantee accurate predictions. This distinction is essential for identifying the conditions in which oversmoothing is a useful explanation for deep-GNN degradation and those in which additional factors must be considered.
 
@@ -956,9 +975,9 @@ The screening also contains cases in which adding PairNorm candidates provides l
 \label{fig:realworld-pairnorm}
 \end{figure}
 
-Taken together, the broad screening provides an initial answer to RQ1. Depth-related predictive degradation varies substantially across datasets
-and selected model configurations. PairNorm can improve performance in certain settings, but its effect is neither uniform nor sufficient to establish
-an oversmoothing explanation.
+Taken together, the broad screening provides an initial answer to RQ1. Depth-related predictive degradation varies substantially across datasets and model configurations, indicating that increasing network depth does not necessarily reduce predictive performance. Raw edge
+homophily alone does not explain the observed differences, suggesting that the relationship between depth and accuracy must be examined under more controlled conditions. PairNorm can partially mitigate predictive degradation,
+but its effectiveness remains dependent on the experimental setting and does not establish oversmoothing as the underlying cause.
 
 Since the selected configurations can differ in architecture and hyperparameters, the following experiments investigate depth-related degradation
 under more closely matched and controlled conditions.
@@ -974,6 +993,7 @@ training runs. Consequently, identical model configurations may have different r
 \label{tab:broad-screening-results}
 \scriptsize
 
+\begin{adjustbox}{max width=0.98\linewidth,center}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccc@{}}
 \toprule
 Dataset & Phase 1 baseline & Phase 1 full &
@@ -1086,10 +1106,11 @@ Amazon-Ratings &
 
 \bottomrule
 \end{tabular*}
+\end{adjustbox}
 \end{table}
 \end{landscape}
 
-\section{Selected Real-World Cases}
+\section{Depth and PairNorm Effects on Selected Real-World Datasets}
 \label{sec:selected-realworld}
 
 The broad screening in the previous section showed that depth-related degradation and PairNorm effects vary substantially across datasets. However, the validation-selected comparisons do not necessarily isolate the effect of normalization, as the selected configurations may differ in architecture and hyperparameters. The next experiment therefore focuses on matched GraphSAGE comparisons across four datasets and examines both predictive performance and hidden-representation geometry.
@@ -1124,16 +1145,21 @@ Actor & GS / GS+PN & 4, 8 & 128 & 10\\
 
 A comparison of the eight-layer models alone would show whether PairNorm changes performance at a fixed depth. It would not, however, establish whether PairNorm specifically reduces the degradation associated with increasing depth. For this reason, the analysis compares the change from four to eight layers for both models.
 
-Let $\operatorname{Acc}_{L4}$ and $\operatorname{Acc}_{L8}$ denote test accuracy at the validation-selected checkpoint for models with four and eight message-passing layers, respectively. Define the depth loss as
-
+\begin{definition}[Depth Loss]
+\label{def:depth-loss}
+Let $\operatorname{Acc}_{L4}$ and $\operatorname{Acc}_{L8}$
+denote the test accuracies at the validation-selected
+checkpoints for models with four and eight message-passing
+layers, respectively. The depth loss is defined as
 \begin{equation}
-\operatorname{DepthLoss}
-=
-\operatorname{Acc}_{L4}
--
-\operatorname{Acc}_{L8}.
-\label{eq:depth-loss}
+    \operatorname{DepthLoss}
+    =
+    \operatorname{Acc}_{L4}
+    -
+    \operatorname{Acc}_{L8}.
+    \label{eq:depth-loss}
 \end{equation}
+\end{definition}
 
 A positive depth loss indicates that the deeper network performs worse, whereas a negative value would mean that the eight-layer model achieves higher accuracy.
 
@@ -1257,11 +1283,7 @@ The selected real-world experiments demonstrated that the effect of PairNorm dif
 
 The experiment uses PubMed and Roman-Empire as two contrasting graph-learning environments. PubMed has relatively high raw edge homophily in its natural topology, while Roman-Empire is strongly heterophilous. Both datasets retain their original node features and class labels, but their graph edges are modified to obtain specified target homophily values.
 
-The controlled graphs target raw edge homophily values of
-
-\[
-h\in\{0.1,0.5,0.9\}.
-\]
+The controlled graphs target raw edge homophily values of $h\in\{0.1,0.5,0.9\}$.
 
 A value of $h=0.1$ indicates that approximately 10\% of the undirected edges connect nodes with the same class label. At $h=0.9$, approximately 90\% connect nodes belonging to the same class. The intermediate setting $h=0.5$ provides a third condition between these two extremes.
 
@@ -1277,13 +1299,7 @@ The initial controlled exploration evaluates several network depths, including t
 
 The refined factorial design uses GraphSAGE and GraphSAGE+PairNorm with 128 hidden dimensions. Unlike the initial exploration, it systematically combines five graph seeds with five model-initialization seeds, resulting in 25 runs per condition. This larger design allows the observed behavior to be examined across both different graph realizations and model initializations. Each configuration is trained for 2400 epochs, and split 0 is used for training, validation and testing.
 
-For two datasets, three homophily targets, two model variants, two depths, five graph seeds and five initialization seeds, the design contains
-
-\[
-2\cdot3\cdot2\cdot2\cdot5\cdot5=600
-\]
-
-experimental cells.
+The factorial design comprises 600 experimental cells across two datasets, three homophily targets, two model variants, two depths, five graph seeds and five initialization seeds.
 
 \begin{table}[H]
 \centering
@@ -1351,44 +1367,65 @@ At $h=0.5$, Roman-Empire GraphSAGE reaches 71.82\%, compared with 78.68\% under 
 
 The clearest counterexample appears at Roman-Empire $h=0.9$. Baseline GraphSAGE reaches 98.55\% accuracy, while GraphSAGE+PairNorm reaches 98.13\%. PairNorm therefore produces a small negative difference of 0.42 percentage points. Nevertheless, NDE increases from 0.082 to 0.187 and effective rank increases from 9.969 to 17.178. Normalization leads to substantial changes in representation geometry, but these changes are not accompanied by an improvement in predictive performance.
 
-This result demonstrates that greater representation diversity is not sufficient for improved classification. When the baseline already performs very strongly, additional geometric spread may not provide useful information for the task. Normalization may also modify node representations that already contain information effectively used by the classifier. Although the experiment does not determine which explanation plays the greater role, the results indicate that greater representation diversity does not necessarily lead to higher predictive accuracy.
+This result demonstrates that greater representation diversity is not sufficient for improved classification.
+When the baseline already performs very strongly, increasing the distances between node representations
+may not improve class separability. Normalization may also modify node representations that already contain information effectively used by the classifier. However, the experiment does not determine which explanation plays the greater role.
 
-\begin{landscape}
-\begin{table}[p]
+\begin{table}[htbp]
 \centering
-\caption{Eight-layer endpoint results from the initial low-label controlled-homophily exploration, based on five
-runs per condition. Accuracy is evaluated at the best-validation checkpoint. NDE and effective rank are measured at epoch 2400.}
+\caption{Eight-layer endpoint results from the initial
+low-label controlled-homophily exploration, based on five
+runs per condition. Accuracy is evaluated at the
+best-validation checkpoint. NDE and effective rank are
+measured at epoch 2400.}
 \label{tab:controlled-results}
+
 \small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.2}
+
+\begin{adjustbox}{max width=\linewidth,center}
 \begin{tabular}{lrrrrrrrr}
 \toprule
-Dataset & $h$ & GS acc. & PN acc. & PN effect &
-GS NDE & PN NDE & GS rank & PN rank\\
+Dataset & $h$ &
+\makecell{GS\\acc.} &
+\makecell{PN\\acc.} &
+\makecell{PN\\effect} &
+\makecell{GS\\NDE} &
+\makecell{PN\\NDE} &
+\makecell{GS\\rank} &
+\makecell{PN\\rank}\\
 \midrule
-PubMed & 0.1 & 39.94\% & 83.49\% & +43.55 pp &
+
+PubMed & 0.1 & 39.94\% & 83.49\% & +43.55 &
 $5.20\times10^{-26}$ & 2.652 & 1.000 & 4.688\\
-PubMed & 0.5 & 39.94\% & 78.09\% & +38.15 pp &
+PubMed & 0.5 & 39.94\% & 78.09\% & +38.15 &
 $2.79\times10^{-20}$ & 1.404 & 1.000 & 4.814\\
-PubMed & 0.9 & 78.80\% & 88.56\% & +9.76 pp &
+PubMed & 0.9 & 78.80\% & 88.56\% & +9.76 &
 0.134 & 0.231 & 2.534 & 3.476\\
-Roman-Empire & 0.1 & 51.89\% & 55.56\% & +3.67 pp &
+
+\midrule
+
+Roman-Empire & 0.1 & 51.89\% & 55.56\% & +3.67 &
 1.211 & 1.685 & 11.278 & 16.968\\
-Roman-Empire & 0.5 & 71.82\% & 78.68\% & +6.86 pp &
+Roman-Empire & 0.5 & 71.82\% & 78.68\% & +6.86 &
 0.284 & 0.726 & 11.579 & 20.027\\
-Roman-Empire & 0.9 & 98.55\% & 98.13\% & -0.42 pp &
+Roman-Empire & 0.9 & 98.55\% & 98.13\% & -0.42 &
 0.082 & 0.187 & 9.969 & 17.178\\
+
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 
 \smallskip
 \parbox{\linewidth}{\footnotesize
 \textit{Note.} GS = GraphSAGE; PN = GraphSAGE+PairNorm;
-acc. = test accuracy; pp = percentage points;
+acc. = test accuracy;
 $h$ = target raw edge homophily.
-PN effect is PN accuracy minus GS accuracy.
+PN effect is PN accuracy minus GS accuracy,
+expressed in percentage points.
 }
 \end{table}
-\end{landscape}
 
 The comparison between PubMed and Roman-Empire is important for the interpretation of homophily. Both datasets were rewired toward the same numerical targets, yet their predictive behavior and representation diagnostics differed substantially. Moreover, because the datasets have different numbers of classes and class distributions, the same raw edge-homophily value does not necessarily indicate the same level of same-class connectivity relative to what would be expected by chance. Therefore, identical homophily targets do not necessarily imply the same tendency for nodes to connect to others with the same label across the two datasets.
 
@@ -1409,10 +1446,10 @@ The Roman-Empire condition exhibits a different temporal pattern. Both models re
 
 Taken together, the controlled-homophily and temporal analyses extend the endpoint findings and reinforce the conclusion that representation geometry alone cannot fully explain predictive performance. This motivates a further controlled investigation in which graph structure and node-feature information can be varied independently. A synthetic contextual stochastic block model is used for this purpose.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{figures/fig10_temporal_recovery.pdf}
-\caption{Temporal representation dynamics for controlled PubMed at $h=0.1$ and Roman-Empire at $h=0.9$, both at eight layers. The curves show normalized Dirichlet energy and effective-rank ratio across training epochs. Persistent representation compression and non-collapsed dynamics are compared without assuming that training itself is the sole cause of the observed geometry.}
+\caption{Temporal representation dynamics for controlled PubMed at $h=0.1$ and Roman-Empire at $h=0.9$, both at eight layers. The curves show normalized Dirichlet energy and effective-rank ratio across training epochs. Shaded areas indicate one standard deviation around the respective mean. Persistent representation compression and non-collapsed dynamics are compared without assuming that training itself is the sole cause of the observed geometry.}
 \label{fig:temporal-recovery}
 \end{figure}
 
@@ -1431,17 +1468,9 @@ A stochastic block model generates graph connections according to a partition of
 
 Deshpande et al.\ introduce and analyze contextual stochastic block models that combine a graph with high-dimensional node covariates associated with latent communities \cite{deshpande2018csbm}. Their work provides the conceptual basis for the synthetic setting used here. However, the graph generator in this thesis is a controlled experimental variant and does not reproduce the original probabilistic model of Deshpande et al.\ exactly. The specific node count, edge-generation parameters, Gaussian feature construction and experimental splits are design choices made for this study.
 
-Each generated graph contains 2,000 nodes belonging to two balanced classes of 1,000 nodes each. Every node receives a 64-dimensional feature vector. The target average degree is 20, and the class-label edge-homophily targets are again 
+Each generated graph contains 2,000 nodes belonging to two balanced classes of 1,000 nodes each. Every node receives a 64-dimensional feature vector. The target average degree is 20, and the class-label edge-homophily targets are again $h\in\{0.1,0.5,0.9\}$.
 
-\[
-h\in\{0.1,0.5,0.9\}.
-\]
-
-Node features are constructed by combining isotropic Gaussian noise with a class-specific shift along a randomly selected unit direction. The distance between the class means is determined by the feature-signal parameter,
-
-\[
-\mathrm{FS}\in\{0.25,0.50\}.
-\]
+Node features are constructed by combining isotropic Gaussian noise with a class-specific shift along a randomly selected unit direction. The distance between the class means is determined by the feature-signal parameter, $\mathrm{FS}\in\{0.25,0.50\}$.
 
 The feature-signal parameter determines the strength of the class-dependent information in the generated node features. Higher values increase the separation between class means while leaving the target graph homophily unchanged.
 
@@ -1456,7 +1485,7 @@ The compared models are GraphSAGE and GraphSAGE+PairNorm, using a hidden dimensi
 The primary experimental design consists of 180 runs, covering three homophily targets, two feature-signal strengths, two model variants, three network depths and five random seeds. Additional experiments with different depths are conducted to investigate more precisely when performance degradation begins. These follow-up runs should not be confused with the 180-run primary factorial.
 
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \caption{Controlled synthetic cSBM experimental design. The graph and feature generator is a thesis-specific variant inspired by the joint graph-and-covariate setting of Deshpande et al.\ \cite{deshpande2018csbm}.}
 \label{tab:csbm-design}
@@ -1536,7 +1565,10 @@ The representation diagnostics provide additional evidence. In the deep baseline
 
 These findings reveal a strong association between the critical increase in network depth, severe compression of node representations and a collapse in predictive performance.  Under the same controlled conditions, PairNorm preserves greater representation diversity and avoids the corresponding loss in classification accuracy.
 
-The evidence is therefore consistent with an oversmoothing-related mechanism contributing to the observed baseline failure. However, even this clear intervention result does not establish representation collapse as the sole causal explanation. PairNorm also alters how hidden representations are transformed during training, potentially affecting optimization and the propagation of task-relevant information.
+The evidence is therefore consistent with an oversmoothing-related mechanism contributing to the observed baseline failure. However, this intervention
+does not establish representation collapse as the sole causal explanation. PairNorm may also influence
+optimization and the propagation of task-relevant information. These potential effects are examined in the subsequent experiments in
+Sections~\ref{sec:lr-sensitivity}, \ref{sec:pairnorm-ablation} and~\ref{sec:direct-source-target-sensitivity}.
 
 An additional limitation concerns the effective-rank diagnostic. Across the synthetic experiments, effective rank does not consistently track changes in predictive accuracy. In particular, higher effective rank or greater pairwise distances do not necessarily correspond to better classification performance. These findings highlight the importance of considering multiple representation diagnostics rather than relying on a single metric as a universal measure of information preservation.
 
@@ -1553,22 +1585,44 @@ The remaining experiments examine whether these patterns are robust to changes i
 % ============================================================
 
 
-\section{Learning-Rate Sensitivity}
+\subsection{Learning-Rate Sensitivity}
 \label{sec:lr-sensitivity}
 
-The previous controlled experiments revealed settings in which deeper GraphSAGE models suffer substantial losses in predictive accuracy alongside severe compression of their learned representations. However, poor performance under a specific training configuration does not necessarily imply that the architecture is incapable of learning the task. Optimization settings may influence whether the model reaches a useful solution, and PairNorm may change these optimization dynamics in addition to modifying representation geometry.
+The previous controlled experiments revealed settings in which deeper GraphSAGE models suffer substantial losses in predictive accuracy alongside severe representation compression. However, poor performance under a specific training configuration does not necessarily imply that the architecture is incapable of learning the task. Optimization settings may influence whether the model reaches a useful solution.
 
-The learning-rate sensitivity experiment investigates this competing explanation directly. It focuses on the controlled $h=0.1$ versions of PubMed and Roman-Empire, using eight-layer GraphSAGE with and without PairNorm and a hidden dimension of 128.
+The learning-rate sensitivity experiment investigates this competing explanation. The learning rate determines the step size used when updating the model parameters during optimization. If it is too small relative to the available training budget, learning may proceed
+too slowly. In contrast, an excessively large learning rate can lead to unstable optimization. The appropriate
+value may therefore depend on the architecture, normalization procedure and properties of the learning task.
 
-The learning rate determines the step size used when updating the model parameters during optimization. If it is too small relative to the available training budget, learning may proceed too slowly to reach a useful solution. In contrast, an excessively large learning rate can lead to unstable optimization or cause the model to move away from promising parameter configurations. The appropriate value may therefore depend on the architecture, normalization procedure and properties of the training task.
+The experimental design is summarized in
+Table~\ref{tab:lr-sensitivity-design}.
 
-Four learning rates are evaluated:
+\begin{table}[htbp]
+\centering
+\caption{Experimental design for the learning-rate
+sensitivity analysis.}
+\label{tab:lr-sensitivity-design}
+\small
+\begin{tabular}{ll}
+\toprule
+Factor & Setting\\
+\midrule
+Datasets & PubMed, Roman-Empire\\
+Target homophily & 0.1\\
+Models & GraphSAGE, GraphSAGE+PairNorm\\
+Depth & 8\\
+Hidden dimension & 128\\
+Learning rates & 0.001, 0.003, 0.01, 0.03\\
+Graph seeds & 5\\
+Initialization seeds & 5\\
+Runs per configuration & 25\\
+Total runs & 400\\
+\bottomrule
+\end{tabular}
+\end{table}
 
-\[
-\eta\in\{0.001,0.003,0.01,0.03\}.
-\]
-
-For each dataset, model variant and learning rate, five graph seeds are combined with five initialization seeds. This produces 25 training runs for each configuration and 400 runs in total. The results are first averaged across model initializations for each graph seed. The five graph-level averages are then used to summarize performance. Here, the learning-rate selection is performed using validation accuracy rather than test accuracy.
+The results are first averaged across model initializations for each graph seed. The five graph-level averages are then used to summarize
+performance. Learning-rate selection is performed using validation accuracy rather than test accuracy.
 
 Figure~\ref{fig:lr-sensitivity} compares the resulting test accuracies. The two datasets exhibit substantially different sensitivity patterns.
 
@@ -1609,7 +1663,7 @@ The ablation is evaluated in three contrasting conditions. The first is controll
 
 All three conditions use eight-layer GraphSAGE and a hidden dimension of 128. PubMed and Roman-Empire use learning rate 0.01, while the selected cSBM ablation uses learning rate 0.03. These values apply only to the ablation experiments and are different from the default learning rate used in the main cSBM experiment.
 
-Each condition contains five graph seeds and five initialization seeds. Figure~\ref{fig:pairnorm-ablation} first averages initialization results within each graph seed and then summarizes the five graph-level means. Table~\ref{tab:pairnorm-ablation} instead reports the mean and standard deviation across the 25 individual runs. Both therefore use the same data but provide different statistical perspectives.
+Each condition contains five graph seeds and five initialization seeds, resulting in 25 runs per configuration. Table~\ref{tab:pairnorm-ablation} reports the mean and standard deviation across these individual runs. The results characterize variability across both graph realizations and model initializations.
 
 \subsection{Ablation Results}
 \label{sec:pairnorm-ablation-results}
@@ -1636,74 +1690,86 @@ The cSBM representation diagnostics further show that effective rank alone is no
 
 In contrast, normalized Dirichlet energy increases substantially for all successful cSBM variants. However, this does not establish that the energy increase causes their predictive improvement. Both measurements respond to the intervention, and the normalization operations can change several properties of the model simultaneously.
 
-Taken together, the three ablation conditions show that the contributions of PairNorm's centering and scaling operations depend on the experimental setting. Scaling accounts for most of the performance recovery observed on PubMed, while either operation alone achieves near-perfect accuracy in the selected cSBM condition. In contrast, neither operation provides a meaningful improvement over the already strong Roman-Empire baseline. These findings indicate that no single normalization component consistently explains PairNorm's effectiveness and that changes in representation geometry do not necessarily translate into improved predictive performance.
+Taken together, the three ablation conditions show that the contributions of PairNorm's centering and scaling operations depend on the experimental setting. Scaling accounts for most of the performance recovery observed on PubMed, while either operation alone achieves near-perfect accuracy in the selected cSBM condition. In contrast, neither operation provides a meaningful improvement over the already strong Roman-Empire baseline.
 
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\linewidth]{figures/fig13_pairnorm_component_ablation.pdf}
-\caption{PairNorm component ablations for controlled PubMed, Roman-Empire and cSBM conditions. Each row compares predictive accuracy, normalized Dirichlet energy and effective rank across baseline, center-only, scale-only and full PairNorm variants. Results are first averaged over five initializations within each graph seed, with graph-level variability shown by the error bars.}
-\label{fig:pairnorm-ablation}
-\end{figure}
+Overall, no single normalization component consistently explains PairNorm's effectiveness. The ablation results further demonstrate that changes in representation geometry do not necessarily translate into improved predictive performance, limiting the interpretation of PairNorm solely as a countermeasure against oversmoothing.
 
-\begin{landscape}
-\begin{table}[p]
+
+
+\begin{table}[H]
 \centering
-\caption{PairNorm component-ablation results. Values are mean $\pm$ standard deviation across 25 individual runs per condition and variant. Accuracy is reported at the validation-selected checkpoint, while representation diagnostics are measured at the fixed final epoch.}
+\caption{PairNorm component-ablation results. Values are mean
+$\pm$ standard deviation across 25 individual runs per
+condition and variant. Accuracy is reported at the
+validation-selected checkpoint, while representation
+diagnostics are measured at the fixed final epoch.}
 \label{tab:pairnorm-ablation}
+
 \small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.2}
+
+\begin{adjustbox}{max width=\linewidth,center}
 \begin{tabular}{llrrrr}
 \toprule
-Condition & Variant & LR & Test accuracy &
-NDE & Effective rank\\
+Condition & Variant & LR &
+\makecell{Test\\accuracy (\%)} &
+NDE & \makecell{Effective\\rank}\\
 \midrule
-PubMed ($h=0.1$) &
-Baseline & 0.01 & $39.94\pm0.00$\% &
+
+\makecell[l]{PubMed\\($h=0.1$)} &
+Baseline & 0.01 & $39.94\pm0.00$ &
 $(5.34\pm26.1)\times10^{-16}$ & $1.043\pm0.145$\\
 &
-Center only & 0.01 & $39.94\pm0.00$\% &
+Center only & 0.01 & $39.94\pm0.00$ &
 $(6.17\pm28.3)\times10^{-31}$ & $0.000\pm0.000$\\
 &
-Scale only & 0.01 & $80.82\pm1.00$\% &
+Scale only & 0.01 & $80.82\pm1.00$ &
 $1.967\pm0.121$ & $3.719\pm0.214$\\
 &
-Full PairNorm & 0.01 & $83.28\pm0.52$\% &
+Full PairNorm & 0.01 & $83.28\pm0.52$ &
 $2.689\pm0.149$ & $4.539\pm0.211$\\
+
 \midrule
-Roman-Empire ($h=0.9$) &
-Baseline & 0.01 & $98.38\pm0.29$\% &
+
+\makecell[l]{Roman-Empire\\($h=0.9$)} &
+Baseline & 0.01 & $98.38\pm0.29$ &
 $0.073\pm0.028$ & $9.895\pm0.763$\\
 &
-Center only & 0.01 & $98.23\pm0.37$\% &
+Center only & 0.01 & $98.23\pm0.37$ &
 $0.061\pm0.043$ & $1.894\pm0.927$\\
 &
-Scale only & 0.01 & $97.86\pm0.35$\% &
+Scale only & 0.01 & $97.86\pm0.35$ &
 $0.128\pm0.030$ & $14.796\pm3.171$\\
 &
-Full PairNorm & 0.01 & $98.21\pm0.22$\% &
+Full PairNorm & 0.01 & $98.21\pm0.22$ &
 $0.173\pm0.017$ & $16.413\pm1.117$\\
+
 \midrule
-cSBM ($h=0.1$, FS=0.50) &
-Baseline & 0.03 & $54.00\pm13.73$\% &
+
+\makecell[l]{cSBM\\($h=0.1$)\\(FS=0.50)} &
+Baseline & 0.03 & $54.00\pm13.73$ &
 $0.120\pm0.415$ & $2.389\pm2.111$\\
 &
-Center only & 0.03 & $99.87\pm0.20$\% &
+Center only & 0.03 & $99.87\pm0.20$ &
 $3.610\pm0.049$ & $1.760\pm0.351$\\
 &
-Scale only & 0.03 & $99.68\pm0.42$\% &
+Scale only & 0.03 & $99.68\pm0.42$ &
 $2.542\pm0.203$ & $1.301\pm0.061$\\
 &
-Full PairNorm & 0.03 & $99.87\pm0.24$\% &
+Full PairNorm & 0.03 & $99.87\pm0.24$ &
 $3.600\pm0.038$ & $1.910\pm0.308$\\
+
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 
 \smallskip
 \parbox{\linewidth}{\footnotesize
 \textit{Note.} LR = learning rate; FS = feature signal;
-NDE = normalized Dirichlet energy. 
+NDE = normalized Dirichlet energy.
 }
 \end{table}
-\end{landscape}
 
 \section{Oversmoothing Synthesis}
 \label{sec:oversmoothing-synthesis}
@@ -1764,7 +1830,9 @@ the target, the relevant information may become increasingly difficult to preser
 Alon and Yahav \cite{alon2021bottleneck} describe oversquashing as a limitation that arises when information originating from
 an increasing number of nodes must be compressed into fixed-dimensional representations. Depending on the graph structure, the number of nodes within a receptive field can increase rapidly with message-passing depth, while the dimensionality of the individual node representations remains the same. As a result, the network may struggle to retain the individual contributions of different nodes that are relevant to a particular prediction.
 
-However, the amount of information that must be preserved depends on the learning task. For example, if a prediction depends only on the sum or average of several input values, a relatively low-dimensional representation may be sufficient. In contrast, if a task requires the value of a particular source node to be recovered, the network may need to preserve more detailed information about that node.
+However, the amount of information that must be preserved depends on the learning task. For example, in a sensor
+network, estimating the average temperature across a region requires only aggregated information, for which a relatively low-dimensional representation may be sufficient. In contrast, if the task requires recovering the temperature measured by a particular distant sensor,
+the network must preserve source-specific information rather than merely an aggregate of the measurements.
 
 The growth of the receptive field alone is therefore not sufficient to establish that oversquashing poses a significant limitation for a given task
 \cite{kormann2026position}.
@@ -1832,12 +1900,7 @@ Following the sensitivity-based formulation of Topping et al.\ \cite{topping2022
 
 Here, $\mathbf{x}_s$ denotes the input feature vector of source node $s$, and $J_{t,s}^{(L)}$ denotes the Jacobian matrix measuring the sensitivity of the target representation to the source features after $L$ message-passing layers.
 
-If the input feature vector contains $p_0$ components and the target representation contains $p$ components, the Jacobian has the dimensions
-
-\[
-    J_{t,s}^{(L)}
-    \in \mathbb{R}^{p\times p_0}.
-\]
+If the input feature vector contains $p_0$ components and the target representation contains $p$ components, the Jacobian has the dimensions $J_{t,s}^{(L)}\in\mathbb{R}^{p\times p_0}$.
 
 Each entry of the Jacobian describes the local response of one component of the target representation to a change in one component of the source feature vector.
 
@@ -2205,11 +2268,7 @@ To investigate whether the observed behavior is also present when sensitivity is
 \subsection{Experimental Design and Sensitivity Diagnostics}
 \label{sec:direct-sensitivity-design}
 
-Rather than repeating the complete structural parameter grid, the experiment focuses on four representative conditions,
-
-\[
-    (d,B)\in\{(2,1),(2,8),(8,1),(8,8)\}.
-\]
+Rather than repeating the complete structural parameter grid, the experiment focuses on four representative conditions, $(d,B)\in\{(2,1),(2,8),(8,1),(8,8)\}$.
 
 These conditions combine short and long source-target distances with the smallest and largest bottleneck widths.
 
@@ -2422,27 +2481,68 @@ whether stronger structural modifications lead to greater predictive improvement
 \subsection{Intervention Budgets and Training Configuration}
 \label{sec:rewiring-budget-design}
 
-Three edge-addition budgets of 0.5\%, 1\% and 2\% of the original undirected edge count are evaluated.
-These correspond to 222, 443 and 886 additional edges on PubMed, and 165, 329 and 659 edges on Roman-Empire.
+Multiple edge-addition budgets are evaluated to investigate whether an observed predictive advantage or disadvantage is
+specific to one intervention strength. The intervention budgets and training configurations are summarized in
+Table~\ref{tab:rewiring-design}.
 
-Considering multiple budgets allows the analysis to investigate whether an observed predictive advantage or disadvantage is specific to one intervention strength.
+Both GraphSAGE and GraphSAGE+PairNorm use the same underlying architecture. The first seven layers produce hidden
+representations, while the final layer produces the class logits. PairNorm is applied before ReLU activation and dropout in the hidden layers.
 
-Both GraphSAGE and GraphSAGE+PairNorm are evaluated with eight message-passing layers and 128 hidden dimensions. The first seven layers produce hidden representations, while the final layer produces the class logits. PairNorm is applied before ReLU activation and dropout in the hidden layers.
+Unlike the root-mean-square scaling used in the synthetic benchmark, the real-world PairNorm implementation uses centering followed by scaling with the mean of the individual stabilized Euclidean norms. Consequently, the two implementations are not mathematically identical, and their
+effects are interpreted within their respective experimental settings.
 
-Unlike the root-mean-square scaling used in the synthetic benchmark, the real-world PairNorm implementation uses centering followed by scaling with the mean of the individual stabilized Euclidean norms. Consequently, the two implementations are not mathematically identical,
-and their effects are interpreted within their respective experimental settings.
+\begin{table}[H]
+\centering
+\caption{Experimental design for the real-world structural
+interventions and budget robustness analysis.}
+\label{tab:rewiring-design}
+\small
+\begin{tabular}{ll}
+\toprule
+Factor & Setting\\
+\midrule
+Datasets & PubMed, Roman-Empire\\
+Structural conditions & Original, random, targeted\\
+Edge-addition budgets & 0.5\%, 1\%, 2\%\\
+Additional edges (PubMed) & 222, 443, 886\\
+Additional edges (Roman-Empire) & 165, 329, 659\\
+\midrule
+Models & GraphSAGE, GraphSAGE+PairNorm\\
+Message-passing depth & 8\\
+Hidden dimension & 128\\
+Train / validation / test & 5\% / 10\% / 85\%\\
+Training epochs & 2400\\
+Optimization & Full-graph\\
+Optimizer & Adam \cite{kingma2015adam}\\
+Loss function & Cross-entropy\\
+Weight decay & 0.0005\\
+Dropout & 0.5\\
+\midrule
+Learning rate (GS, PubMed) & 0.001\\
+Learning rate (GS, Roman-Empire) & 0.01\\
+Learning rate (PN, both datasets) & 0.03\\
+\midrule
+Replicate seeds & 5\\
+Initialization seeds & 3\\
+Total training runs & 420\\
+\bottomrule
+\end{tabular}
 
-Training follows the low-label protocol with 5\% training, 10\% validation and 85\% test nodes. All configurations are trained for 2400 epochs using
-full-graph optimization with Adam \cite{kingma2015adam}, cross-entropy loss, weight decay of 0.0005 and dropout of 0.5.
+\smallskip
+\parbox{\linewidth}{\footnotesize
+\textit{Note.} GS = GraphSAGE; PN = GraphSAGE+PairNorm.
+Edge-addition budgets are relative to the original
+undirected edge count. Original-topology baseline runs
+are shared across all budgets.
+}
+\end{table}
 
-The learning rate is 0.001 for baseline GraphSAGE on PubMed, 0.01 for baseline GraphSAGE on Roman-Empire and 0.03 for both PairNorm configurations. These values remain unchanged across structural conditions and budgets within each dataset and model. Comparisons between
-targeted and random rewiring therefore use identical training hyperparameters, whereas comparisons between GraphSAGE and GraphSAGE+PairNorm do not isolate normalization at an identical learning rate.
+The learning rates remain unchanged across structural conditions and budgets within each dataset and model.
+Comparisons between targeted and random rewiring therefore use identical training hyperparameters, whereas comparisons
+between GraphSAGE and GraphSAGE+PairNorm do not isolate normalization at an identical learning rate.
 
-Five replicate seeds are combined with three initialization seeds. Including the original-topology baselines, which are shared across
-all budgets, the experiment comprises 420 training runs.
-
-Test accuracy is evaluated at the validation-selected checkpoint. Initialization results are averaged within each replicate seed, resulting in five paired observations per condition. These observations represent different split and intervention realizations on the same natural base graph rather than independent natural graph instances.
-
+Test accuracy is evaluated at the validation-selected checkpoint. Initialization results are averaged within each replicate seed, resulting in five paired observations per condition. These observations represent different split and intervention realizations on the same natural base graph
+rather than independent natural graph instances.
 
 \subsection{Structural and Predictive Results}
 \label{sec:rewiring-structural-results}
