@@ -1648,7 +1648,7 @@ The next experiment examines PairNorm itself more closely. In particular, it inv
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\linewidth]{figures/fig12_pubmed_roman_lr_sensitivity.pdf}
-\caption{Learning-rate sensitivity of eight-layer GraphSAGE with and without PairNorm on controlled PubMed and Roman-Empire graphs at $h=0.1$. Results are summarized across five graph seeds after averaging five initialization seeds within each graph. Star markers identify learning rates selected exclusively by validation accuracy.}
+\caption{Learning-rate sensitivity of eight-layer GraphSAGE with and without PairNorm on controlled PubMed and Roman-Empire graphs at $h = 0.1$. Results are summarized across five graph seeds after averaging five initialization seeds within each graph. Error bars indicate one standard deviation across graph-level averages. Yellow circular markers identify learning rates selected exclusively by validation accuracy.}
 \label{fig:lr-sensitivity}
 \end{figure}
 
@@ -2551,22 +2551,17 @@ rather than independent natural graph instances.
 Before investigating predictive performance, it is necessary to verify whether targeted rewiring actually strengthens connectivity across the selected bottleneck more effectively than the degree-matched random control. Otherwise, similar predictive results could simply reflect the absence of a meaningful structural difference.
 
 \begin{figure}[htbp]
-\centering
-\begin{minipage}{0.49\linewidth}
     \centering
     \includegraphics[width=\linewidth]
-    {figures/test15_fixed_cut_conductance_pubmed.pdf}
-\end{minipage}
-\hfill
-\begin{minipage}{0.49\linewidth}
-    \centering
-    \includegraphics[width=\linewidth]
-    {figures/test15_fixed_cut_conductance_roman_empire.pdf}
-\end{minipage}
-\caption{Fixed-cut conductance on PubMed and Roman-Empire
-across edge-addition budgets. Higher values indicate
-stronger connectivity across the predefined partition.}
-\label{fig:rewiring-conductance}
+    {figures/test15_fixed_cut_conductance_combined.pdf}
+    \caption{Fixed-cut conductance on PubMed and Roman-Empire
+    across edge-addition budgets. Higher values indicate
+    stronger connectivity across the predefined partition.
+    Points represent means across five graph replicates,
+    and error bars indicate one standard deviation.
+    Dotted horizontal lines denote the original graph
+    conductance.}
+    \label{fig:rewiring-conductance}
 \end{figure}
 
 As shown in Figure~\ref{fig:rewiring-conductance}, the targeted intervention consistently increases fixed-cut conductance more strongly than random rewiring on both datasets.

@@ -59,7 +59,7 @@
 \contentsline {subsection}{\numberline {13.3}Structural and Predictive Results}{61}{}%
 \contentsline {subsection}{\numberline {13.4}Paired Comparison and Interpretation}{63}{}%
 \contentsline {section}{\numberline {14}Oversquashing Synthesis}{65}{}%
-\contentsline {section}{\numberline {15}Discussion}{65}{}%
+\contentsline {section}{\numberline {15}Discussion}{66}{}%
 \contentsline {subsection}{\numberline {15.1}Interpretation and Practical Implications}{66}{}%
 \contentsline {subsection}{\numberline {15.2}Limitations and Future Work}{67}{}%
 \contentsline {section}{\numberline {16}Conclusion}{68}{}%
