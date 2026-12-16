@@ -137,15 +137,9 @@
 
 Increasing the depth of graph neural networks (GNNs) extends the range of information accessible through message passing, but can also lead to substantial degradation in predictive performance. Two commonly discussed explanations for this behavior are oversmoothing and oversquashing. This thesis investigates their practical relevance through a combination of real-world and controlled synthetic node-classification experiments.
 
-The oversmoothing analysis combines a broad screening across 15 real-world datasets with matched model comparisons, controlled homophily experiments, synthetic contextual stochastic block models, learning-rate sensitivity analysis and an ablation
-of PairNorm. Severe representation collapse is observed alongside predictive degradation in specific controlled conditions. On low-homophily PubMed,
-PairNorm increases test accuracy from 39.94\% to 83.49\% while preserving greater representation diversity. However, other conditions demonstrate
-that increased representation diversity does not necessarily improve predictive performance.
+The oversmoothing analysis combines real-world and controlled synthetic experiments to investigate the relationship between network depth, predictive performance and representation geometry. Particular attention is given to the influence of graph homophily, optimization settings and the effectiveness of PairNorm. The results identify conditions in which severe representation collapse accompanies predictive degradation and normalization substantially improves both. However, they also demonstrate that preserving representation diversity does not necessarily lead to better predictive performance.
 
-The oversquashing analysis comprises 1,860 training runs investigating structural bottlenecks, direct source-target sensitivity and real-world structural
-interventions. In a controlled long-range benchmark, baseline GraphSAGE achieves 58.59\% accuracy in the difficult narrow-bottleneck regime, compared with 97.56\% under PairNorm and 100.00\% under structural rewiring. On natural real-world graphs,
-however, targeted rewiring consistently improves connectivity across predefined bottlenecks without providing a consistent predictive advantage over
-degree-matched random edge addition.
+The oversquashing analysis investigates the effects of structural bottlenecks and long-range information propagation through controlled benchmarks, direct source-target sensitivity measurements and real-world structural interventions. The results demonstrate that both normalization and structural rewiring can substantially improve predictive performance when the learning task explicitly requires information from distant nodes. On natural real-world graphs, however, improving structural connectivity does not consistently translate into predictive improvements.
 
 The results support a task-dependent interpretation of both phenomena. Oversmoothing and oversquashing
 are relevant explanations for deep-GNN degradation under specific conditions, but neither representation
@@ -194,28 +188,16 @@ comparisons across real-world and controlled synthetic graph-learning tasks. The
 \subsection{Motivation}
 \label{sec:motivation}
 
-The motivation for this investigation arises from the distinction between the theoretical limitations of
-message passing and their practical consequences for graph-learning tasks.
+The motivation for this investigation arises from the distinction between the theoretical limitations of message passing and their practical consequences for graph-learning tasks.
 
 The literature provides theoretical explanations for both oversmoothing and oversquashing. Rusch et al.\ \cite{rusch2023oversmoothing} characterize oversmoothing through the convergence of suitable node-similarity measures as network depth increases. Di Giovanni et al.\ \cite{digiovanni2023oversquashing} investigate how network depth, hidden dimension and graph topology influence the sensitivity of node representations to distant information.
 
-These theoretical findings explain why limitations in representation diversity and information propagation
-can arise. However, the presence of such limitations does not necessarily imply that they determine the predictive performance of a particular model.
+These theoretical findings explain why limitations in representation diversity and information propagation can arise. However, the presence of such limitations does not necessarily imply that they determine the predictive performance of a particular model.
 
-Kormann et al.\ \cite{kormann2026position} question the practical importance commonly attributed to oversmoothing
-and oversquashing, emphasizing that performance degradation may instead arise from the limited usefulness of the information available within a node's receptive field. Arnaiz-Rodriguez and Errica \cite{arnaiz2026demystifying} similarly challenge universal assumptions concerning
-oversmoothing, oversquashing, homophily, and long-range learning, highlighting the need to distinguish these concepts and evaluate them in relation to the learning task.
-
+Kormann et al.\ \cite{kormann2026position} question the practical importance commonly attributed to oversmoothing and oversquashing, emphasizing that performance degradation may instead arise from the limited usefulness of the information available within a node's receptive field. Arnaiz-Rodriguez and Errica \cite{arnaiz2026demystifying} similarly challenge universal assumptions concerning oversmoothing, oversquashing, homophily, and long-range learning, highlighting the need to distinguish these concepts and evaluate them in relation to the learning task.
 These perspectives motivate an empirical investigation that considers predictive performance, representation geometry, source-target sensitivity and controlled interventions together.
 
-The oversmoothing analysis therefore begins with a broad real-world screening and progressively introduces more controlled experimental conditions. PairNorm \cite{zhao2020pairnorm} is used to investigate whether preserving representation diversity reduces depth-related
-performance degradation. Additional learning-rate and component-ablation experiments examine the influence of optimization and the individual normalization operations.
-
-The oversquashing analysis complements this investigation through a synthetic benchmark in which the relevant
-source-target dependencies are explicitly defined. Structural rewiring and normalization are compared using predictive performance and direct sensitivity measurements. The analysis subsequently examines whether the observed structural benefits transfer to natural real-world graphs.
-
-Rather than proposing a new GNN architecture, this thesis contributes a comparative empirical assessment of the conditions under which established explanations and interventions are informative. Both successful interventions and counterexamples are considered essential for identifying the practical limitations of these explanations.
-
+Based on these perspectives, this thesis aims to better understand the practical relevance of oversmoothing and oversquashing. Rather than introducing a new GNN architecture, it investigates under which conditions these phenomena can explain predictive degradation and when other factors need to be considered. Both successful interventions and counterexamples are examined to identify the conditions under which existing explanations are useful and to understand their limitations.
 
 \subsection{Research Questions}
 \label{sec:research-questions}

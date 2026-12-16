@@ -3,9 +3,9 @@
 \contentsline {section}{\numberline {1}Introduction}{4}{}%
 \contentsline {subsection}{\numberline {1.1}Motivation}{4}{}%
 \contentsline {subsection}{\numberline {1.2}Research Questions}{5}{}%
-\contentsline {section}{\numberline {2}Background}{6}{}%
-\contentsline {subsection}{\numberline {2.1}Message Passing and Receptive Fields}{6}{}%
-\contentsline {subsection}{\numberline {2.2}Depth versus Hidden Dimension}{8}{}%
+\contentsline {section}{\numberline {2}Background}{5}{}%
+\contentsline {subsection}{\numberline {2.1}Message Passing and Receptive Fields}{5}{}%
+\contentsline {subsection}{\numberline {2.2}Depth versus Hidden Dimension}{7}{}%
 \contentsline {subsection}{\numberline {2.3}Homophily and Heterophily}{9}{}%
 \contentsline {subsection}{\numberline {2.4}Oversmoothing}{11}{}%
 \contentsline {subsection}{\numberline {2.5}PairNorm}{13}{}%
