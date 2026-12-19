@@ -28,6 +28,7 @@
 \theoremstyle{definition}
 \newtheorem{definition}{Definition}
 \usepackage{setspace}
+\usepackage[hidelinks]{hyperref}
 
 % ============================================================
 % Paths and layout helpers
@@ -354,7 +355,7 @@ This distinction is central to the remainder of this thesis. Increasing depth pr
 
 The previous section established that stacking message-passing layers increases the maximum graph distance over which information can potentially reach a target node. Network depth therefore determines how many propagation steps are possible. Nevertheless, the information that a graph neural network can represent is not determined by its depth alone. Another key architectural factor is the dimensionality of the intermediate node representations, often referred to as the \emph{hidden dimension} or network width.
 
-Using the notation from Section ~\ref{sec:message-passing}, let the representation of node $v$ at layer $l$ be $\mathbf{h}_v^{(l)}$. If the hidden representation contains $p$ components, then $\mathbf{h}_v^{(l)}\in\mathbb{R}^{p}$.
+Using the notation from Section~\ref{sec:message-passing}, let the representation of node $v$ at layer $l$ be $\mathbf{h}_v^{(l)}$. If the hidden representation contains $p$ components, then $\mathbf{h}_v^{(l)}\in\mathbb{R}^{p}$.
 
 Network depth $L$ and hidden dimension $p$ describe two different aspects of the network. Depth specifies how many successive message-passing steps are applied. In architectures based on local one-hop message passing, greater depth means information can propagate over larger distances, thereby expanding the theoretical receptive field. Hidden dimension, on the other hand, specifies the size of the vector used to store and transform a node’s intermediate representation. Therefore, increasing $p$ does not add another propagation step, which means it does not extend the receptive field \cite{loukas2020depthwidth}.
 
@@ -506,7 +507,7 @@ A further important distinction concerns the relationship between oversmoothing 
 
 This distinction has received increasing attention in recent work. Kormann et al.\ report that methods designed to mitigate oversmoothing can preserve representation diversity without consistently producing corresponding improvements in predictive performance \cite{kormann2026position}. Arnaiz-Rodriguez and Errica similarly argue that performance degradation should not be attributed to oversmoothing by default and emphasize that task-relevant representation separability is more directly linked to predictive performance \cite{arnaiz2026demystifying}. For this reason, the experiments in this thesis evaluate predictive performance and representation diagnostics separately. Evidence of representation collapse is considered an indication of oversmoothing only when it is considered together with the corresponding model performance.
 
-Since repeated message passing can reduce important differences between node representations, several methods aim to preserve or restore their geometric structure. One such method is PairNorm, which was proposed specifically as a normalization-based approach for counteracting oversmoothing and is introduced in the following section.
+Since repeated message passing can reduce important differences between node representations, several methods aim to preserve or restore their geometric structure. One such method is PairNorm \cite{zhao2020pairnorm}, which was proposed specifically as a normalization-based approach for counteracting oversmoothing and is introduced in the following section.
 
 
 \begin{figure}[H]
@@ -674,7 +675,7 @@ representation diagnostics used in the oversmoothing analysis. The additional se
 
 As outlined in the previous section, the real-world evaluation consists of 15 node-classification datasets that differ in graph size, feature dimensionality, number of classes and degree of class-label homophily. Node classification is the task of predicting a class label for each node using the available node features and graph structure. In the experiments considered here, the graph and node features are available during message passing, while only the labels of the training nodes are used to optimize the model parameters.
 
-Table~\ref{tab:dataset-overview} summarizes the dataset characteristics. The number of edges in the table refers to unique undirected node pairs. The feature count denotes the dimensionality of the input feature vector, and the number of classes specifies the possible prediction labels. The edge-homophily values use the raw class-label definition introduced in Section~2.3. The table also contains the dataset loader and corresponding source for each employed dataset version.
+Table~\ref{tab:dataset-overview} summarizes the dataset characteristics. The number of edges in the table refers to unique undirected node pairs. The feature count denotes the dimensionality of the input feature vector, and the number of classes specifies the possible prediction labels. The edge-homophily values use the raw class-label definition introduced in Section~\ref{sec:homophily-heterophily}. The table also contains the dataset loader and corresponding source for each employed dataset version.
 
 The dataset collection deliberately includes both relatively homophilous and strongly heterophilous graphs to cover a broad range of graph characteristics. The datasets also differ substantially in size. This diversity is useful for evaluating whether a pattern associated with increasing network depth is specific to one benchmark or appears across substantially different graph-learning conditions.
 
@@ -769,7 +770,7 @@ To account for variability between experimental runs, the experiments use repeat
 Another important consideration concerns the evaluation of node representations. While predictive accuracy is assessed using the checkpoint selected based on validation performance, certain representation metrics are measured at a predefined training epoch. As a result, these measurements reflect the geometry of node representations at that specific point in training and may differ from those of the checkpoint used for test evaluation. This difference is considered when analyzing the relationship between representation collapse and predictive performance.
 
 Finally, the experiments were conducted using different training
-implementations and configurations. In particular, one of the real-world experimental setups uses a normalization procedure that differs from the standard PairNorm scaling introduced in Section~2.5 \cite{zhao2020pairnorm}, whereas the cSBM experiments use the implementation provided by PyTorch Geometric. For this reason, results are primarily compared within their respective experimental settings, and differences across experiment groups are not attributed solely to PairNorm.
+implementations and configurations. In particular, one of the real-world experimental setups uses a normalization procedure that differs from the standard PairNorm scaling introduced in Section~\ref{sec:pairnorm-background} \cite{zhao2020pairnorm}, whereas the cSBM experiments use the implementation provided by PyTorch Geometric. For this reason, results are primarily compared within their respective experimental settings, and differences across experiment groups are not attributed solely to PairNorm.
 
 \subsection{Oversmoothing Diagnostics}
 \label{sec:oversmoothing-diagnostics}
@@ -782,7 +783,7 @@ The analysis focuses on intermediate node representations rather than predicted 
 
 \paragraph{Normalized Dirichlet energy.}
 
-As introduced in Section~2.4, Dirichlet energy measures differences between the representations of neighboring
+As introduced in Section~\ref{sec:oversmoothing-background}, Dirichlet energy measures differences between the representations of neighboring
 nodes \cite{rusch2023oversmoothing}. The unnormalized form was defined in Equation~\eqref{eq:dirichlet-energy}.
 However, its value depends on the magnitude of the node representations. Multiplying all representations by the same factor changes the Dirichlet energy without changing their relative geometric arrangement. This makes direct comparisons between models or training conditions
 difficult when representation magnitudes differ \cite{arnaiz2026demystifying}.
@@ -806,7 +807,7 @@ squared differences between neighboring nodes, NDE compares the average squared 
 \end{equation}
 
 where $|E|$ is the number of undirected edges, $|V|$ is the number of nodes and $\varepsilon$ is a small
-constant used for numerical stability. Unlike the unnormalized Dirichlet energy introduced in Section~2.4, the numerator represents the average squared distance between connected node representations, while the denominator accounts for the overall magnitude of the node representations.
+constant used for numerical stability. Unlike the unnormalized Dirichlet energy introduced in Section~\ref{sec:oversmoothing-background}, the numerator represents the average squared distance between connected node representations, while the denominator accounts for the overall magnitude of the node representations.
 
 When the denominator is sufficiently large relative to $\varepsilon$, NDE remains approximately unchanged when node representations are uniformly rescaled. Values approaching zero indicate that neighboring nodes have very similar representations relative to their overall magnitude, whereas larger values indicate greater differences between connected node representations relative to their magnitude.
 
@@ -896,12 +897,13 @@ Conversely, a high NDE or effective rank does not guarantee accurate predictions
 % ============================================================
 % 4 Real-World Screening
 % ============================================================
+\section{Depth and PairNorm Effects on Real-World Datasets}
+\label{sec:realworld-depth-pairnorm}
 
-
-\section{Broad Real-World Screening}
+\subsection{Broad Real-World Screening}
 \label{sec:broad-screening}
 
-\subsection{Experimental Design}
+\subsubsection{Experimental Design}
 \label{sec:broad-screening-design}
 
 The first empirical study examines how predictive performance changes with message-passing depth across the 15 real-world datasets introduced in Section~\ref{sec:realworld-datasets}. Its purpose is to determine whether deeper graph neural networks exhibit a consistent performance decline or whether the effect depends on the dataset and model configuration. This broad comparison also identifies representative conditions for the more controlled experiments that follow.
@@ -914,7 +916,7 @@ Model and hyperparameter selection were performed using validation accuracy. For
 
 The results are summarized in Table~\ref{tab:broad-screening-results}, in which the baseline columns consider only models without PairNorm, whereas the full columns also include configurations that incorporate PairNorm. 
 
-\subsection{Results}
+\subsubsection{Results}
 \label{sec:broad-screening-results}
 
 The broad screening shows that increasing the permitted depth range does not affect all datasets in the same way. Several datasets exhibit substantial degradation when the selected configuration changes from the shallow to the deeper phase, whereas others maintain relatively stable results. These differences are illustrated in Figure~\ref{fig:realworld-depth}.
@@ -961,12 +963,6 @@ Taken together, the broad screening provides an initial answer to RQ1. Depth-rel
 homophily alone does not explain the observed differences, suggesting that the relationship between depth and accuracy must be examined under more controlled conditions. PairNorm can partially mitigate predictive degradation,
 but its effectiveness remains dependent on the experimental setting and does not establish oversmoothing as the underlying cause.
 
-Since the selected configurations can differ in architecture and hyperparameters, the following experiments investigate depth-related degradation
-under more closely matched and controlled conditions.
-
-This limitation motivates the following study. Instead of continuing to compare the best configurations from heterogeneous model families, the analysis narrows its focus to matched GraphSAGE and GraphSAGE+PairNorm experiments on four deliberately contrasting datasets.
-
-
 \begin{landscape}
 \begin{table}[p]
 \centering
@@ -975,7 +971,7 @@ training runs. Consequently, identical model configurations may have different r
 \label{tab:broad-screening-results}
 \scriptsize
 
-\begin{adjustbox}{max width=0.98\linewidth,center}
+\begin{adjustbox}{max width=0.93\linewidth,center}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccc@{}}
 \toprule
 Dataset & Phase 1 baseline & Phase 1 full &
@@ -1092,18 +1088,29 @@ Amazon-Ratings &
 \end{table}
 \end{landscape}
 
-\section{Depth and PairNorm Effects on Selected Real-World Datasets}
+\subsection{Matched Comparisons on Selected Real-World Datasets}
 \label{sec:selected-realworld}
 
-The broad screening in the previous section showed that depth-related degradation and PairNorm effects vary substantially across datasets. However, the validation-selected comparisons do not necessarily isolate the effect of normalization, as the selected configurations may differ in architecture and hyperparameters. The next experiment therefore focuses on matched GraphSAGE comparisons across four datasets and examines both predictive performance and hidden-representation geometry.
+\subsubsection{Experimental Design}
+\label{sec:selected-design}
 
-The four selected datasets are Amazon-Ratings, Squirrel, Roman-Empire and Actor. They were chosen because the preceding experiments indicated contrasting relationships between depth and normalization, including cases in which PairNorm appeared helpful and cases in which it did not. The datasets are therefore selected to explore different underlying mechanisms, rather than to form a random or representative sample of all possible graph-learning tasks.
+The validation-selected configurations in the broad screening may differ in architecture and hyperparameters, making it
+difficult to isolate the effect of PairNorm. To address this limitation, GraphSAGE and GraphSAGE+PairNorm are compared
+under matched conditions. The analysis considers both predictive performance and hidden-representation geometry.
 
-For each dataset, GraphSAGE and GraphSAGE+PairNorm are compared at depths $L=4$ and $L=8$, with a hidden dimension of 128. The design uses ten matched splits and a training budget of 800 epochs. The learning-rate candidates are $0.0003$, $0.001$, $0.003$, $0.005$, $0.01$ and $0.03$. The matching allows depth and normalization comparisons to be evaluated under the same learning rate and corresponding split.
+The four selected datasets are Amazon-Ratings, Squirrel, Roman-Empire and Actor. They were chosen because the broad
+screening indicated different relationships between depth and normalization, including cases in which PairNorm
+appeared helpful and cases in which it did not. The selection therefore allows different mechanisms to be investigated,
+although the four datasets do not constitute a representative sample of graph-learning tasks.
+
+For each dataset, GraphSAGE and GraphSAGE+PairNorm are compared at depths $L=4$ and $L=8$, with a hidden dimension
+of 128. The design in Table~\ref{tab:selected-design} uses ten matched splits and a training budget of 800 epochs. The learning-rate candidates are
+$0.0003$, $0.001$, $0.003$, $0.005$, $0.01$ and $0.03$. Depth and normalization are compared using the same learning
+rate and corresponding data split.
 
 \begin{table}[htbp]
 \centering
-\caption{Design of the four selected real-world comparisons. All datasets use the same architecture pair, depth values, hidden dimension, number of matched splits and training budget.}
+\caption{Design of the four selected real-world comparisons. All datasets use the same architecture pair, depth values, hidden dimension, number of matched splits and training budget, where GS denotes GraphSAGE and PN denotes PairNorm.}
 \label{tab:selected-design}
 \small
 \begin{tabular}{lcccc}
@@ -1116,13 +1123,9 @@ Roman-Empire & GS / GS+PN & 4, 8 & 128 & 10\\
 Actor & GS / GS+PN & 4, 8 & 128 & 10\\
 \bottomrule
 \end{tabular}
-
-\smallskip
-\parbox{\linewidth}{\footnotesize
-\textit{Note.} GS = GraphSAGE; PN = PairNorm.}
 \end{table}
 
-\subsection{Depth Interaction}
+\subsubsection{Depth Interaction}
 \label{sec:selected-depth-interaction}
 
 A comparison of the eight-layer models alone would show whether PairNorm changes performance at a fixed depth. It would not, however, establish whether PairNorm specifically reduces the degradation associated with increasing depth. For this reason, the analysis compares the change from four to eight layers for both models.
@@ -1221,7 +1224,7 @@ Representation ratios refer to epoch 800.
 }
 \end{table}
 
-\subsection{Representation Diagnostics}
+\subsubsection{Representation Diagnostics}
 \label{sec:selected-representations}
 
 The preceding results establish that PairNorm changes depth-related performance differently across the four datasets. The next question is whether these differences correspond to changes in the geometry of the node representations.
@@ -1281,7 +1284,7 @@ The initial controlled exploration evaluates several network depths, including t
 
 The refined factorial design uses GraphSAGE and GraphSAGE+PairNorm with 128 hidden dimensions. Unlike the initial exploration, it systematically combines five graph seeds with five model-initialization seeds, resulting in 25 runs per condition. This larger design allows the observed behavior to be examined across both different graph realizations and model initializations. Each configuration is trained for 2400 epochs, and split 0 is used for training, validation and testing.
 
-The factorial design comprises 600 experimental cells across two datasets, three homophily targets, two model variants, two depths, five graph seeds and five initialization seeds.
+The factorial design in Table~\ref{tab:controlled-design} comprises 600 experimental cells across two datasets, three homophily targets, two model variants, two depths, five graph seeds and five initialization seeds.
 
 \begin{table}[H]
 \centering
@@ -1464,7 +1467,7 @@ The experiment here again uses 5\% training nodes, 10\% validation nodes and 85\
 
 The compared models are GraphSAGE and GraphSAGE+PairNorm, using a hidden dimension of 128. The principal controlled design evaluates depths of two, seven and eight layers. Each configuration uses five coupled graph/training seeds, learning rate 0.01, weight decay 0.0005, dropout 0.5 and 200 training epochs.
 
-The primary experimental design consists of 180 runs, covering three homophily targets, two feature-signal strengths, two model variants, three network depths and five random seeds. Additional experiments with different depths are conducted to investigate more precisely when performance degradation begins. These follow-up runs should not be confused with the 180-run primary factorial.
+The primary experimental design in Table~\ref{tab:csbm-design} consists of 180 runs, covering three homophily targets, two feature-signal strengths, two model variants, three network depths and five random seeds. Additional experiments with different depths are conducted to investigate more precisely when performance degradation begins. These follow-up runs should not be confused with the 180-run primary factorial.
 
 
 \begin{table}[H]
@@ -1624,10 +1627,10 @@ The experiment therefore distinguishes two kinds of failure within the tested le
 
 These observations do not imply that PubMed GraphSAGE would fail under every possible optimizer, learning-rate schedule, initialization, or training procedure. The conclusion is restricted to the tested settings. However, the persistence of both predictive degradation and representation compression across the evaluated learning-rate range provides stronger evidence consistent with an oversmoothing-related mechanism than an isolated decline in accuracy alone.
 
-The next experiment examines PairNorm itself more closely. In particular, it investigates whether the two operations introduced in Section~2.5 have comparable effects or whether different components explain the successful interventions.
+The next experiment examines PairNorm itself more closely. In particular, it investigates whether the two operations introduced in Section~\ref{sec:pairnorm-background} have comparable effects or whether different components explain the successful interventions.
 
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{figures/fig12_pubmed_roman_lr_sensitivity.pdf}
 \caption{Learning-rate sensitivity of eight-layer GraphSAGE with and without PairNorm on controlled PubMed and Roman-Empire graphs at $h = 0.1$. Results are summarized across five graph seeds after averaging five initialization seeds within each graph. Error bars indicate one standard deviation across graph-level averages. Yellow circular markers identify learning rates selected exclusively by validation accuracy.}
@@ -1637,7 +1640,7 @@ The next experiment examines PairNorm itself more closely. In particular, it inv
 \section{PairNorm Component Ablation}
 \label{sec:pairnorm-ablation}
 
-As introduced in Section~2.5, PairNorm combines two operations, centering node representations and rescaling their global spread, which are applied together in the original method \cite{zhao2020pairnorm}. The previous experiments showed that the complete normalization can produce large performance improvements in some conditions while providing little benefit in others. The following ablation study therefore examines these operations separately to determine how each contributes to the observed effects of PairNorm.
+As introduced in Section~\ref{sec:pairnorm-background}, PairNorm combines two operations, centering node representations and rescaling their global spread, which are applied together in the original method \cite{zhao2020pairnorm}. The previous experiments showed that the complete normalization can produce large performance improvements in some conditions while providing little benefit in others. The following ablation study therefore examines these operations separately to determine how each contributes to the observed effects of PairNorm.
 
 The study compares four configurations consisting of an unnormalized GraphSAGE baseline, centering alone, scaling alone and full PairNorm. The center-only and scale-only configurations are diagnostic variants introduced specifically for this thesis and were not proposed as separate methods in the original PairNorm study.
 
@@ -1908,22 +1911,16 @@ This motivates the distinction between task-relevant source features and other i
 \label{sec:oversquashing-vs-oversmoothing}
 
 Oversmoothing and oversquashing concern different aspects of the representations learned by graph neural networks.
-
 As introduced in Section~\ref{sec:oversmoothing-background}, oversmoothing concerns the increasing similarity of node representations
 under repeated message passing \cite{rusch2023oversmoothing}.
-
 Oversquashing, in contrast, concerns limitations in the preservation and transmission of information, particularly when the learning task requires information originating from distant nodes.
 
 A network may maintain distinguishable node representations while remaining insensitive to particular source features.
 Conversely, increasing representation similarity does not necessarily imply that the network is unable to transmit information required for the learning task.
-
-Both phenomena can also occur simultaneously. Repeated message passing may reduce representation diversity while
-weakening the influence of distant input features.
+Both phenomena can also occur simultaneously. Repeated message passing may reduce representation diversity while weakening the influence of distant input features.
 
 Consequently, neither predictive degradation nor a decrease in representation diversity alone is sufficient to establish oversquashing as the responsible mechanism.
-
-This distinction motivates the inclusion of PairNorm alongside structural rewiring in the subsequent experiments, allowing
-the effects of normalization and structural interventions on long-range information propagation to be compared.
+This distinction motivates the inclusion of PairNorm alongside structural rewiring in the subsequent experiments, allowing the effects of normalization and structural interventions on long-range information propagation to be compared.
 
 \subsection{Experimental Approach}
 \label{sec:oversquashing-experimental-approach}

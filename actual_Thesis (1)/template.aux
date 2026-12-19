@@ -3,6 +3,9 @@
 \@nameuse{bbl@beforestart}
 \catcode `"\active 
 \bibstyle{lni}
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
 \babel@aux{english}{}
 \providecommand \oddpage@label [2]{}
 \babel@aux{english}{}
@@ -18,32 +21,32 @@
 \citation{digiovanni2023oversquashing}
 \citation{kormann2026position}
 \citation{arnaiz2026demystifying}
-\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{4}{}\protected@file@percent }
-\newlabel{sec:introduction}{{1}{4}{}{section.1}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {1.1}Motivation}{4}{}\protected@file@percent }
-\newlabel{sec:motivation}{{1.1}{4}{}{subsection.1.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{4}{section.1}\protected@file@percent }
+\newlabel{sec:introduction}{{1}{4}{Introduction}{section.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.1}Motivation}{4}{subsection.1.1}\protected@file@percent }
+\newlabel{sec:motivation}{{1.1}{4}{Motivation}{subsection.1.1}{}}
 \citation{gilmer2017mpnn}
 \citation{gilmer2017mpnn}
-\@writefile{toc}{\contentsline {subsection}{\numberline {1.2}Research Questions}{5}{}\protected@file@percent }
-\newlabel{sec:research-questions}{{1.2}{5}{}{subsection.1.2}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {2}Background}{5}{}\protected@file@percent }
-\newlabel{sec:background}{{2}{5}{}{section.2}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}Message Passing and Receptive Fields}{5}{}\protected@file@percent }
-\newlabel{sec:message-passing}{{2.1}{5}{}{subsection.2.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.2}Research Questions}{5}{subsection.1.2}\protected@file@percent }
+\newlabel{sec:research-questions}{{1.2}{5}{Research Questions}{subsection.1.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {2}Background}{5}{section.2}\protected@file@percent }
+\newlabel{sec:background}{{2}{5}{Background}{section.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}Message Passing and Receptive Fields}{5}{subsection.2.1}\protected@file@percent }
+\newlabel{sec:message-passing}{{2.1}{5}{Message Passing and Receptive Fields}{subsection.2.1}{}}
 \citation{gilmer2017mpnn}
 \citation{hamilton2017graphsage}
 \citation{hamilton2017graphsage}
 \citation{xu2018jk}
-\newlabel{eq:message-aggregation}{{1}{6}{}{equation.1}{}}
-\newlabel{eq:message-update}{{2}{6}{}{equation.2}{}}
-\newlabel{eq:graphsage-update}{{3}{6}{}{equation.3}{}}
+\newlabel{eq:message-aggregation}{{1}{6}{Message Passing and Receptive Fields}{equation.1}{}}
+\newlabel{eq:message-update}{{2}{6}{Message Passing and Receptive Fields}{equation.2}{}}
+\newlabel{eq:graphsage-update}{{3}{6}{Message Passing and Receptive Fields}{equation.3}{}}
 \citation{xu2018jk}
 \citation{loukas2020depthwidth}
-\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces  Receptive-field growth under repeated message passing. Each additional message-passing layer increases the maximum graph distance from which information can potentially reach the target node. }}{7}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces  Receptive-field growth under repeated message passing. Each additional message-passing layer increases the maximum graph distance from which information can potentially reach the target node. }}{7}{figure.caption.2}\protected@file@percent }
 \providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
-\newlabel{fig:receptive-field}{{1}{7}{}{figure.1}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Depth versus Hidden Dimension}{7}{}\protected@file@percent }
-\newlabel{sec:depth-width}{{2.2}{7}{}{subsection.2.2}{}}
+\newlabel{fig:receptive-field}{{1}{7}{Receptive-field growth under repeated message passing. Each additional message-passing layer increases the maximum graph distance from which information can potentially reach the target node}{figure.caption.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Depth versus Hidden Dimension}{7}{subsection.2.2}\protected@file@percent }
+\newlabel{sec:depth-width}{{2.2}{7}{Depth versus Hidden Dimension}{subsection.2.2}{}}
 \citation{loukas2020depthwidth}
 \citation{digiovanni2023oversquashing}
 \citation{zhu2020heterophily}
@@ -51,26 +54,26 @@
 \citation{zhu2020heterophily}
 \citation{platonov2023critical}
 \citation{zhu2020heterophily}
-\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces  Conceptual distinction between depth and hidden dimension in a message-passing graph neural network. Increasing depth adds successive propagation steps and expands the theoretical receptive field, whereas increasing the hidden dimension enlarges the intermediate node representation without adding another message-passing step. }}{9}{}\protected@file@percent }
-\newlabel{fig:depth-width}{{2}{9}{}{figure.2}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.3}Homophily and Heterophily}{9}{}\protected@file@percent }
-\newlabel{sec:homophily-heterophily}{{2.3}{9}{}{subsection.2.3}{}}
-\newlabel{eq:edge-homophily}{{4}{9}{}{equation.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces  Conceptual distinction between depth and hidden dimension in a message-passing graph neural network. Increasing depth adds successive propagation steps and expands the theoretical receptive field, whereas increasing the hidden dimension enlarges the intermediate node representation without adding another message-passing step. }}{9}{figure.caption.3}\protected@file@percent }
+\newlabel{fig:depth-width}{{2}{9}{Conceptual distinction between depth and hidden dimension in a message-passing graph neural network. Increasing depth adds successive propagation steps and expands the theoretical receptive field, whereas increasing the hidden dimension enlarges the intermediate node representation without adding another message-passing step}{figure.caption.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.3}Homophily and Heterophily}{9}{subsection.2.3}\protected@file@percent }
+\newlabel{sec:homophily-heterophily}{{2.3}{9}{Homophily and Heterophily}{subsection.2.3}{}}
+\newlabel{eq:edge-homophily}{{4}{9}{Homophily and Heterophily}{equation.4}{}}
 \citation{platonov2023critical}
 \citation{arnaiz2026demystifying}
 \citation{platonov2023characterizing}
-\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces  Schematic comparison of class-homophilous and class-heterophilous graph structure. In the homophilous example, edges predominantly connect nodes of the same class, whereas the heterophilous example contains a larger proportion of edges between different classes. The schematic illustrates label--topology alignment and does not imply that one of the two settings is inherently easier to learn. }}{10}{}\protected@file@percent }
-\newlabel{fig:homophily-heterophily}{{3}{10}{}{figure.3}{}}
 \citation{arnaiz2026demystifying}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces  Schematic comparison of class-homophilous and class-heterophilous graph structure. In the homophilous example, edges predominantly connect nodes of the same class, whereas the heterophilous example contains a larger proportion of edges between different classes. The schematic illustrates label--topology alignment and does not imply that one of the two settings is inherently easier to learn. }}{10}{figure.caption.4}\protected@file@percent }
+\newlabel{fig:homophily-heterophily}{{3}{10}{Schematic comparison of class-homophilous and class-heterophilous graph structure. In the homophilous example, edges predominantly connect nodes of the same class, whereas the heterophilous example contains a larger proportion of edges between different classes. The schematic illustrates label--topology alignment and does not imply that one of the two settings is inherently easier to learn}{figure.caption.4}{}}
 \citation{li2018oversmoothing}
 \citation{rusch2023oversmoothing}
 \citation{li2018oversmoothing}
 \citation{rusch2023oversmoothing}
 \citation{rusch2023oversmoothing}
 \citation{oono2020oversmoothing}
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.4}Oversmoothing}{11}{}\protected@file@percent }
-\newlabel{sec:oversmoothing-background}{{2.4}{11}{}{subsection.2.4}{}}
-\newlabel{eq:dirichlet-energy}{{5}{11}{}{equation.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.4}Oversmoothing}{11}{subsection.2.4}\protected@file@percent }
+\newlabel{sec:oversmoothing-background}{{2.4}{11}{Oversmoothing}{subsection.2.4}{}}
+\newlabel{eq:dirichlet-energy}{{5}{11}{Oversmoothing}{equation.5}{}}
 \citation{arnaiz2026demystifying}
 \citation{kormann2026position}
 \citation{arnaiz2026demystifying}
@@ -79,23 +82,24 @@
 \citation{zhao2020pairnorm}
 \citation{zhao2020pairnorm}
 \citation{zhao2020pairnorm}
-\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces  Conceptual illustration of oversmoothing under repeated message passing. Initially distinct node representations can become progressively more similar as neighborhood information is repeatedly aggregated. The schematic illustrates representation collapse and does not imply that all graph neural networks oversmooth at the same depth or rate. }}{13}{}\protected@file@percent }
-\newlabel{fig:oversmoothing-concept}{{4}{13}{}{figure.4}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.5}PairNorm}{13}{}\protected@file@percent }
-\newlabel{sec:pairnorm-background}{{2.5}{13}{}{subsection.2.5}{}}
-\newlabel{eq:pairnorm-tpsd}{{6}{13}{}{equation.6}{}}
-\newlabel{eq:pairnorm-center}{{7}{13}{}{equation.7}{}}
+\citation{zhao2020pairnorm}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces  Conceptual illustration of oversmoothing under repeated message passing. Initially distinct node representations can become progressively more similar as neighborhood information is repeatedly aggregated. The schematic illustrates representation collapse and does not imply that all graph neural networks oversmooth at the same depth or rate. }}{13}{figure.caption.5}\protected@file@percent }
+\newlabel{fig:oversmoothing-concept}{{4}{13}{Conceptual illustration of oversmoothing under repeated message passing. Initially distinct node representations can become progressively more similar as neighborhood information is repeatedly aggregated. The schematic illustrates representation collapse and does not imply that all graph neural networks oversmooth at the same depth or rate}{figure.caption.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.5}PairNorm}{13}{subsection.2.5}\protected@file@percent }
+\newlabel{sec:pairnorm-background}{{2.5}{13}{PairNorm}{subsection.2.5}{}}
+\newlabel{eq:pairnorm-tpsd}{{6}{13}{PairNorm}{equation.6}{}}
+\newlabel{eq:pairnorm-center}{{7}{13}{PairNorm}{equation.7}{}}
 \citation{zhao2020pairnorm}
 \citation{zhao2020pairnorm}
 \citation{zhao2020pairnorm}
 \citation{zhao2020pairnorm}
 \citation{rusch2023oversmoothing}
-\newlabel{eq:pairnorm-scale}{{8}{14}{}{equation.8}{}}
-\newlabel{eq:pairnorm-tpsd-constant}{{9}{14}{}{equation.9}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces  Conceptual effect of PairNorm on node-representation geometry. After message passing has reduced the global spread of the representations, PairNorm recenters them and rescales the representation matrix to a fixed global pairwise-distance scale. The operation constrains the overall geometry and does not preserve each individual pairwise distance. }}{15}{}\protected@file@percent }
-\newlabel{fig:pairnorm-concept}{{5}{15}{}{figure.5}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {3}Experimental Methodology}{15}{}\protected@file@percent }
-\newlabel{sec:experimental-methodology}{{3}{15}{}{section.3}{}}
+\newlabel{eq:pairnorm-scale}{{8}{14}{PairNorm}{equation.8}{}}
+\newlabel{eq:pairnorm-tpsd-constant}{{9}{14}{PairNorm}{equation.9}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces  Conceptual effect of PairNorm on node-representation geometry. After message passing has reduced the global spread of the representations, PairNorm recenters them and rescales the representation matrix to a fixed global pairwise-distance scale. The operation constrains the overall geometry and does not preserve each individual pairwise distance. }}{15}{figure.caption.6}\protected@file@percent }
+\newlabel{fig:pairnorm-concept}{{5}{15}{Conceptual effect of PairNorm on node-representation geometry. After message passing has reduced the global spread of the representations, PairNorm recenters them and rescales the representation matrix to a fixed global pairwise-distance scale. The operation constrains the overall geometry and does not preserve each individual pairwise distance}{figure.caption.6}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {3}Experimental Methodology}{15}{section.3}\protected@file@percent }
+\newlabel{sec:experimental-methodology}{{3}{15}{Experimental Methodology}{section.3}{}}
 \citation{platonov2023critical}
 \citation{yang2016planetoid}
 \citation{yang2016planetoid}
@@ -114,14 +118,14 @@
 \citation{pei2020geomgcn}
 \citation{pei2020geomgcn}
 \citation{platonov2023critical}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Real-World Datasets}{16}{}\protected@file@percent }
-\newlabel{sec:realworld-datasets}{{3.1}{16}{}{subsection.3.1}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Overview of the 15 real-world node-classification datasets. The source column identifies the benchmark reference for the employed dataset version.}}{16}{}\protected@file@percent }
-\newlabel{tab:dataset-overview}{{1}{16}{}{table.1}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Evaluation Protocol}{16}{}\protected@file@percent }
-\newlabel{sec:evaluation-protocol}{{3.2}{16}{}{subsection.3.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Real-World Datasets}{16}{subsection.3.1}\protected@file@percent }
+\newlabel{sec:realworld-datasets}{{3.1}{16}{Real-World Datasets}{subsection.3.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Overview of the 15 real-world node-classification datasets. The source column identifies the benchmark reference for the employed dataset version.}}{16}{table.caption.7}\protected@file@percent }
+\newlabel{tab:dataset-overview}{{1}{16}{Overview of the 15 real-world node-classification datasets. The source column identifies the benchmark reference for the employed dataset version}{table.caption.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Evaluation Protocol}{16}{subsection.3.2}\protected@file@percent }
+\newlabel{sec:evaluation-protocol}{{3.2}{16}{Evaluation Protocol}{subsection.3.2}{}}
 \citation{zhao2020pairnorm}
-\newlabel{eq:test-accuracy}{{10}{17}{}{equation.10}{}}
+\newlabel{eq:test-accuracy}{{10}{17}{Evaluation Protocol}{equation.10}{}}
 \citation{rusch2023oversmoothing}
 \citation{arnaiz2026demystifying}
 \citation{zhang2026measuring}
@@ -129,223 +133,227 @@
 \citation{arnaiz2026demystifying}
 \citation{rusch2023oversmoothing}
 \citation{arnaiz2026demystifying}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Oversmoothing Diagnostics}{18}{}\protected@file@percent }
-\newlabel{sec:oversmoothing-diagnostics}{{3.3}{18}{}{subsection.3.3}{}}
-\@writefile{toc}{\contentsline {paragraph}{Normalized Dirichlet energy.}{18}{}\protected@file@percent }
-\newlabel{eq:nde}{{11}{18}{}{equation.11}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Oversmoothing Diagnostics}{18}{subsection.3.3}\protected@file@percent }
+\newlabel{sec:oversmoothing-diagnostics}{{3.3}{18}{Oversmoothing Diagnostics}{subsection.3.3}{}}
+\@writefile{toc}{\contentsline {paragraph}{Normalized Dirichlet energy.}{18}{section*.8}\protected@file@percent }
+\newlabel{eq:nde}{{11}{18}{Normalized Dirichlet energy}{equation.11}{}}
 \citation{roy2007effective}
 \citation{zhang2026measuring}
 \citation{rusch2023oversmoothing}
-\@writefile{toc}{\contentsline {paragraph}{Effective rank.}{19}{}\protected@file@percent }
-\newlabel{eq:singular-weight}{{12}{19}{}{equation.12}{}}
-\newlabel{eq:effective-rank}{{13}{19}{}{equation.13}{}}
-\newlabel{eq:effective-rank-ratio}{{14}{19}{}{equation.14}{}}
-\@writefile{toc}{\contentsline {paragraph}{Cosine-distance diagnostics.}{19}{}\protected@file@percent }
-\newlabel{eq:cosine-distance}{{15}{19}{}{equation.15}{}}
+\@writefile{toc}{\contentsline {paragraph}{Effective rank.}{19}{section*.9}\protected@file@percent }
+\newlabel{eq:singular-weight}{{12}{19}{Effective rank}{equation.12}{}}
+\newlabel{eq:effective-rank}{{13}{19}{Effective rank}{equation.13}{}}
+\newlabel{eq:effective-rank-ratio}{{14}{19}{Effective rank}{equation.14}{}}
+\@writefile{toc}{\contentsline {paragraph}{Cosine-distance diagnostics.}{19}{section*.10}\protected@file@percent }
+\newlabel{eq:cosine-distance}{{15}{19}{Cosine-distance diagnostics}{equation.15}{}}
 \citation{zhao2020pairnorm}
 \citation{zhao2020pairnorm}
 \citation{kormann2026position}
 \citation{kipf2017gcn}
 \citation{velickovic2018gat}
 \citation{hamilton2017graphsage}
-\@writefile{toc}{\contentsline {paragraph}{Interpretation of diagnostic evidence.}{20}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {4}Broad Real-World Screening}{20}{}\protected@file@percent }
-\newlabel{sec:broad-screening}{{4}{20}{}{section.4}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Experimental Design}{20}{}\protected@file@percent }
-\newlabel{sec:broad-screening-design}{{4.1}{20}{}{subsection.4.1}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Results}{21}{}\protected@file@percent }
-\newlabel{sec:broad-screening-results}{{4.2}{21}{}{subsection.4.2}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Broad real-world screening under validation-selected configurations. The left panel compares predictive performance across shallow and deeper phases, while the right panel summarizes the change between phases. Differences describe the selected configurations and do not isolate depth independently of all other hyperparameters.}}{22}{}\protected@file@percent }
-\newlabel{fig:realworld-depth}{{6}{22}{}{figure.6}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces PairNorm comparisons in the broad real-world screening. The left panel compares the test accuracy of validation-selected baseline and full configurations, while the right panel summarizes accuracy differences between models with and without PairNorm under matched architecture, depth and hidden dimension.}}{23}{}\protected@file@percent }
-\newlabel{fig:realworld-pairnorm}{{7}{23}{}{figure.7}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Validation-selected results from the broad real-world screening. Phase 1 considers depths 2 and 4. Phase 2 considers depths 8, 16 and 32. Each entry identifies the selected model, depth, hidden dimension and test accuracy. The baseline and full searches were conducted using separate training runs. Consequently, identical model configurations may have different reported test accuracies. These differences should not be interpreted as isolated effects of PN, where PN denotes PairNorm. }}{24}{}\protected@file@percent }
-\newlabel{tab:broad-screening-results}{{2}{24}{}{table.2}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {5}Depth and PairNorm Effects on Selected Real-World Datasets}{25}{}\protected@file@percent }
-\newlabel{sec:selected-realworld}{{5}{25}{}{section.5}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Design of the four selected real-world comparisons. All datasets use the same architecture pair, depth values, hidden dimension, number of matched splits and training budget.}}{25}{}\protected@file@percent }
-\newlabel{tab:selected-design}{{3}{25}{}{table.3}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Depth Interaction}{25}{}\protected@file@percent }
-\newlabel{sec:selected-depth-interaction}{{5.1}{25}{}{subsection.5.1}{}}
-\newlabel{def:depth-loss}{{1}{25}{}{definition.1}{}}
-\newlabel{eq:depth-loss}{{16}{25}{}{equation.16}{}}
+\@writefile{toc}{\contentsline {paragraph}{Interpretation of diagnostic evidence.}{20}{section*.11}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4}Depth and PairNorm Effects on Real-World Datasets}{20}{section.4}\protected@file@percent }
+\newlabel{sec:realworld-depth-pairnorm}{{4}{20}{Depth and PairNorm Effects on Real-World Datasets}{section.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Broad Real-World Screening}{20}{subsection.4.1}\protected@file@percent }
+\newlabel{sec:broad-screening}{{4.1}{20}{Broad Real-World Screening}{subsection.4.1}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.1.1}Experimental Design}{20}{subsubsection.4.1.1}\protected@file@percent }
+\newlabel{sec:broad-screening-design}{{4.1.1}{20}{Experimental Design}{subsubsection.4.1.1}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.1.2}Results}{21}{subsubsection.4.1.2}\protected@file@percent }
+\newlabel{sec:broad-screening-results}{{4.1.2}{21}{Results}{subsubsection.4.1.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Broad real-world screening under validation-selected configurations. The left panel compares predictive performance across shallow and deeper phases, while the right panel summarizes the change between phases. Differences describe the selected configurations and do not isolate depth independently of all other hyperparameters.}}{22}{figure.caption.12}\protected@file@percent }
+\newlabel{fig:realworld-depth}{{6}{22}{Broad real-world screening under validation-selected configurations. The left panel compares predictive performance across shallow and deeper phases, while the right panel summarizes the change between phases. Differences describe the selected configurations and do not isolate depth independently of all other hyperparameters}{figure.caption.12}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces PairNorm comparisons in the broad real-world screening. The left panel compares the test accuracy of validation-selected baseline and full configurations, while the right panel summarizes accuracy differences between models with and without PairNorm under matched architecture, depth and hidden dimension.}}{23}{figure.caption.13}\protected@file@percent }
+\newlabel{fig:realworld-pairnorm}{{7}{23}{PairNorm comparisons in the broad real-world screening. The left panel compares the test accuracy of validation-selected baseline and full configurations, while the right panel summarizes accuracy differences between models with and without PairNorm under matched architecture, depth and hidden dimension}{figure.caption.13}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Validation-selected results from the broad real-world screening. Phase 1 considers depths 2 and 4. Phase 2 considers depths 8, 16 and 32. Each entry identifies the selected model, depth, hidden dimension and test accuracy. The baseline and full searches were conducted using separate training runs. Consequently, identical model configurations may have different reported test accuracies. These differences should not be interpreted as isolated effects of PN, where PN denotes PairNorm. }}{24}{table.caption.14}\protected@file@percent }
+\newlabel{tab:broad-screening-results}{{2}{24}{Validation-selected results from the broad real-world screening. Phase 1 considers depths 2 and 4. Phase 2 considers depths 8, 16 and 32. Each entry identifies the selected model, depth, hidden dimension and test accuracy. The baseline and full searches were conducted using separate training runs. Consequently, identical model configurations may have different reported test accuracies. These differences should not be interpreted as isolated effects of PN, where PN denotes PairNorm}{table.caption.14}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Matched Comparisons on Selected Real-World Datasets}{25}{subsection.4.2}\protected@file@percent }
+\newlabel{sec:selected-realworld}{{4.2}{25}{Matched Comparisons on Selected Real-World Datasets}{subsection.4.2}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.2.1}Experimental Design}{25}{subsubsection.4.2.1}\protected@file@percent }
+\newlabel{sec:selected-design}{{4.2.1}{25}{Experimental Design}{subsubsection.4.2.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Design of the four selected real-world comparisons. All datasets use the same architecture pair, depth values, hidden dimension, number of matched splits and training budget, where GS denotes GraphSAGE and PN denotes PairNorm.}}{25}{table.caption.15}\protected@file@percent }
+\newlabel{tab:selected-design}{{3}{25}{Design of the four selected real-world comparisons. All datasets use the same architecture pair, depth values, hidden dimension, number of matched splits and training budget, where GS denotes GraphSAGE and PN denotes PairNorm}{table.caption.15}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.2.2}Depth Interaction}{25}{subsubsection.4.2.2}\protected@file@percent }
+\newlabel{sec:selected-depth-interaction}{{4.2.2}{25}{Depth Interaction}{subsubsection.4.2.2}{}}
+\newlabel{def:depth-loss}{{1}{25}{Depth Loss}{definition.1}{}}
+\newlabel{eq:depth-loss}{{16}{25}{Depth Loss}{equation.16}{}}
+\newlabel{eq:depth-did}{{17}{25}{Depth Interaction}{equation.17}{}}
 \citation{holm1979procedure}
 \citation{lakens2013effectsizes}
-\newlabel{eq:depth-did}{{17}{26}{}{equation.17}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces Matched depth interaction for GraphSAGE and GraphSAGE+PairNorm on four real-world datasets. Positive values indicate that PairNorm reduces the test-accuracy loss from four to eight layers; negative values indicate increased degradation under PairNorm. All differences are expressed in percentage points.}}{27}{}\protected@file@percent }
-\newlabel{fig:selected-depth}{{8}{27}{}{figure.8}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Matched depth interactions and representation-diagnostic ratios for the four selected real-world datasets. Depth losses and DiD are expressed in percentage points. NDE and rank ratios compare PairNorm with GraphSAGE at eight layers.}}{27}{}\protected@file@percent }
-\newlabel{tab:selected-results}{{4}{27}{}{table.4}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Representation Diagnostics}{28}{}\protected@file@percent }
-\newlabel{sec:selected-representations}{{5.2}{28}{}{subsection.5.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces Matched depth interaction for GraphSAGE and GraphSAGE+PairNorm on four real-world datasets. Positive values indicate that PairNorm reduces the test-accuracy loss from four to eight layers; negative values indicate increased degradation under PairNorm. All differences are expressed in percentage points.}}{27}{figure.caption.16}\protected@file@percent }
+\newlabel{fig:selected-depth}{{8}{27}{Matched depth interaction for GraphSAGE and GraphSAGE+PairNorm on four real-world datasets. Positive values indicate that PairNorm reduces the test-accuracy loss from four to eight layers; negative values indicate increased degradation under PairNorm. All differences are expressed in percentage points}{figure.caption.16}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Matched depth interactions and representation-diagnostic ratios for the four selected real-world datasets. Depth losses and DiD are expressed in percentage points. NDE and rank ratios compare PairNorm with GraphSAGE at eight layers.}}{27}{table.caption.17}\protected@file@percent }
+\newlabel{tab:selected-results}{{4}{27}{Matched depth interactions and representation-diagnostic ratios for the four selected real-world datasets. Depth losses and DiD are expressed in percentage points. NDE and rank ratios compare PairNorm with GraphSAGE at eight layers}{table.caption.17}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.2.3}Representation Diagnostics}{27}{subsubsection.4.2.3}\protected@file@percent }
+\newlabel{sec:selected-representations}{{4.2.3}{27}{Representation Diagnostics}{subsubsection.4.2.3}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {9}{\ignorespaces PairNorm-to-GraphSAGE ratios of normalized Dirichlet energy and effective-rank ratio at eight layers and epoch 800. Values greater than one indicate increased measured representation diversity under PairNorm. The ratios do not imply a corresponding improvement in predictive accuracy.}}{28}{figure.caption.18}\protected@file@percent }
+\newlabel{fig:selected-representations}{{9}{28}{PairNorm-to-GraphSAGE ratios of normalized Dirichlet energy and effective-rank ratio at eight layers and epoch 800. Values greater than one indicate increased measured representation diversity under PairNorm. The ratios do not imply a corresponding improvement in predictive accuracy}{figure.caption.18}{}}
 \citation{maslov2002specificity}
-\@writefile{lof}{\contentsline {figure}{\numberline {9}{\ignorespaces PairNorm-to-GraphSAGE ratios of normalized Dirichlet energy and effective-rank ratio at eight layers and epoch 800. Values greater than one indicate increased measured representation diversity under PairNorm. The ratios do not imply a corresponding improvement in predictive accuracy.}}{29}{}\protected@file@percent }
-\newlabel{fig:selected-representations}{{9}{29}{}{figure.9}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {6}Controlled Homophily}{29}{}\protected@file@percent }
-\newlabel{sec:controlled-homophily}{{6}{29}{}{section.6}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Controlled Graph Construction}{29}{}\protected@file@percent }
-\newlabel{sec:controlled-graph-construction}{{6.1}{29}{}{subsection.6.1}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Refined controlled-homophily factorial design. The experiment varies graph topology, depth and PairNorm while retaining the underlying node features and labels within each dataset.}}{30}{}\protected@file@percent }
-\newlabel{tab:controlled-design}{{5}{30}{}{table.5}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.2}Endpoint Results}{31}{}\protected@file@percent }
-\newlabel{sec:controlled-endpoints}{{6.2}{31}{}{subsection.6.2}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {10}{\ignorespaces Initial controlled-homophily depth exploration for PubMed-derived and Roman-Empire-derived graphs. The panels compare GraphSAGE with and without PairNorm at target raw edge-homophily levels of 0.1, 0.5 and 0.9. Predictive accuracy is measured at validation-selected checkpoints.}}{31}{}\protected@file@percent }
-\newlabel{fig:controlled-overview}{{10}{31}{}{figure.10}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Eight-layer endpoint results from the initial low-label controlled-homophily exploration, based on five runs per condition. Accuracy is evaluated at the best-validation checkpoint. NDE and effective rank are measured at epoch 2400.}}{33}{}\protected@file@percent }
-\newlabel{tab:controlled-results}{{6}{33}{}{table.6}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.3}Temporal Representation Dynamics}{33}{}\protected@file@percent }
-\newlabel{sec:temporal-dynamics}{{6.3}{33}{}{subsection.6.3}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {11}{\ignorespaces Temporal representation dynamics for controlled PubMed at $h=0.1$ and Roman-Empire at $h=0.9$, both at eight layers. The curves show normalized Dirichlet energy and effective-rank ratio across training epochs. Shaded areas indicate one standard deviation around the respective mean. Persistent representation compression and non-collapsed dynamics are compared without assuming that training itself is the sole cause of the observed geometry.}}{35}{}\protected@file@percent }
-\newlabel{fig:temporal-recovery}{{11}{35}{}{figure.11}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {7}Controlled cSBM Experiments}{35}{}\protected@file@percent }
-\newlabel{sec:csbm}{{7}{35}{}{section.7}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.1}Synthetic Graph and Feature Construction}{35}{}\protected@file@percent }
-\newlabel{sec:csbm-construction}{{7.1}{35}{}{subsection.7.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5}Controlled Homophily}{29}{section.5}\protected@file@percent }
+\newlabel{sec:controlled-homophily}{{5}{29}{Controlled Homophily}{section.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Controlled Graph Construction}{29}{subsection.5.1}\protected@file@percent }
+\newlabel{sec:controlled-graph-construction}{{5.1}{29}{Controlled Graph Construction}{subsection.5.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Refined controlled-homophily factorial design. The experiment varies graph topology, depth and PairNorm while retaining the underlying node features and labels within each dataset.}}{30}{table.caption.19}\protected@file@percent }
+\newlabel{tab:controlled-design}{{5}{30}{Refined controlled-homophily factorial design. The experiment varies graph topology, depth and PairNorm while retaining the underlying node features and labels within each dataset}{table.caption.19}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Endpoint Results}{30}{subsection.5.2}\protected@file@percent }
+\newlabel{sec:controlled-endpoints}{{5.2}{30}{Endpoint Results}{subsection.5.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {10}{\ignorespaces Initial controlled-homophily depth exploration for PubMed-derived and Roman-Empire-derived graphs. The panels compare GraphSAGE with and without PairNorm at target raw edge-homophily levels of 0.1, 0.5 and 0.9. Predictive accuracy is measured at validation-selected checkpoints.}}{31}{figure.caption.20}\protected@file@percent }
+\newlabel{fig:controlled-overview}{{10}{31}{Initial controlled-homophily depth exploration for PubMed-derived and Roman-Empire-derived graphs. The panels compare GraphSAGE with and without PairNorm at target raw edge-homophily levels of 0.1, 0.5 and 0.9. Predictive accuracy is measured at validation-selected checkpoints}{figure.caption.20}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Eight-layer endpoint results from the initial low-label controlled-homophily exploration, based on five runs per condition. Accuracy is evaluated at the best-validation checkpoint. NDE and effective rank are measured at epoch 2400.}}{33}{table.caption.21}\protected@file@percent }
+\newlabel{tab:controlled-results}{{6}{33}{Eight-layer endpoint results from the initial low-label controlled-homophily exploration, based on five runs per condition. Accuracy is evaluated at the best-validation checkpoint. NDE and effective rank are measured at epoch 2400}{table.caption.21}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Temporal Representation Dynamics}{33}{subsection.5.3}\protected@file@percent }
+\newlabel{sec:temporal-dynamics}{{5.3}{33}{Temporal Representation Dynamics}{subsection.5.3}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {11}{\ignorespaces Temporal representation dynamics for controlled PubMed at $h=0.1$ and Roman-Empire at $h=0.9$, both at eight layers. The curves show normalized Dirichlet energy and effective-rank ratio across training epochs. Shaded areas indicate one standard deviation around the respective mean. Persistent representation compression and non-collapsed dynamics are compared without assuming that training itself is the sole cause of the observed geometry.}}{34}{figure.caption.22}\protected@file@percent }
+\newlabel{fig:temporal-recovery}{{11}{34}{Temporal representation dynamics for controlled PubMed at $h=0.1$ and Roman-Empire at $h=0.9$, both at eight layers. The curves show normalized Dirichlet energy and effective-rank ratio across training epochs. Shaded areas indicate one standard deviation around the respective mean. Persistent representation compression and non-collapsed dynamics are compared without assuming that training itself is the sole cause of the observed geometry}{figure.caption.22}{}}
+\citation{deshpande2018csbm}
+\@writefile{toc}{\contentsline {section}{\numberline {6}Controlled cSBM Experiments}{35}{section.6}\protected@file@percent }
+\newlabel{sec:csbm}{{6}{35}{Controlled cSBM Experiments}{section.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Synthetic Graph and Feature Construction}{35}{subsection.6.1}\protected@file@percent }
+\newlabel{sec:csbm-construction}{{6.1}{35}{Synthetic Graph and Feature Construction}{subsection.6.1}{}}
 \citation{deshpande2018csbm}
 \citation{deshpande2018csbm}
-\citation{deshpande2018csbm}
-\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Controlled synthetic cSBM experimental design. The graph and feature generator is a thesis-specific variant inspired by the joint graph-and-covariate setting of Deshpande et al.\ \cite  {deshpande2018csbm}.}}{37}{}\protected@file@percent }
-\newlabel{tab:csbm-design}{{7}{37}{}{table.7}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.2}Predictive Performance Across Controlled Conditions}{37}{}\protected@file@percent }
-\newlabel{sec:csbm-performance}{{7.2}{37}{}{subsection.7.2}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {12}{\ignorespaces Test accuracy of eight-layer GraphSAGE with and without PairNorm in the controlled cSBM variants. The panels compare feature-signal strengths 0.25 and 0.50 across target homophily levels 0.1, 0.5 and 0.9. Means and standard deviations are computed from five runs with paired graph and training seeds.}}{38}{}\protected@file@percent }
-\newlabel{fig:csbm-performance}{{12}{38}{}{figure.12}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.3}Critical Depth and Representation Collapse}{38}{}\protected@file@percent }
-\newlabel{sec:csbm-critical-depth}{{7.3}{38}{}{subsection.7.3}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.4}Learning-Rate Sensitivity}{39}{}\protected@file@percent }
-\newlabel{sec:lr-sensitivity}{{7.4}{39}{}{subsection.7.4}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Experimental design for the learning-rate sensitivity analysis.}}{40}{}\protected@file@percent }
-\newlabel{tab:lr-sensitivity-design}{{8}{40}{}{table.8}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Controlled synthetic cSBM experimental design. The graph and feature generator is a thesis-specific variant inspired by the joint graph-and-covariate setting of Deshpande et al.\ \cite  {deshpande2018csbm}.}}{36}{table.caption.23}\protected@file@percent }
+\newlabel{tab:csbm-design}{{7}{36}{Controlled synthetic cSBM experimental design. The graph and feature generator is a thesis-specific variant inspired by the joint graph-and-covariate setting of Deshpande et al.\ \cite {deshpande2018csbm}}{table.caption.23}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.2}Predictive Performance Across Controlled Conditions}{36}{subsection.6.2}\protected@file@percent }
+\newlabel{sec:csbm-performance}{{6.2}{36}{Predictive Performance Across Controlled Conditions}{subsection.6.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {12}{\ignorespaces Test accuracy of eight-layer GraphSAGE with and without PairNorm in the controlled cSBM variants. The panels compare feature-signal strengths 0.25 and 0.50 across target homophily levels 0.1, 0.5 and 0.9. Means and standard deviations are computed from five runs with paired graph and training seeds.}}{37}{figure.caption.24}\protected@file@percent }
+\newlabel{fig:csbm-performance}{{12}{37}{Test accuracy of eight-layer GraphSAGE with and without PairNorm in the controlled cSBM variants. The panels compare feature-signal strengths 0.25 and 0.50 across target homophily levels 0.1, 0.5 and 0.9. Means and standard deviations are computed from five runs with paired graph and training seeds}{figure.caption.24}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.3}Critical Depth and Representation Collapse}{38}{subsection.6.3}\protected@file@percent }
+\newlabel{sec:csbm-critical-depth}{{6.3}{38}{Critical Depth and Representation Collapse}{subsection.6.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.4}Learning-Rate Sensitivity}{39}{subsection.6.4}\protected@file@percent }
+\newlabel{sec:lr-sensitivity}{{6.4}{39}{Learning-Rate Sensitivity}{subsection.6.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Experimental design for the learning-rate sensitivity analysis.}}{39}{table.caption.25}\protected@file@percent }
+\newlabel{tab:lr-sensitivity-design}{{8}{39}{Experimental design for the learning-rate sensitivity analysis}{table.caption.25}{}}
 \citation{zhao2020pairnorm}
-\@writefile{lof}{\contentsline {figure}{\numberline {13}{\ignorespaces Learning-rate sensitivity of eight-layer GraphSAGE with and without PairNorm on controlled PubMed and Roman-Empire graphs at $h = 0.1$. Results are summarized across five graph seeds after averaging five initialization seeds within each graph. Error bars indicate one standard deviation across graph-level averages. Yellow circular markers identify learning rates selected exclusively by validation accuracy.}}{41}{}\protected@file@percent }
-\newlabel{fig:lr-sensitivity}{{13}{41}{}{figure.13}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {8}PairNorm Component Ablation}{42}{}\protected@file@percent }
-\newlabel{sec:pairnorm-ablation}{{8}{42}{}{section.8}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {8.1}Ablation Results}{42}{}\protected@file@percent }
-\newlabel{sec:pairnorm-ablation-results}{{8.1}{42}{}{subsection.8.1}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces PairNorm component-ablation results. Values are mean $\pm $ standard deviation across 25 individual runs per condition and variant. Accuracy is reported at the validation-selected checkpoint, while representation diagnostics are measured at the fixed final epoch.}}{44}{}\protected@file@percent }
-\newlabel{tab:pairnorm-ablation}{{9}{44}{}{table.9}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {9}Oversmoothing Synthesis}{44}{}\protected@file@percent }
-\newlabel{sec:oversmoothing-synthesis}{{9}{44}{}{section.9}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {13}{\ignorespaces Learning-rate sensitivity of eight-layer GraphSAGE with and without PairNorm on controlled PubMed and Roman-Empire graphs at $h = 0.1$. Results are summarized across five graph seeds after averaging five initialization seeds within each graph. Error bars indicate one standard deviation across graph-level averages. Yellow circular markers identify learning rates selected exclusively by validation accuracy.}}{41}{figure.caption.26}\protected@file@percent }
+\newlabel{fig:lr-sensitivity}{{13}{41}{Learning-rate sensitivity of eight-layer GraphSAGE with and without PairNorm on controlled PubMed and Roman-Empire graphs at $h = 0.1$. Results are summarized across five graph seeds after averaging five initialization seeds within each graph. Error bars indicate one standard deviation across graph-level averages. Yellow circular markers identify learning rates selected exclusively by validation accuracy}{figure.caption.26}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {7}PairNorm Component Ablation}{41}{section.7}\protected@file@percent }
+\newlabel{sec:pairnorm-ablation}{{7}{41}{PairNorm Component Ablation}{section.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.1}Ablation Results}{42}{subsection.7.1}\protected@file@percent }
+\newlabel{sec:pairnorm-ablation-results}{{7.1}{42}{Ablation Results}{subsection.7.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces PairNorm component-ablation results. Values are mean $\pm $ standard deviation across 25 individual runs per condition and variant. Accuracy is reported at the validation-selected checkpoint, while representation diagnostics are measured at the fixed final epoch.}}{43}{table.caption.27}\protected@file@percent }
+\newlabel{tab:pairnorm-ablation}{{9}{43}{PairNorm component-ablation results. Values are mean $\pm $ standard deviation across 25 individual runs per condition and variant. Accuracy is reported at the validation-selected checkpoint, while representation diagnostics are measured at the fixed final epoch}{table.caption.27}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {8}Oversmoothing Synthesis}{43}{section.8}\protected@file@percent }
+\newlabel{sec:oversmoothing-synthesis}{{8}{43}{Oversmoothing Synthesis}{section.8}{}}
 \citation{rusch2023oversmoothing}
 \citation{kormann2026position}
 \citation{arnaiz2026demystifying}
+\@writefile{toc}{\contentsline {section}{\numberline {9}Oversquashing}{44}{section.9}\protected@file@percent }
+\newlabel{sec:oversquashing}{{9}{44}{Oversquashing}{section.9}{}}
 \citation{alon2021bottleneck}
 \citation{alon2021bottleneck}
-\@writefile{toc}{\contentsline {section}{\numberline {10}Oversquashing}{45}{}\protected@file@percent }
-\newlabel{sec:oversquashing}{{10}{45}{}{section.10}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {10.1}Long-Range Information Propagation}{45}{}\protected@file@percent }
-\newlabel{sec:longrange-propagation}{{10.1}{45}{}{subsection.10.1}{}}
 \citation{kormann2026position}
 \citation{topping2022oversquashing}
+\@writefile{toc}{\contentsline {subsection}{\numberline {9.1}Long-Range Information Propagation}{45}{subsection.9.1}\protected@file@percent }
+\newlabel{sec:longrange-propagation}{{9.1}{45}{Long-Range Information Propagation}{subsection.9.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {9.2}Structural and Computational Bottlenecks}{45}{subsection.9.2}\protected@file@percent }
+\newlabel{sec:oversquashing-bottlenecks}{{9.2}{45}{Structural and Computational Bottlenecks}{subsection.9.2}{}}
 \citation{arnaiz2026demystifying}
-\@writefile{toc}{\contentsline {subsection}{\numberline {10.2}Structural and Computational Bottlenecks}{46}{}\protected@file@percent }
-\newlabel{sec:oversquashing-bottlenecks}{{10.2}{46}{}{subsection.10.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {14}{\ignorespaces Conceptual illustration of different graph structures and their available communication pathways between a source and a target node. The crossed-ring structure introduces connections between opposite nodes, while the clique connects every pair of distinct nodes. The illustration represents structural differences rather than empirical results.}}{46}{figure.caption.28}\protected@file@percent }
+\newlabel{fig:oversquashing-graph-structure}{{14}{46}{Conceptual illustration of different graph structures and their available communication pathways between a source and a target node. The crossed-ring structure introduces connections between opposite nodes, while the clique connects every pair of distinct nodes. The illustration represents structural differences rather than empirical results}{figure.caption.28}{}}
 \citation{topping2022oversquashing}
-\@writefile{lof}{\contentsline {figure}{\numberline {14}{\ignorespaces Conceptual illustration of different graph structures and their available communication pathways between a source and a target node. The crossed-ring structure introduces connections between opposite nodes, while the clique connects every pair of distinct nodes. The illustration represents structural differences rather than empirical results.}}{47}{}\protected@file@percent }
-\newlabel{fig:oversquashing-graph-structure}{{14}{47}{}{figure.14}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {10.3}Sensitivity of Node Representations}{47}{}\protected@file@percent }
-\newlabel{sec:oversquashing-sensitivity}{{10.3}{47}{}{subsection.10.3}{}}
-\newlabel{eq:oversquashing-jacobian}{{18}{47}{}{equation.18}{}}
 \citation{topping2022oversquashing}
 \citation{digiovanni2023oversquashing}
 \citation{rusch2023oversmoothing}
-\@writefile{toc}{\contentsline {subsection}{\numberline {10.4}Distinction from Oversmoothing}{48}{}\protected@file@percent }
-\newlabel{sec:oversquashing-vs-oversmoothing}{{10.4}{48}{}{subsection.10.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {9.3}Sensitivity of Node Representations}{47}{subsection.9.3}\protected@file@percent }
+\newlabel{sec:oversquashing-sensitivity}{{9.3}{47}{Sensitivity of Node Representations}{subsection.9.3}{}}
+\newlabel{eq:oversquashing-jacobian}{{18}{47}{Sensitivity of Node Representations}{equation.18}{}}
 \citation{kormann2026position}
 \citation{arnaiz2026demystifying}
-\@writefile{toc}{\contentsline {subsection}{\numberline {10.5}Experimental Approach}{49}{}\protected@file@percent }
-\newlabel{sec:oversquashing-experimental-approach}{{10.5}{49}{}{subsection.10.5}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {11}Controlled Long-Range Bottleneck Benchmark}{49}{}\protected@file@percent }
-\newlabel{sec:controlled-longrange}{{11}{49}{}{section.11}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {11.1}Graph Construction and Learning Task}{50}{}\protected@file@percent }
-\newlabel{sec:longrange-construction}{{11.1}{50}{}{subsection.11.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {9.4}Distinction from Oversmoothing}{48}{subsection.9.4}\protected@file@percent }
+\newlabel{sec:oversquashing-vs-oversmoothing}{{9.4}{48}{Distinction from Oversmoothing}{subsection.9.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {9.5}Experimental Approach}{48}{subsection.9.5}\protected@file@percent }
+\newlabel{sec:oversquashing-experimental-approach}{{9.5}{48}{Experimental Approach}{subsection.9.5}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {10}Controlled Long-Range Bottleneck Benchmark}{49}{section.10}\protected@file@percent }
+\newlabel{sec:controlled-longrange}{{10}{49}{Controlled Long-Range Bottleneck Benchmark}{section.10}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {10.1}Graph Construction and Learning Task}{49}{subsection.10.1}\protected@file@percent }
+\newlabel{sec:longrange-construction}{{10.1}{49}{Graph Construction and Learning Task}{subsection.10.1}{}}
 \citation{nair2010rectified}
+\@writefile{toc}{\contentsline {subsection}{\numberline {10.2}Experimental Design}{50}{subsection.10.2}\protected@file@percent }
+\newlabel{sec:longrange-design}{{10.2}{50}{Experimental Design}{subsection.10.2}{}}
 \citation{zhao2020pairnorm}
-\@writefile{toc}{\contentsline {subsection}{\numberline {11.2}Experimental Design}{51}{}\protected@file@percent }
-\newlabel{sec:longrange-design}{{11.2}{51}{}{subsection.11.2}{}}
 \citation{kingma2015adam}
-\@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces Experimental design of the controlled long-range bottleneck benchmark.}}{52}{}\protected@file@percent }
-\newlabel{tab:longrange-design}{{10}{52}{}{table.10}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {11.3}Source-Target Specificity}{52}{}\protected@file@percent }
-\newlabel{sec:longrange-specificity}{{11.3}{52}{}{subsection.11.3}{}}
-\newlabel{eq:finite-difference-influence}{{19}{52}{}{equation.19}{}}
-\newlabel{eq:source-specificity}{{20}{53}{}{equation.20}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {11.4}Effects of Distance and Bottleneck Width}{53}{}\protected@file@percent }
-\newlabel{sec:longrange-baseline-results}{{11.4}{53}{}{subsection.11.4}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {11}{\ignorespaces Mean GraphSAGE test accuracy (\%) across source-target distances and bottleneck widths. Each condition summarizes 15 training runs. Network depth equals the original source-target distance.}}{53}{}\protected@file@percent }
-\newlabel{tab:longrange-accuracy-matrix}{{11}{53}{}{table.11}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {11.5}Predictive and Source-Specific Recovery}{54}{}\protected@file@percent }
-\newlabel{sec:longrange-hard-regime}{{11.5}{54}{}{subsection.11.5}{}}
-\newlabel{sec:longrange-specificity-results}{{11.5}{54}{}{subsection.11.5}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {12}{\ignorespaces Predictive performance and matched-source specificity in the hard long-range regime ($d\geq 6$, $B\leq 2$). Values are means and standard deviations across five graph-seed-level means.}}{54}{}\protected@file@percent }
-\newlabel{tab:longrange-hard-results}{{12}{54}{}{table.12}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces Experimental design of the controlled long-range bottleneck benchmark.}}{51}{table.caption.29}\protected@file@percent }
+\newlabel{tab:longrange-design}{{10}{51}{Experimental design of the controlled long-range bottleneck benchmark}{table.caption.29}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {10.3}Source-Target Specificity}{52}{subsection.10.3}\protected@file@percent }
+\newlabel{sec:longrange-specificity}{{10.3}{52}{Source-Target Specificity}{subsection.10.3}{}}
+\newlabel{eq:finite-difference-influence}{{19}{52}{Source-Target Specificity}{equation.19}{}}
+\newlabel{eq:source-specificity}{{20}{52}{Source-Target Specificity}{equation.20}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {10.4}Effects of Distance and Bottleneck Width}{52}{subsection.10.4}\protected@file@percent }
+\newlabel{sec:longrange-baseline-results}{{10.4}{52}{Effects of Distance and Bottleneck Width}{subsection.10.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {11}{\ignorespaces Mean GraphSAGE test accuracy (\%) across source-target distances and bottleneck widths. Each condition summarizes 15 training runs. Network depth equals the original source-target distance.}}{53}{table.caption.30}\protected@file@percent }
+\newlabel{tab:longrange-accuracy-matrix}{{11}{53}{Mean GraphSAGE test accuracy (\%) across source-target distances and bottleneck widths. Each condition summarizes 15 training runs. Network depth equals the original source-target distance}{table.caption.30}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {10.5}Predictive and Source-Specific Recovery}{53}{subsection.10.5}\protected@file@percent }
+\newlabel{sec:longrange-hard-regime}{{10.5}{53}{Predictive and Source-Specific Recovery}{subsection.10.5}{}}
+\newlabel{sec:longrange-specificity-results}{{10.5}{53}{Predictive and Source-Specific Recovery}{subsection.10.5}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {12}{\ignorespaces Predictive performance and matched-source specificity in the hard long-range regime ($d\geq 6$, $B\leq 2$). Values are means and standard deviations across five graph-seed-level means.}}{54}{table.caption.31}\protected@file@percent }
+\newlabel{tab:longrange-hard-results}{{12}{54}{Predictive performance and matched-source specificity in the hard long-range regime ($d\geq 6$, $B\leq 2$). Values are means and standard deviations across five graph-seed-level means}{table.caption.31}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {11}Direct Source-Target Sensitivity}{54}{section.11}\protected@file@percent }
+\newlabel{sec:direct-source-target-sensitivity}{{11}{54}{Direct Source-Target Sensitivity}{section.11}{}}
 \citation{topping2022oversquashing}
-\@writefile{toc}{\contentsline {section}{\numberline {12}Direct Source-Target Sensitivity}{55}{}\protected@file@percent }
-\newlabel{sec:direct-source-target-sensitivity}{{12}{55}{}{section.12}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {12.1}Experimental Design and Sensitivity Diagnostics}{55}{}\protected@file@percent }
-\newlabel{sec:direct-sensitivity-design}{{12.1}{55}{}{subsection.12.1}{}}
 \citation{golub2013matrix}
-\newlabel{sec:signal-coordinate-jacobian}{{12.1}{56}{}{subsection.12.1}{}}
-\@writefile{toc}{\contentsline {paragraph}{Signal-coordinate Jacobian.}{56}{}\protected@file@percent }
-\newlabel{sec:frobenius-jacobian}{{12.1}{56}{}{subsection.12.1}{}}
-\@writefile{toc}{\contentsline {paragraph}{Full-source Jacobian.}{56}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {12.2}Agreement Between Sensitivity Diagnostics}{56}{}\protected@file@percent }
-\newlabel{sec:sensitivity-agreement}{{12.2}{56}{}{subsection.12.2}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {15}{\ignorespaces Agreement between finite-difference and signal-coordinate Jacobian specificity across 16 condition-level means. The dashed diagonal indicates equality between the measurements.}}{57}{}\protected@file@percent }
-\newlabel{fig:fd-jacobian-agreement}{{15}{57}{}{figure.15}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {12.3}Sensitivity and Predictive Performance}{57}{}\protected@file@percent }
-\newlabel{sec:sensitivity-structural-results}{{12.3}{57}{}{subsection.12.3}{}}
-\newlabel{sec:sensitivity-performance}{{12.3}{57}{}{subsection.12.3}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {13}{\ignorespaces Predictive performance and direct source-target specificity across the selected structural conditions. Each row summarizes 15 training runs.}}{58}{}\protected@file@percent }
-\newlabel{tab:direct-sensitivity-results}{{13}{58}{}{table.13}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {11.1}Experimental Design and Sensitivity Diagnostics}{55}{subsection.11.1}\protected@file@percent }
+\newlabel{sec:direct-sensitivity-design}{{11.1}{55}{Experimental Design and Sensitivity Diagnostics}{subsection.11.1}{}}
+\newlabel{sec:signal-coordinate-jacobian}{{11.1}{55}{Signal-coordinate Jacobian}{section*.32}{}}
+\@writefile{toc}{\contentsline {paragraph}{Signal-coordinate Jacobian.}{55}{section*.32}\protected@file@percent }
+\newlabel{sec:frobenius-jacobian}{{11.1}{55}{Full-source Jacobian}{section*.33}{}}
+\@writefile{toc}{\contentsline {paragraph}{Full-source Jacobian.}{55}{section*.33}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {11.2}Agreement Between Sensitivity Diagnostics}{55}{subsection.11.2}\protected@file@percent }
+\newlabel{sec:sensitivity-agreement}{{11.2}{55}{Agreement Between Sensitivity Diagnostics}{subsection.11.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {15}{\ignorespaces Agreement between finite-difference and signal-coordinate Jacobian specificity across 16 condition-level means. The dashed diagonal indicates equality between the measurements.}}{56}{figure.caption.34}\protected@file@percent }
+\newlabel{fig:fd-jacobian-agreement}{{15}{56}{Agreement between finite-difference and signal-coordinate Jacobian specificity across 16 condition-level means. The dashed diagonal indicates equality between the measurements}{figure.caption.34}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {11.3}Sensitivity and Predictive Performance}{56}{subsection.11.3}\protected@file@percent }
+\newlabel{sec:sensitivity-structural-results}{{11.3}{56}{Sensitivity and Predictive Performance}{subsection.11.3}{}}
+\newlabel{sec:sensitivity-performance}{{11.3}{56}{Sensitivity and Predictive Performance}{subsection.11.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {13}{\ignorespaces Predictive performance and direct source-target specificity across the selected structural conditions. Each row summarizes 15 training runs.}}{57}{table.caption.35}\protected@file@percent }
+\newlabel{tab:direct-sensitivity-results}{{13}{57}{Predictive performance and direct source-target specificity across the selected structural conditions. Each row summarizes 15 training runs}{table.caption.35}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {12}Real-World Structural Intervention and Budget Robustness}{58}{section.12}\protected@file@percent }
+\newlabel{sec:realworld-structural-intervention}{{12}{58}{Real-World Structural Intervention and Budget Robustness}{section.12}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {12.1}Dataset Selection and Structural Intervention}{58}{subsection.12.1}\protected@file@percent }
+\newlabel{sec:rewiring-datasets}{{12.1}{58}{Dataset Selection and Structural Intervention}{subsection.12.1}{}}
+\newlabel{sec:structural-bottleneck-identification}{{12.1}{58}{Dataset Selection and Structural Intervention}{subsection.12.1}{}}
+\newlabel{sec:degree-matched-rewiring}{{12.1}{58}{Dataset Selection and Structural Intervention}{subsection.12.1}{}}
 \citation{topping2022oversquashing}
 \citation{vonluxburg2007spectral}
-\@writefile{toc}{\contentsline {section}{\numberline {13}Real-World Structural Intervention and Budget Robustness}{59}{}\protected@file@percent }
-\newlabel{sec:realworld-structural-intervention}{{13}{59}{}{section.13}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {13.1}Dataset Selection and Structural Intervention}{59}{}\protected@file@percent }
-\newlabel{sec:rewiring-datasets}{{13.1}{59}{}{subsection.13.1}{}}
-\newlabel{sec:structural-bottleneck-identification}{{13.1}{59}{}{subsection.13.1}{}}
-\newlabel{sec:degree-matched-rewiring}{{13.1}{59}{}{subsection.13.1}{}}
 \citation{kingma2015adam}
-\@writefile{toc}{\contentsline {subsection}{\numberline {13.2}Intervention Budgets and Training Configuration}{60}{}\protected@file@percent }
-\newlabel{sec:rewiring-budget-design}{{13.2}{60}{}{subsection.13.2}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {14}{\ignorespaces Experimental design for the real-world structural interventions and budget robustness analysis.}}{61}{}\protected@file@percent }
-\newlabel{tab:rewiring-design}{{14}{61}{}{table.14}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {13.3}Structural and Predictive Results}{61}{}\protected@file@percent }
-\newlabel{sec:rewiring-structural-results}{{13.3}{61}{}{subsection.13.3}{}}
-\newlabel{sec:rewiring-predictive-results}{{13.3}{61}{}{subsection.13.3}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {16}{\ignorespaces Fixed-cut conductance on PubMed and Roman-Empire across edge-addition budgets. Higher values indicate stronger connectivity across the predefined partition. Points represent means across five graph replicates, and error bars indicate one standard deviation. Dotted horizontal lines denote the original graph conductance.}}{62}{}\protected@file@percent }
-\newlabel{fig:rewiring-conductance}{{16}{62}{}{figure.16}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {17}{\ignorespaces Test accuracy on PubMed and Roman-Empire across edge-addition budgets. Dashed horizontal lines indicate the original-topology baselines. Error bars represent standard deviations across five replicate-level means after averaging the three initialization seeds.}}{63}{}\protected@file@percent }
-\newlabel{fig:rewiring-accuracy-budgets}{{17}{63}{}{figure.17}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {13.4}Paired Comparison and Interpretation}{63}{}\protected@file@percent }
-\newlabel{sec:rewiring-paired-comparison}{{13.4}{63}{}{subsection.13.4}{}}
-\newlabel{sec:rewiring-interpretation}{{13.4}{63}{}{subsection.13.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {12.2}Intervention Budgets and Training Configuration}{59}{subsection.12.2}\protected@file@percent }
+\newlabel{sec:rewiring-budget-design}{{12.2}{59}{Intervention Budgets and Training Configuration}{subsection.12.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {14}{\ignorespaces Experimental design for the real-world structural interventions and budget robustness analysis.}}{60}{table.caption.36}\protected@file@percent }
+\newlabel{tab:rewiring-design}{{14}{60}{Experimental design for the real-world structural interventions and budget robustness analysis}{table.caption.36}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {12.3}Structural and Predictive Results}{60}{subsection.12.3}\protected@file@percent }
+\newlabel{sec:rewiring-structural-results}{{12.3}{60}{Structural and Predictive Results}{subsection.12.3}{}}
+\newlabel{sec:rewiring-predictive-results}{{12.3}{60}{Structural and Predictive Results}{subsection.12.3}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {16}{\ignorespaces Fixed-cut conductance on PubMed and Roman-Empire across edge-addition budgets. Higher values indicate stronger connectivity across the predefined partition. Points represent means across five graph replicates, and error bars indicate one standard deviation. Dotted horizontal lines denote the original graph conductance.}}{61}{figure.caption.37}\protected@file@percent }
+\newlabel{fig:rewiring-conductance}{{16}{61}{Fixed-cut conductance on PubMed and Roman-Empire across edge-addition budgets. Higher values indicate stronger connectivity across the predefined partition. Points represent means across five graph replicates, and error bars indicate one standard deviation. Dotted horizontal lines denote the original graph conductance}{figure.caption.37}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {17}{\ignorespaces Test accuracy on PubMed and Roman-Empire across edge-addition budgets. Dashed horizontal lines indicate the original-topology baselines. Error bars represent standard deviations across five replicate-level means after averaging the three initialization seeds.}}{62}{figure.caption.38}\protected@file@percent }
+\newlabel{fig:rewiring-accuracy-budgets}{{17}{62}{Test accuracy on PubMed and Roman-Empire across edge-addition budgets. Dashed horizontal lines indicate the original-topology baselines. Error bars represent standard deviations across five replicate-level means after averaging the three initialization seeds}{figure.caption.38}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {12.4}Paired Comparison and Interpretation}{62}{subsection.12.4}\protected@file@percent }
+\newlabel{sec:rewiring-paired-comparison}{{12.4}{62}{Paired Comparison and Interpretation}{subsection.12.4}{}}
+\newlabel{sec:rewiring-interpretation}{{12.4}{62}{Paired Comparison and Interpretation}{subsection.12.4}{}}
 \citation{kormann2026position}
 \citation{arnaiz2026demystifying}
-\@writefile{lot}{\contentsline {table}{\numberline {15}{\ignorespaces Paired targeted-minus-random test-accuracy effects across datasets, models and intervention budgets.}}{64}{}\protected@file@percent }
-\newlabel{tab:rewiring-paired-effects}{{15}{64}{}{table.15}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {15}{\ignorespaces Paired targeted-minus-random test-accuracy effects across datasets, models and intervention budgets.}}{63}{table.caption.39}\protected@file@percent }
+\newlabel{tab:rewiring-paired-effects}{{15}{63}{Paired targeted-minus-random test-accuracy effects across datasets, models and intervention budgets}{table.caption.39}{}}
 \citation{topping2022oversquashing}
 \citation{digiovanni2023oversquashing}
 \citation{kormann2026position}
 \citation{arnaiz2026demystifying}
-\@writefile{toc}{\contentsline {section}{\numberline {14}Oversquashing Synthesis}{65}{}\protected@file@percent }
-\newlabel{sec:oversquashing-synthesis}{{14}{65}{}{section.14}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {13}Oversquashing Synthesis}{64}{section.13}\protected@file@percent }
+\newlabel{sec:oversquashing-synthesis}{{13}{64}{Oversquashing Synthesis}{section.13}{}}
 \citation{rusch2023oversmoothing}
 \citation{topping2022oversquashing}
 \citation{digiovanni2023oversquashing}
 \citation{zhao2020pairnorm}
-\@writefile{toc}{\contentsline {section}{\numberline {15}Discussion}{66}{}\protected@file@percent }
-\newlabel{sec:discussion}{{15}{66}{}{section.15}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {15.1}Interpretation and Practical Implications}{66}{}\protected@file@percent }
-\newlabel{sec:discussion-interpretation}{{15.1}{66}{}{subsection.15.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {14}Discussion}{65}{section.14}\protected@file@percent }
+\newlabel{sec:discussion}{{14}{65}{Discussion}{section.14}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {14.1}Interpretation and Practical Implications}{65}{subsection.14.1}\protected@file@percent }
+\newlabel{sec:discussion-interpretation}{{14.1}{65}{Interpretation and Practical Implications}{subsection.14.1}{}}
 \citation{kormann2026position}
 \citation{arnaiz2026demystifying}
-\@writefile{toc}{\contentsline {subsection}{\numberline {15.2}Limitations and Future Work}{67}{}\protected@file@percent }
-\newlabel{sec:limitations}{{15.2}{67}{}{subsection.15.2}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {16}Conclusion}{68}{}\protected@file@percent }
-\newlabel{sec:conclusion}{{16}{68}{}{section.16}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {14.2}Limitations and Future Work}{66}{subsection.14.2}\protected@file@percent }
+\newlabel{sec:limitations}{{14.2}{66}{Limitations and Future Work}{subsection.14.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {15}Conclusion}{67}{section.15}\protected@file@percent }
+\newlabel{sec:conclusion}{{15}{67}{Conclusion}{section.15}{}}
 \bibdata{references}
 \bibcite{arnaiz2026demystifying}{ARE26}
 \bibcite{alon2021bottleneck}{AY21}
@@ -379,4 +387,4 @@
 \bibcite{zhao2020pairnorm}{ZA20}
 \bibcite{zhang2026measuring}{ZDHT26}
 \bibcite{zhu2020heterophily}{ZYZ{$^{+}$}20}
-\gdef \@abspage@last{71}
+\gdef \@abspage@last{70}
