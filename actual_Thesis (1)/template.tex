@@ -1320,26 +1320,29 @@ Expected / observed cells & 600 / 600\\
 
 The controlled experiments examine whether depth-related predictive degradation and representation collapse depend on the alignment between graph edges and class labels. The results show that changing this alignment can substantially change model behavior, but the response differs between PubMed and Roman-Empire.
 
-Figure~\ref{fig:controlled-overview} presents the initial controlled-homophily depth exploration. It compares GraphSAGE with GraphSAGE+PairNorm across increasing depth for each dataset and homophily condition. The figure provides a broad view of how depth and normalization interact before the more focused factorial analysis.
+Figure~\ref{fig:controlled-overview} compares GraphSAGE with and without PairNorm at two, four and eight layers. The initial low-label experiment uses five coupled seeds. Each seed determines both the graph realization and the training seed.
 
-In PubMed, the low-homophily conditions show a pronounced separation between the two models at greater depth. GraphSAGE loses much of its predictive performance, while the PairNorm variant retains substantially higher accuracy. The difference is especially visible at eight layers. In the high-homophily condition, both models remain more competitive, and the contrast is considerably smaller.
+On PubMed at $h=0.1$ and $h=0.5$, the baseline performs better at two and four layers, but its accuracy drops sharply at eight layers. GraphSAGE+PairNorm retains high accuracy across these depths. At $h=0.9$, the difference at eight layers is smaller and the baseline varies
+considerably across seeds.
 
-Roman-Empire exhibits a different pattern. Its response varies with homophily, and PairNorm does not provide the same consistent recovery seen in the difficult PubMed conditions. At high homophily, the baseline can perform very strongly without normalization. This behavior illustrates that PairNorm's benefit cannot be predicted from increasing depth or decreasing homophily alone.
+On Roman-Empire, GraphSAGE+PairNorm also outperforms the baseline at eight layers for $h=0.1$ and $h=0.5$, although the gains are smaller than on PubMed. At $h=0.9$, both models reach high accuracy and the baseline performs slightly better.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\linewidth]{figures/fig09_controlled_homophily_overview.pdf}
-\caption{Initial controlled-homophily depth exploration for PubMed-derived and Roman-Empire-derived graphs. The panels compare GraphSAGE with and without PairNorm at target raw edge-homophily levels of 0.1, 0.5 and 0.9. Predictive accuracy is measured at validation-selected checkpoints.}
+\caption{Test accuracy at validation-selected checkpoints in the initial low-label experiment. Points show means across five coupled graph and training seeds. Error bars indicate one sample standard deviation. The vertical scales vary across panels.}
 \label{fig:controlled-overview}
 \end{figure}
 
-The subsequent factorial study examines the behavior around the observed deep-network degradation more closely by comparing seven- and eight-layer configurations. On PubMed, increasing depth from seven to eight layers reduces GraphSAGE test accuracy by 10.26, 17.68 and 5.82 percentage points at $h=0.1$, $h=0.5$ and $h=0.9$, respectively. In contrast, GraphSAGE+PairNorm remains nearly unchanged, with accuracy differences of at most 0.11 percentage points. This indicates that the additional layer substantially affects the GraphSAGE baseline on PubMed, while the PairNorm variant maintains relatively stable predictive performance.
+The separate factorial study in Table~\ref{tab:controlled-design} compares seven and eight layers using five graph seeds crossed with five
+initialization seeds. On PubMed, adding the eighth layer reduces baseline accuracy by 10.26, 17.68 and 5.82
+percentage points at $h=0.1$, $h=0.5$ and $h=0.9$, respectively. With PairNorm, the absolute changes are approximately 0.01, 0.11 and 0.07 percentage points, respectively.
 
 Roman-Empire shows considerably smaller differences between seven and eight layers. GraphSAGE accuracy decreases by approximately 1.42 and 1.49 percentage points at $h=0.1$ and $h=0.5$, respectively, while remaining nearly unchanged at $h=0.9$. The corresponding PairNorm differences are also relatively small, ranging from a decrease of 1.14 to an increase of 0.65 percentage points. These results further demonstrate that depth-related degradation depends on the dataset and graph condition.
 
-The following detailed endpoint analysis focuses on eight layers, where pronounced degradation was observed in the initial exploration.
-
-The eight-layer endpoint results from the initial controlled exploration are summarized in Table~\ref{tab:controlled-results}. Unlike the factorial comparison, which includes 25 runs per condition, these results are based on five runs per condition. The table reports test accuracy at the validation-selected checkpoint together with normalized Dirichlet energy and effective rank measured at epoch 2400. These two measurement times must be distinguished when interpreting the results.
+Table~\ref{tab:controlled-results} returns to the five coupled seeds used in Figure~\ref{fig:controlled-overview}.
+It reports the eight-layer results from that experiment. Accuracy is measured at the validation-selected checkpoint,
+whereas NDE and effective rank are measured at epoch 2400. These measurements may therefore describe different stages of training.
 
 For PubMed at $h=0.1$, GraphSAGE reaches only 39.94\% test accuracy, whereas GraphSAGE+PairNorm reaches 83.49\%. The improvement is 43.55 percentage points. This is one of the largest predictive differences observed in the real-world-derived oversmoothing experiments.
 
@@ -1363,11 +1366,11 @@ may not improve class separability. Normalization may also modify node represent
 
 \begin{table}[htbp]
 \centering
-\caption{Eight-layer endpoint results from the initial
-low-label controlled-homophily exploration, based on five
-runs per condition. Accuracy is evaluated at the
-best-validation checkpoint. NDE and effective rank are
-measured at epoch 2400.}
+\caption{Eight-layer results for the five coupled seeds
+in Figure~\ref{fig:controlled-overview}. Accuracy is
+evaluated at the validation-selected checkpoint.
+NDE and effective rank are measured at epoch 2400.
+PairNorm effects are computed before rounding.}
 \label{tab:controlled-results}
 
 \small
@@ -1426,9 +1429,10 @@ The controlled experiments suggest that the underlying mechanisms depend on the 
 
 Endpoint diagnostics indicate the final state of the learned representations, but they do not show how the models reach that state. In particular, a near-zero NDE at the final epoch could reflect persistent compression throughout training or a collapse that develops only after an earlier period of useful representation learning. These possibilities have different implications for interpreting the relationship between optimization and oversmoothing.
 
-Figure~\ref{fig:temporal-recovery} therefore tracks NDE and the effective-rank ratio over the training epochs for two contrasting controlled conditions: PubMed at $h=0.1$ and Roman-Empire at $h=0.9$, both with eight message-passing layers.
+Figure~\ref{fig:temporal-recovery} tracks NDE and the effective-rank ratio for two conditions from Table~\ref{tab:controlled-results}. The ratio is the effective rank divided by the hidden dimension of 128.
 
-For PubMed at $h=0.1$, the GraphSAGE baseline remains close to zero in NDE over most of the recorded training trajectory. Its effective-rank ratio is likewise concentrated near the low end of the scale. By contrast, GraphSAGE+PairNorm maintains substantially greater NDE throughout training and preserves a larger effective-rank ratio. The distinction between the models is therefore not limited to their final recorded values.
+For PubMed at $h=0.1$, baseline NDE remains close to zero. The effective-rank ratio falls sharply in the early
+epochs and remains low after an initial fluctuation. GraphSAGE+PairNorm maintains higher NDE throughout training and a higher effective-rank ratio in the later epochs.
 
 The consistent difference suggests that the deep PubMed baseline maintains highly compressed node representations. However, the curves do not show whether this compression is caused by the training process itself. Node representations may already become very similar early on, since repeated message passing can reduce their diversity even before the model parameters have been extensively optimized. The results therefore show that the compression occurs and persists, but they do not identify its precise cause.
 
@@ -1439,7 +1443,8 @@ Taken together, the controlled-homophily and temporal analyses extend the endpoi
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{figures/fig10_temporal_recovery.pdf}
-\caption{Temporal representation dynamics for controlled PubMed at $h=0.1$ and Roman-Empire at $h=0.9$, both at eight layers. The curves show normalized Dirichlet energy and effective-rank ratio across training epochs. Shaded areas indicate one standard deviation around the respective mean. Persistent representation compression and non-collapsed dynamics are compared without assuming that training itself is the sole cause of the observed geometry.}
+\caption{Temporal representation dynamics for controlled PubMed at $h=0.1$ and Roman-Empire at $h=0.9$, both at eight layers. The curves show normalized Dirichlet energy and effective-rank ratio across training epochs,
+averaged over five coupled seeds. Shaded areas indicate one standard deviation around the respective mean. Persistent representation compression and non-collapsed dynamics are compared without assuming that training itself is the sole cause of the observed geometry.}
 \label{fig:temporal-recovery}
 \end{figure}
 
