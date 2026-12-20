@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.7.9)  19 DEC 2026 21:35
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.7.9)  20 DEC 2026 16:33
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -639,8 +639,9 @@ Package hyperref Info: Link coloring OFF on input line 58.
 \@outlinefile=\write3
 \openout3 = `template.out'.
 
+Package hyperref Info: Option `pageanchor' set `false' on input line 60.
 LaTeX Font Info:    Trying to load font information for OT1+pcr on input line 9
-0.
+2.
 
 (/usr/local/texlive/2025/texmf-dist/tex/latex/psnfss/ot1pcr.fd
 File: ot1pcr.fd 2001/06/04 font definitions for OT1/pcr.
@@ -650,20 +651,14 @@ File: ot1pcr.fd 2001/06/04 font definitions for OT1/pcr.
 
 {/usr/local/texlive/2025/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/usr/loc
 al/texlive/2025/texmf-dist/fonts/enc/dvips/base/8r.enc}]
-Overfull \hbox (0.13252pt too wide) in paragraph at lines 143--144
+Overfull \hbox (0.13252pt too wide) in paragraph at lines 145--146
 \OT1/ptm/m/n/10 in-for-ma-tion prop-a-ga-tion through con-trolled bench-marks, 
 di-rect source-target sen-si-tiv-ity mea-
  []
 
 
 
-
-pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has 
-been already used, duplicate ignored
-<to be read again> 
-                   \relax 
-l.159 \clearpage
-                 [1
+[1
 
 ] (./template.toc
 LaTeX Font Info:    Trying to load font information for U+msa on input line 4.
@@ -686,117 +681,119 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 
 
 [3]
+Package hyperref Info: Option `pageanchor' set `true' on input line 165.
 
-[4
+
+[1
 
 ]
 
-[5]
-<figures/fig01_receptive_field.pdf, id=365, 579.51816pt x 225.46432pt>
+[2]
+<figures/fig01_receptive_field.pdf, id=362, 579.51816pt x 225.46432pt>
 File: figures/fig01_receptive_field.pdf Graphic file (type pdf)
 <use figures/fig01_receptive_field.pdf>
 Package pdftex.def Info: figures/fig01_receptive_field.pdf  used on input line 
-331.
+336.
 (pdftex.def)             Requested size: 397.3397pt x 154.59006pt.
 
 
-[6]
+[3]
 
-[7 <./figures/fig01_receptive_field.pdf>]
-<figures/fig02_depth_vs_width.pdf, id=406, 646.0938pt x 323.91415pt>
+[4 <./figures/fig01_receptive_field.pdf>]
+<figures/fig02_depth_vs_width.pdf, id=403, 646.0938pt x 323.91415pt>
 File: figures/fig02_depth_vs_width.pdf Graphic file (type pdf)
 <use figures/fig02_depth_vs_width.pdf>
 Package pdftex.def Info: figures/fig02_depth_vs_width.pdf  used on input line 3
-76.
+81.
 (pdftex.def)             Requested size: 397.3397pt x 199.20848pt.
 
 
-[8]
+[5]
 
-[9 <./figures/fig02_depth_vs_width.pdf>]
-<figures/fig03_homophily_heterophily.pdf, id=442, 530.16023pt x 196.89961pt>
+[6 <./figures/fig02_depth_vs_width.pdf>]
+<figures/fig03_homophily_heterophily.pdf, id=439, 530.16023pt x 196.89961pt>
 File: figures/fig03_homophily_heterophily.pdf Graphic file (type pdf)
 <use figures/fig03_homophily_heterophily.pdf>
 Package pdftex.def Info: figures/fig03_homophily_heterophily.pdf  used on input
- line 437.
+ line 442.
 (pdftex.def)             Requested size: 397.3397pt x 147.56918pt.
 
 
-[10 <./figures/fig03_homophily_heterophily.pdf>]
+[7 <./figures/fig03_homophily_heterophily.pdf>]
 
-[11]
-<figures/fig04_oversmoothing.pdf, id=479, 637.80531pt x 201.59715pt>
+[8]
+<figures/fig04_oversmoothing.pdf, id=476, 637.80531pt x 201.59715pt>
 File: figures/fig04_oversmoothing.pdf Graphic file (type pdf)
 <use figures/fig04_oversmoothing.pdf>
-Package pdftex.def Info: figures/fig04_oversmoothing.pdf  used on input line 51
-9.
+Package pdftex.def Info: figures/fig04_oversmoothing.pdf  used on input line 52
+4.
 (pdftex.def)             Requested size: 397.3397pt x 125.59492pt.
 
 
-[12]
+[9]
 
-[13 <./figures/fig04_oversmoothing.pdf>]
+[10 <./figures/fig04_oversmoothing.pdf>]
 
-[14]
-<figures/fig05_pairnorm.pdf, id=538, 595.15pt x 215.90663pt>
+[11]
+<figures/fig05_pairnorm.pdf, id=535, 595.15pt x 215.90663pt>
 File: figures/fig05_pairnorm.pdf Graphic file (type pdf)
 <use figures/fig05_pairnorm.pdf>
-Package pdftex.def Info: figures/fig05_pairnorm.pdf  used on input line 637.
+Package pdftex.def Info: figures/fig05_pairnorm.pdf  used on input line 642.
 (pdftex.def)             Requested size: 397.3397pt x 144.14932pt.
 
-Overfull \hbox (4.53224pt too wide) in paragraph at lines 663--665
+Overfull \hbox (4.53224pt too wide) in paragraph at lines 668--670
 []\OT1/ptm/m/n/10 The first em-pir-i-cal part in-ves-ti-gates over-smooth-ing t
 hrough a broad screen-ing across 15 real-world datasets,
  []
 
 
 
-[15 <./figures/fig05_pairnorm.pdf>]
-Overfull \hbox (1.64194pt too wide) in paragraph at lines 680--681
+[12 <./figures/fig05_pairnorm.pdf>]
+Overfull \hbox (1.64194pt too wide) in paragraph at lines 685--686
 []\OT1/ptm/m/n/10 The dataset col-lec-tion de-lib-er-ately in-cludes both rel-a
 -tively ho-mophilous and strongly het-erophilous graphs
  []
 
 
 
+[13]
+
+[14]
+
+[15]
+
 [16]
 
 [17]
 
 [18]
-
-[19]
-
-[20]
-
-[21]
-<figures/fig06a_realworld_performance_depth.pdf, id=653, 1293.83498pt x 555.144
+<figures/fig06a_realworld_performance_depth.pdf, id=650, 1293.83498pt x 555.144
 01pt>
 File: figures/fig06a_realworld_performance_depth.pdf Graphic file (type pdf)
 <use figures/fig06a_realworld_performance_depth.pdf>
 Package pdftex.def Info: figures/fig06a_realworld_performance_depth.pdf  used o
-n input line 940.
+n input line 945.
 (pdftex.def)             Requested size: 418.25368pt x 179.454pt.
 
 
-[22 <./figures/fig06a_realworld_performance_depth.pdf>]
-<figures/fig06b_realworld_pairnorm_effects.pdf, id=668, 1293.83498pt x 555.1440
+[19 <./figures/fig06a_realworld_performance_depth.pdf>]
+<figures/fig06b_realworld_pairnorm_effects.pdf, id=665, 1293.83498pt x 555.1440
 1pt>
 File: figures/fig06b_realworld_pairnorm_effects.pdf Graphic file (type pdf)
 <use figures/fig06b_realworld_pairnorm_effects.pdf>
 Package pdftex.def Info: figures/fig06b_realworld_pairnorm_effects.pdf  used on
- input line 957.
+ input line 962.
 (pdftex.def)             Requested size: 418.25368pt x 179.454pt.
 
 
-[23 <./figures/fig06b_realworld_pairnorm_effects.pdf>]
+[20 <./figures/fig06b_realworld_pairnorm_effects.pdf>]
 
-LaTeX Warning: Float too large for page by 57.73584pt on input line 1088.
+LaTeX Warning: Float too large for page by 57.73584pt on input line 1093.
 
 
 
-[24]
-Overfull \hbox (2.1574pt too wide) in paragraph at lines 1166--1167
+[21]
+Overfull \hbox (2.1574pt too wide) in paragraph at lines 1171--1172
 []\OT1/ptm/m/n/10 Here, $\OML/cmm/m/it/10 GS$ \OT1/ptm/m/n/10 de-notes Graph-SA
 GE with-out PairNorm, while $\OML/cmm/m/it/10 PN$ \OT1/ptm/m/n/10 in this case 
 de-notes Graph-SAGE+PairNorm.
@@ -804,70 +801,70 @@ de-notes Graph-SAGE+PairNorm.
 
 
 
-[25
+[22
 
 
 ]
 LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 1
-174.
+179.
  (/usr/local/texlive/2025/texmf-dist/tex/latex/psnfss/ts1ptm.fd
 File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 )
-Overfull \hbox (6.55176pt too wide) in paragraph at lines 1186--1187
+Overfull \hbox (6.55176pt too wide) in paragraph at lines 1191--1192
 []\OT1/ptm/m/n/10 The paired ef-fect sizes fur-ther high-light the dataset-depe
 ndent dif-fer-ences in the depth in-ter-ac-tion. Amazon-
  []
 
 
 
-[26]
-<figures/fig07_selected4_depth_interaction.pdf, id=707, 794.97pt x 433.62pt>
+[23]
+<figures/fig07_selected4_depth_interaction.pdf, id=704, 794.97pt x 433.62pt>
 File: figures/fig07_selected4_depth_interaction.pdf Graphic file (type pdf)
 <use figures/fig07_selected4_depth_interaction.pdf>
 Package pdftex.def Info: figures/fig07_selected4_depth_interaction.pdf  used on
- input line 1190.
+ input line 1195.
 (pdftex.def)             Requested size: 384.7926pt x 209.88861pt.
 
 
-[27 <./figures/fig07_selected4_depth_interaction.pdf>]
-<figures/fig08_selected4_representation_ratios.pdf, id=722, 794.97pt x 433.62pt
+[24 <./figures/fig07_selected4_depth_interaction.pdf>]
+<figures/fig08_selected4_representation_ratios.pdf, id=719, 794.97pt x 433.62pt
 >
 File: figures/fig08_selected4_representation_ratios.pdf Graphic file (type pdf)
 
 <use figures/fig08_selected4_representation_ratios.pdf>
 Package pdftex.def Info: figures/fig08_selected4_representation_ratios.pdf  use
-d on input line 1244.
+d on input line 1249.
 (pdftex.def)             Requested size: 384.7926pt x 209.88861pt.
 
 
-[28 <./figures/fig08_selected4_representation_ratios.pdf>]
-Overfull \hbox (8.2127pt too wide) in paragraph at lines 1269--1270
+[25 <./figures/fig08_selected4_representation_ratios.pdf>]
+Overfull \hbox (8.2127pt too wide) in paragraph at lines 1274--1275
 []\OT1/ptm/m/n/10 The ex-per-i-ment uses PubMed and Roman-Empire as two con-tra
 st-ing graph-learning en-vi-ron-ments. PubMed
  []
 
 
 
-[29]
-Overfull \hbox (0.92221pt too wide) in paragraph at lines 1283--1284
+[26]
+Overfull \hbox (0.92221pt too wide) in paragraph at lines 1288--1289
 []\OT1/ptm/m/n/10 The ini-tial con-trolled ex-plo-ration eval-u-ates sev-eral n
 et-work depths, in-clud-ing two, four and eight message-
  []
 
 
 
-[30]
-<figures/fig09_controlled_homophily_overview.pdf, id=752, 931.54083pt x 484.317
+[27]
+<figures/fig09_controlled_homophily_overview.pdf, id=748, 931.54083pt x 484.317
 4pt>
 File: figures/fig09_controlled_homophily_overview.pdf Graphic file (type pdf)
 <use figures/fig09_controlled_homophily_overview.pdf>
 Package pdftex.def Info: figures/fig09_controlled_homophily_overview.pdf  used 
-on input line 1326.
+on input line 1331.
 (pdftex.def)             Requested size: 418.25368pt x 217.45306pt.
 
 
-[31 <./figures/fig09_controlled_homophily_overview.pdf>]
-Overfull \hbox (0.90594pt too wide) in paragraph at lines 1339--1340
+[28 <./figures/fig09_controlled_homophily_overview.pdf>]
+Overfull \hbox (0.90594pt too wide) in paragraph at lines 1344--1345
 []\OT1/ptm/m/n/10 For PubMed at $\OML/cmm/m/it/10 h \OT1/cmr/m/n/10 = 0\OML/cmm
 /m/it/10 :\OT1/cmr/m/n/10 1$\OT1/ptm/m/n/10 , Graph-SAGE reaches only 39.94% te
 st ac-cu-racy, whereas Graph-SAGE+PairNorm
@@ -875,76 +872,82 @@ st ac-cu-racy, whereas Graph-SAGE+PairNorm
 
 
 
-[32]
+[29]
 
-[33]
-<figures/fig10_temporal_recovery.pdf, id=801, 721.13698pt x 498.48232pt>
+[30]
+<figures/fig10_temporal_recovery.pdf, id=798, 721.13698pt x 498.48232pt>
 File: figures/fig10_temporal_recovery.pdf Graphic file (type pdf)
 <use figures/fig10_temporal_recovery.pdf>
 Package pdftex.def Info: figures/fig10_temporal_recovery.pdf  used on input lin
-e 1436.
+e 1441.
 (pdftex.def)             Requested size: 418.25368pt x 289.11234pt.
 
 
-[34 <./figures/fig10_temporal_recovery.pdf>]
+[31 <./figures/fig10_temporal_recovery.pdf>]
+
+[32]
+
+[33]
+<figures/fig11_csbm_controlled_summary.pdf, id=835, 700.26419pt x 291.60944pt>
+File: figures/fig11_csbm_controlled_summary.pdf Graphic file (type pdf)
+<use figures/fig11_csbm_controlled_summary.pdf>
+Package pdftex.def Info: figures/fig11_csbm_controlled_summary.pdf  used on inp
+ut line 1534.
+(pdftex.def)             Requested size: 418.25368pt x 174.17497pt.
+
+
+[34 <./figures/fig11_csbm_controlled_summary.pdf>]
 
 [35]
 
 [36]
-<figures/fig11_csbm_controlled_summary.pdf, id=838, 700.26419pt x 291.60944pt>
-File: figures/fig11_csbm_controlled_summary.pdf Graphic file (type pdf)
-<use figures/fig11_csbm_controlled_summary.pdf>
-Package pdftex.def Info: figures/fig11_csbm_controlled_summary.pdf  used on inp
-ut line 1529.
-(pdftex.def)             Requested size: 418.25368pt x 174.17497pt.
-
-
-[37 <./figures/fig11_csbm_controlled_summary.pdf>]
-
-[38]
-
-[39]
-Overfull \hbox (1.30234pt too wide) in paragraph at lines 1620--1621
+Overfull \hbox (1.30234pt too wide) in paragraph at lines 1625--1626
 \OT1/ptm/m/n/10 degenerate rep-re-sen-ta-tions ob-served in the cor-re-spond-in
 g con-trolled ex-per-i-ments sup-port a representation-
  []
 
-<figures/fig12_pubmed_roman_lr_sensitivity.pdf, id=878, 751.21155pt x 328.64784
+<figures/fig12_pubmed_roman_lr_sensitivity.pdf, id=875, 751.21155pt x 328.64784
 pt>
 File: figures/fig12_pubmed_roman_lr_sensitivity.pdf Graphic file (type pdf)
 <use figures/fig12_pubmed_roman_lr_sensitivity.pdf>
 Package pdftex.def Info: figures/fig12_pubmed_roman_lr_sensitivity.pdf  used on
- input line 1635.
+ input line 1640.
 (pdftex.def)             Requested size: 418.25368pt x 182.98341pt.
 
 
+[37]
+
+[38 <./figures/fig12_pubmed_roman_lr_sensitivity.pdf>]
+
+[39]
+
 [40]
-
-[41 <./figures/fig12_pubmed_roman_lr_sensitivity.pdf>]
-
-[42]
-
-[43]
-Overfull \hbox (2.78224pt too wide) in paragraph at lines 1776--1778
+Overfull \hbox (2.78224pt too wide) in paragraph at lines 1781--1783
 \OT1/ptm/m/n/10 im-proved clas-si-fi-ca-tion. In Ac-tor and high-homophily Roma
 n-Empire, PairNorm in-creases representation-
  []
 
 
 
-[44]
+[41]
 
-[45]
-<figures/fig14_oversquashing_graph_structure.pdf, id=931, 727.26944pt x 267.724
+[42]
+<figures/fig14_oversquashing_graph_structure.pdf, id=928, 727.26944pt x 267.724
 21pt>
 File: figures/fig14_oversquashing_graph_structure.pdf Graphic file (type pdf)
 <use figures/fig14_oversquashing_graph_structure.pdf>
 Package pdftex.def Info: figures/fig14_oversquashing_graph_structure.pdf  used 
-on input line 1857.
+on input line 1862.
 (pdftex.def)             Requested size: 418.25368pt x 153.96881pt.
 
 
-[46 <./figures/fig14_oversquashing_graph_structure.pdf>]
+[43 <./figures/fig14_oversquashing_graph_structure.pdf>]
+
+[44]
+
+[45]
+
+[46]
 
 [47]
 
@@ -955,80 +958,74 @@ on input line 1857.
 [50]
 
 [51]
-
-[52]
-
-[53]
-
-[54]
-<figures/test16_fd_vs_signal_jacobian.pdf, id=1016, 439.81696pt x 381.2531pt>
+<figures/test16_fd_vs_signal_jacobian.pdf, id=1013, 439.81696pt x 381.2531pt>
 File: figures/test16_fd_vs_signal_jacobian.pdf Graphic file (type pdf)
 <use figures/test16_fd_vs_signal_jacobian.pdf>
 Package pdftex.def Info: figures/test16_fd_vs_signal_jacobian.pdf  used on inpu
-t line 2305.
+t line 2310.
 (pdftex.def)             Requested size: 271.86234pt x 235.65892pt.
 
 
+[52]
+
+[53 <./figures/test16_fd_vs_signal_jacobian.pdf>]
+
+[54]
+
 [55]
 
-[56 <./figures/test16_fd_vs_signal_jacobian.pdf>]
-
-[57]
-
-[58]
-
-[59]
-<figures/test15_fixed_cut_conductance_combined.pdf, id=1104, 751.07475pt x 324.
+[56]
+<figures/test15_fixed_cut_conductance_combined.pdf, id=1101, 751.07475pt x 324.
 02994pt>
 File: figures/test15_fixed_cut_conductance_combined.pdf Graphic file (type pdf)
 
 <use figures/test15_fixed_cut_conductance_combined.pdf>
 Package pdftex.def Info: figures/test15_fixed_cut_conductance_combined.pdf  use
-d on input line 2535.
+d on input line 2540.
 (pdftex.def)             Requested size: 418.25368pt x 180.44194pt.
 
-Overfull \hbox (3.01372pt too wide) in paragraph at lines 2548--2549
+Overfull \hbox (3.01372pt too wide) in paragraph at lines 2553--2554
 []\OT1/ptm/m/n/10 On PubMed, con-duc-tance in-creases from ap-prox-i-mately 0.0
 3147 on the orig-i-nal graph to 0.03810, 0.04461
  []
 
 
 
-[60]
-<figures/test15_accuracy_budgets_combined.pdf, id=1112, 861.87431pt x 400.27242
+[57]
+<figures/test15_accuracy_budgets_combined.pdf, id=1109, 861.87431pt x 400.27242
 pt>
 File: figures/test15_accuracy_budgets_combined.pdf Graphic file (type pdf)
 <use figures/test15_accuracy_budgets_combined.pdf>
 Package pdftex.def Info: figures/test15_accuracy_budgets_combined.pdf  used on 
-input line 2560.
+input line 2565.
 (pdftex.def)             Requested size: 418.25368pt x 194.24792pt.
 
 
-[61 <./figures/test15_fixed_cut_conductance_combined.pdf>]
+[58 <./figures/test15_fixed_cut_conductance_combined.pdf>]
 
-[62 <./figures/test15_accuracy_budgets_combined.pdf>]
+[59 <./figures/test15_accuracy_budgets_combined.pdf>]
 
-[63]
+[60]
 
-[64]
+[61]
 
-[65]
-Overfull \hbox (0.22295pt too wide) in paragraph at lines 2860--2869
+[62]
+Overfull \hbox (0.22295pt too wide) in paragraph at lines 2865--2874
 \OT1/ptm/m/n/10 Chang-ing ho-mophily can mod-ify higher-order con-nec-tiv-ity, 
 while chang-ing bot-tle-neck width also changes
  []
 
 
 
-[66]
+[63]
 
-[67] (./template.bbl
+[64] (./template.bbl
 
-[68
+[65
 
 ])
 
-[69] (./template.aux)
+[66] (./template.aux)
  ***********
 LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2025-01-18>
@@ -1037,10 +1034,10 @@ Package rerunfilecheck Info: File `template.out' has not changed.
 (rerunfilecheck)             Checksum: EBCD46CB6D9A0509F8DC71FDCE311CB5;12003.
  ) 
 Here is how much of TeX's memory you used:
- 15610 strings out of 473190
- 258977 string characters out of 5715801
- 742356 words of memory out of 5000000
- 38361 multiletter control sequences out of 15000+600000
+ 15608 strings out of 473190
+ 258967 string characters out of 5715801
+ 742353 words of memory out of 5000000
+ 38362 multiletter control sequences out of 15000+600000
  589987 words of font info for 99 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  75i,17n,79p,1137b,594s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -1066,10 +1063,10 @@ mf-dist/fonts/type1/urw/courier/ucrr8a.pfb></usr/local/texlive/2025/texmf-dist/
 fonts/type1/urw/times/utmb8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type
 1/urw/times/utmr8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/time
 s/utmri8a.pfb>
-Output written on template.pdf (70 pages, 729460 bytes).
+Output written on template.pdf (70 pages, 729248 bytes).
 PDF statistics:
- 1380 PDF objects out of 1440 (max. 8388607)
- 1025 compressed objects within 11 object streams
- 222 named destinations out of 1000 (max. 500000)
+ 1377 PDF objects out of 1440 (max. 8388607)
+ 1022 compressed objects within 11 object streams
+ 219 named destinations out of 1000 (max. 500000)
  558 words of extra memory for PDF output out of 10000 (max. 10000000)
 
