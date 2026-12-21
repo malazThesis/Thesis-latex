@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.7.9)  21 DEC 2026 11:50
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.7.9)  21 DEC 2026 11:56
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -878,7 +878,7 @@ st ac-cu-racy, whereas Graph-SAGE+PairNorm
 File: figures/fig10_temporal_recovery.pdf Graphic file (type pdf)
 <use figures/fig10_temporal_recovery.pdf>
 Package pdftex.def Info: figures/fig10_temporal_recovery.pdf  used on input lin
-e 1446.
+e 1445.
 (pdftex.def)             Requested size: 418.25368pt x 289.11234pt.
 
 
@@ -891,14 +891,14 @@ e 1446.
 File: figures/fig11_csbm_controlled_summary.pdf Graphic file (type pdf)
 <use figures/fig11_csbm_controlled_summary.pdf>
 Package pdftex.def Info: figures/fig11_csbm_controlled_summary.pdf  used on inp
-ut line 1540.
+ut line 1539.
 (pdftex.def)             Requested size: 418.25368pt x 174.17497pt.
 
 
 [34 <./figures/fig11_csbm_controlled_summary.pdf>]
 
 [35]
-Overfull \hbox (1.30234pt too wide) in paragraph at lines 1631--1632
+Overfull \hbox (1.30234pt too wide) in paragraph at lines 1630--1631
 \OT1/ptm/m/n/10 degenerate rep-re-sen-ta-tions ob-served in the cor-re-spond-in
 g con-trolled ex-per-i-ments sup-port a representation-
  []
@@ -911,7 +911,7 @@ pt>
 File: figures/fig12_pubmed_roman_lr_sensitivity.pdf Graphic file (type pdf)
 <use figures/fig12_pubmed_roman_lr_sensitivity.pdf>
 Package pdftex.def Info: figures/fig12_pubmed_roman_lr_sensitivity.pdf  used on
- input line 1646.
+ input line 1645.
 (pdftex.def)             Requested size: 418.25368pt x 182.98341pt.
 
 
@@ -920,7 +920,7 @@ Package pdftex.def Info: figures/fig12_pubmed_roman_lr_sensitivity.pdf  used on
 [38]
 
 [39]
-Overfull \hbox (2.78224pt too wide) in paragraph at lines 1787--1789
+Overfull \hbox (2.78224pt too wide) in paragraph at lines 1786--1788
 \OT1/ptm/m/n/10 im-proved clas-si-fi-ca-tion. In Ac-tor and high-homophily Roma
 n-Empire, PairNorm in-creases representation-
  []
@@ -937,7 +937,7 @@ n-Empire, PairNorm in-creases representation-
 File: figures/fig14_oversquashing_graph_structure.pdf Graphic file (type pdf)
 <use figures/fig14_oversquashing_graph_structure.pdf>
 Package pdftex.def Info: figures/fig14_oversquashing_graph_structure.pdf  used 
-on input line 1868.
+on input line 1867.
 (pdftex.def)             Requested size: 418.25368pt x 153.96881pt.
 
 
@@ -962,7 +962,7 @@ on input line 1868.
 File: figures/test16_fd_vs_signal_jacobian.pdf Graphic file (type pdf)
 <use figures/test16_fd_vs_signal_jacobian.pdf>
 Package pdftex.def Info: figures/test16_fd_vs_signal_jacobian.pdf  used on inpu
-t line 2316.
+t line 2315.
 (pdftex.def)             Requested size: 271.86234pt x 235.65892pt.
 
 
@@ -981,10 +981,10 @@ File: figures/test15_fixed_cut_conductance_combined.pdf Graphic file (type pdf)
 
 <use figures/test15_fixed_cut_conductance_combined.pdf>
 Package pdftex.def Info: figures/test15_fixed_cut_conductance_combined.pdf  use
-d on input line 2546.
+d on input line 2545.
 (pdftex.def)             Requested size: 418.25368pt x 180.44194pt.
 
-Overfull \hbox (3.01372pt too wide) in paragraph at lines 2559--2560
+Overfull \hbox (3.01372pt too wide) in paragraph at lines 2558--2559
 []\OT1/ptm/m/n/10 On PubMed, con-duc-tance in-creases from ap-prox-i-mately 0.0
 3147 on the orig-i-nal graph to 0.03810, 0.04461
  []
@@ -997,7 +997,7 @@ pt>
 File: figures/test15_accuracy_budgets_combined.pdf Graphic file (type pdf)
 <use figures/test15_accuracy_budgets_combined.pdf>
 Package pdftex.def Info: figures/test15_accuracy_budgets_combined.pdf  used on 
-input line 2571.
+input line 2570.
 (pdftex.def)             Requested size: 418.25368pt x 194.24792pt.
 
 
@@ -1010,7 +1010,7 @@ input line 2571.
 [61]
 
 [62]
-Overfull \hbox (0.22295pt too wide) in paragraph at lines 2871--2880
+Overfull \hbox (0.22295pt too wide) in paragraph at lines 2870--2879
 \OT1/ptm/m/n/10 Chang-ing ho-mophily can mod-ify higher-order con-nec-tiv-ity, 
 while chang-ing bot-tle-neck width also changes
  []
@@ -1040,7 +1040,7 @@ Package rerunfilecheck Info: File `template.out' has not changed.
 Here is how much of TeX's memory you used:
  15608 strings out of 473190
  258967 string characters out of 5715801
- 742382 words of memory out of 5000000
+ 742361 words of memory out of 5000000
  38362 multiletter control sequences out of 15000+600000
  589987 words of font info for 99 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
@@ -1067,7 +1067,7 @@ mf-dist/fonts/type1/urw/courier/ucrr8a.pfb></usr/local/texlive/2025/texmf-dist/
 fonts/type1/urw/times/utmb8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type
 1/urw/times/utmr8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/time
 s/utmri8a.pfb>
-Output written on template.pdf (70 pages, 726567 bytes).
+Output written on template.pdf (70 pages, 726560 bytes).
 PDF statistics:
  1380 PDF objects out of 1440 (max. 8388607)
  1024 compressed objects within 11 object streams
