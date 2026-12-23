@@ -2193,14 +2193,15 @@ The following analysis focuses on the conditions in which the baseline exhibits 
 
 Based on the baseline results, the hard long-range regime is defined by $d\geq6$ and $B\leq2$, comprising six structural conditions. This regime provides a particularly suitable setting for investigating whether normalization or structural rewiring can recover predictive performance and improve sensitivity to the relevant source.
 
-For each model and structural condition, results are first averaged across the three initialization seeds and then across the six structural conditions within each graph seed. The reported means and standard deviations are calculated across the five resulting graph-seed-level means, representing 90 training runs per model variant.
+For each model variant, results are first averaged across the three initialization seeds for each combination of graph seed and structural condition. The five graph seeds and six structural conditions yield 30 averages. The reported means and standard deviations are calculated across these 30 averages, representing 90 training runs per model variant.
 
 \begin{table}[htbp]
 \centering
 \caption{Predictive performance and matched-source specificity
 in the hard long-range regime ($d\geq6$, $B\leq2$).
-Values are means and standard deviations across five
-graph-seed-level means.}
+Values are means and standard deviations across 30 averages,
+each obtained from three initialization seeds for a given
+graph seed and structural condition.}
 \label{tab:longrange-hard-results}
 \small
 \begin{tabular}{lrr}

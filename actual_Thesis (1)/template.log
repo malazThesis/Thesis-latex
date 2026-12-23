@@ -1,6 +1,7 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.7.9)  21 DEC 2026 11:56
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.7.9)  23 DEC 2026 13:31
 entering extended mode
  restricted \write18 enabled.
+ file:line:error style messages enabled.
  %&-line parsing enabled.
 **template.tex
 (./template.tex
@@ -962,7 +963,7 @@ on input line 1867.
 File: figures/test16_fd_vs_signal_jacobian.pdf Graphic file (type pdf)
 <use figures/test16_fd_vs_signal_jacobian.pdf>
 Package pdftex.def Info: figures/test16_fd_vs_signal_jacobian.pdf  used on inpu
-t line 2315.
+t line 2316.
 (pdftex.def)             Requested size: 271.86234pt x 235.65892pt.
 
 
@@ -981,10 +982,10 @@ File: figures/test15_fixed_cut_conductance_combined.pdf Graphic file (type pdf)
 
 <use figures/test15_fixed_cut_conductance_combined.pdf>
 Package pdftex.def Info: figures/test15_fixed_cut_conductance_combined.pdf  use
-d on input line 2545.
+d on input line 2546.
 (pdftex.def)             Requested size: 418.25368pt x 180.44194pt.
 
-Overfull \hbox (3.01372pt too wide) in paragraph at lines 2558--2559
+Overfull \hbox (3.01372pt too wide) in paragraph at lines 2559--2560
 []\OT1/ptm/m/n/10 On PubMed, con-duc-tance in-creases from ap-prox-i-mately 0.0
 3147 on the orig-i-nal graph to 0.03810, 0.04461
  []
@@ -997,7 +998,7 @@ pt>
 File: figures/test15_accuracy_budgets_combined.pdf Graphic file (type pdf)
 <use figures/test15_accuracy_budgets_combined.pdf>
 Package pdftex.def Info: figures/test15_accuracy_budgets_combined.pdf  used on 
-input line 2570.
+input line 2571.
 (pdftex.def)             Requested size: 418.25368pt x 194.24792pt.
 
 
@@ -1010,7 +1011,7 @@ input line 2570.
 [61]
 
 [62]
-Overfull \hbox (0.22295pt too wide) in paragraph at lines 2870--2879
+Overfull \hbox (0.22295pt too wide) in paragraph at lines 2871--2880
 \OT1/ptm/m/n/10 Chang-ing ho-mophily can mod-ify higher-order con-nec-tiv-ity, 
 while chang-ing bot-tle-neck width also changes
  []
@@ -1030,17 +1031,13 @@ while chang-ing bot-tle-neck width also changes
 LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2025-01-18>
  ***********
-
-
-LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
-
 Package rerunfilecheck Info: File `template.out' has not changed.
 (rerunfilecheck)             Checksum: EBCD46CB6D9A0509F8DC71FDCE311CB5;12003.
  ) 
 Here is how much of TeX's memory you used:
  15608 strings out of 473190
  258967 string characters out of 5715801
- 742361 words of memory out of 5000000
+ 742440 words of memory out of 5000000
  38362 multiletter control sequences out of 15000+600000
  589987 words of font info for 99 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
@@ -1067,7 +1064,7 @@ mf-dist/fonts/type1/urw/courier/ucrr8a.pfb></usr/local/texlive/2025/texmf-dist/
 fonts/type1/urw/times/utmb8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type
 1/urw/times/utmr8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/time
 s/utmri8a.pfb>
-Output written on template.pdf (70 pages, 726560 bytes).
+Output written on template.pdf (70 pages, 726634 bytes).
 PDF statistics:
  1380 PDF objects out of 1440 (max. 8388607)
  1024 compressed objects within 11 object streams
