@@ -908,12 +908,14 @@ Conversely, a high NDE or effective rank does not guarantee accurate predictions
 \subsection{Broad Real-World Screening}
 \label{sec:broad-screening}
 
+The initial screening provides an overview of how network depth and PairNorm affect predictive performance
+across a diverse set of real-world datasets. It also serves as a basis for selecting datasets for the subsequent controlled comparisons.
+
 \subsubsection{Experimental Design}
 \label{sec:broad-screening-design}
 
-The first empirical study examines how predictive performance changes with message-passing depth across the 15 real-world datasets introduced in Section~\ref{sec:realworld-datasets}. Its purpose is to determine whether deeper graph neural networks exhibit a consistent performance decline or whether the effect depends on the dataset and model configuration. This broad comparison also identifies representative conditions for the more controlled experiments that follow.
-
-The screening was divided into two phases. The first phase considered relatively shallow networks with $L\in\{2,4\}$ message-passing layers. The second phase evaluated deeper networks with $L\in\{8,16,32\}$. Regarding hidden dimensions, both phases considered 64 and 128. The model families included GCN \cite{kipf2017gcn}, GAT \cite{velickovic2018gat} and GraphSAGE \cite{hamilton2017graphsage}, together with their corresponding PairNorm configurations.
+The screening includes the 15 real-world datasets introduced in Section~\ref{sec:realworld-datasets} and is divided into two phases.
+The first phase considered relatively shallow networks with $L\in\{2,4\}$ message-passing layers. The second phase evaluated deeper networks with $L\in\{8,16,32\}$. Regarding hidden dimensions, both phases considered 64 and 128. The model families included GCN \cite{kipf2017gcn}, GAT \cite{velickovic2018gat} and GraphSAGE \cite{hamilton2017graphsage}, together with their corresponding PairNorm configurations.
 
 The two-phase design separates two related questions. The comparison between shallow and deeper phases indicates how the predictive performance of validation-selected configurations changes when the candidate depth range increases. Within each phase, the baseline-only search is compared with an expanded search that also includes PairNorm configurations. This comparison examines whether allowing PairNorm candidates changes the selected predictive performance. However, since the selected configurations may differ in architecture, hidden dimension and network depth, these comparisons do not isolate the effect of PairNorm alone.
 
@@ -1766,37 +1768,8 @@ NDE = normalized Dirichlet energy.
 }
 \end{table}
 
-\section{Oversmoothing Synthesis}
-\label{sec:oversmoothing-synthesis}
-
-The preceding experiments investigated how increasing network depth affects predictive performance and under
-which conditions the resulting degradation is accompanied by representation collapse. Together, they provide answers to RQ1 and RQ2.
-
-Regarding RQ1, the broad real-world screening demonstrates that depth-related degradation is strongly dependent
-on the dataset and selected model configuration. While some datasets exhibit substantial performance losses in the deeper screening phase, others remain comparatively stable. The controlled-homophily and synthetic cSBM experiments further demonstrate that this behavior depends on the relationship between graph connectivity, node features and the learning task. Neither increasing depth nor decreasing homophily alone
-determines predictive performance.
-
-Regarding RQ2, the strongest evidence consistent with oversmoothing-related failure is observed in controlled
-low-homophily PubMed and the strongly heterophilous cSBM configurations. In these conditions, severe
-representation compression accompanies predictive degradation, while PairNorm substantially improves both quantities.
-
-The cSBM experiments additionally reveal a pronounced failure threshold between seven and eight message-passing layers under the tested conditions. The persistence of poor baseline performance at greater depths suggests
-that this behavior is not explained by an isolated unsuccessful depth configuration.
-
-However, the remaining experiments demonstrate that greater representation diversity is not sufficient for improved classification. In Actor and high-homophily Roman-Empire, PairNorm increases representation-diversity diagnostics without providing a corresponding improvement
-in the investigated predictive comparison. The cSBM component ablation further shows that near-perfect accuracy can be achieved with comparatively low effective rank.
-
-The learning-rate sensitivity analysis and component ablation provide additional insight into these differences. Controlled PubMed remains severely degraded across the tested learning-rate range, whereas Roman-Empire exhibits
-considerably stronger optimization sensitivity. Furthermore, scaling accounts for most of the predictive recovery in the selected PubMed ablation, while either centering or scaling alone is sufficient for near-perfect classification in the selected cSBM condition.
-
-Consequently, the results support oversmoothing as a meaningful explanation in specific regimes, particularly when representation collapse and predictive degradation occur together and respond consistently to a matched intervention. Nevertheless, they do not establish oversmoothing as the sole cause of these failures or PairNorm as a universally effective solution.
-
-These findings are consistent with the distinction between representation diversity and predictive usefulness emphasized in the literature
-\cite{rusch2023oversmoothing,kormann2026position,
-arnaiz2026demystifying}.
-
-The following part of this thesis extends this perspective to oversquashing, investigating whether preserving distinguishable node representations is sufficient when successful prediction also requires the transmission of information from distant nodes.
-
+Across the preceding experiments, greater representation diversity did not consistently improve classification.
+For tasks that depend on distant nodes, a further question is whether the information needed for a prediction reaches the target node.
 
 % To be written later.
 % ============================================================
@@ -1806,10 +1779,7 @@ The following part of this thesis extends this perspective to oversquashing, inv
 \section{Oversquashing}
 \label{sec:oversquashing}
 
-The preceding experiments investigated the relationship between the degradation of predictive performance and the increasing
-similarity of node representations in deep graph neural networks. However, maintaining distinguishable node representations does
-not necessarily ensure that information originating from distant nodes is effectively transmitted through the graph. This introduces
-another potential limitation of message-passing graph neural networks, commonly referred to as \emph{oversquashing}.
+Even when node representations remain distinguishable, a graph neural network may struggle to preserve task-relevant information originating from distant nodes. This section examines how graph structure and the limited capacity of intermediate representations can contribute to this phenomenon, commonly referred to as \emph{oversquashing}.
 
 \subsection{Long-Range Information Propagation}
 \label{sec:longrange-propagation}
@@ -2240,22 +2210,19 @@ Taken together, the results provide evidence that the difficult baseline conditi
 recovering task-relevant source information. Both structural rewiring and PairNorm substantially improve predictive
 performance and source-specific influence, although their success does not necessarily arise from the same mechanism.
 
-Since these findings depend on a particular finite modification of the source features, the following experiment investigates
-whether Jacobian-based sensitivity measurements support the same interpretation.
-
 % ============================================================
 % 13 Direct Source-Target Sensitivity
 % ============================================================
 
-\section{Direct Source-Target Sensitivity}
+\subsection{Direct Source-Target Sensitivity}
 \label{sec:direct-source-target-sensitivity}
 
-The preceding experiment demonstrated that predictive recovery in the controlled long-range benchmark is accompanied by increased matched-source specificity. However, the interpretation of this relationship depends partly on the diagnostic used to measure source-target influence.
+The specificity measurements in Section~\ref{sec:longrange-hard-regime} quantify how target predictions respond to a finite
+change in a source feature. To examine whether local derivatives reveal the same pattern, this experiment
+compares the finite-difference diagnostic with two Jacobian-based measurements. These distinguish sensitivity to the task-relevant feature from
+sensitivity to the complete feature vector of the source node.
 
-To investigate whether the observed behavior is also present when sensitivity is measured locally through derivatives, the following experiment compares the finite-difference diagnostic with two Jacobian-based measurements. This additionally allows sensitivity to task-relevant features to be distinguished from overall sensitivity to a source node.
-
-
-\subsection{Experimental Design and Sensitivity Diagnostics}
+\subsubsection{Experimental Design and Sensitivity Diagnostics}
 \label{sec:direct-sensitivity-design}
 
 Rather than repeating the complete structural parameter grid, the experiment focuses on four representative conditions, $(d,B)\in\{(2,1),(2,8),(8,1),(8,8)\}$.
@@ -2305,7 +2272,7 @@ Both Jacobian-based diagnostics are calculated through automatic differentiation
 
 Consequently, all three diagnostics use the same definition of specificity but differ in how the underlying influence is measured.
 
-\subsection{Agreement Between Sensitivity Diagnostics}
+\subsubsection{Agreement Between Sensitivity Diagnostics}
 \label{sec:sensitivity-agreement}
 
 Since the finite-difference and signal-coordinate Jacobian diagnostics examine the same input feature, their agreement provides insight into whether the previously observed source-specific behavior is also reflected in local derivatives.
@@ -2334,7 +2301,7 @@ Jacobian specificity. Such differences can arise because the finite-difference i
 
 Furthermore, the correlations are calculated across 16 condition-level means, each summarizing 15 training runs, rather than across 240 independent observations. They therefore provide descriptive evidence of agreement within the investigated benchmark, without establishing that the diagnostics are generally interchangeable.
 
-\subsection{Sensitivity and Predictive Performance}
+\subsubsection{Sensitivity and Predictive Performance}
 \label{sec:sensitivity-structural-results}
 \label{sec:sensitivity-performance}
 
@@ -2392,7 +2359,7 @@ distance and network depth increase simultaneously.
 PairNorm substantially changes this behavior. At $d=8$ and $B=1$, accuracy increases to 97.09\%, accompanied
 by finite-difference and signal-coordinate Jacobian specificities of 0.9425 and 0.8610, respectively. Structural rewiring produces an even stronger recovery, reaching 100.00\% accuracy and specificity values close to one.
 
-These results reproduce the relationship observed in Section~\ref{sec:controlled-longrange}, where predictive recovery under both interventions is accompanied by increased sensitivity to the task-relevant source.
+These results are consistent with the findings in Section~\ref{sec:longrange-hard-regime}, where predictive recovery under both interventions is accompanied by increased sensitivity to the task-relevant source.
 
 Nevertheless, increasing the bottleneck width reveals important counterexamples. At $d=8$, widening the bottleneck from one to eight improves baseline GraphSAGE accuracy from 56.67\% to 72.68\%, while signal-coordinate Jacobian specificity remains close to 0.5.
 
@@ -2413,8 +2380,6 @@ The results therefore do not imply that the Frobenius norm is generally unsuitab
 
 This distinction parallels the findings of the preceding oversmoothing experiments, where preserving representation diversity did not consistently improve predictive performance. In both cases, the interpretation of a diagnostic depends on its relationship to task-relevant information.
 
-The remaining investigation examines whether strengthening structural bottlenecks also improves predictive performance on natural real-world graphs, where the relevant source-target dependencies are not explicitly known.
-
 % ============================================================
 % 14 Real-World Structural Intervention and Budget Robustness
 % ============================================================
@@ -2425,8 +2390,9 @@ The remaining investigation examines whether strengthening structural bottleneck
 The controlled long-range experiments demonstrated that structural rewiring can substantially improve predictive
 performance when the learning task explicitly requires information originating from distant source nodes.
 
-However, the existence of a structural bottleneck on a natural graph does not necessarily imply that the information transmitted across it is required for
-successful classification. The following experiment therefore investigates whether strengthening a predefined structural bottleneck provides predictive benefits on real-world datasets.
+However, the existence of a structural bottleneck on a natural graph does not necessarily imply that the
+information transmitted across it is required for successful classification. The following experiment therefore examines whether adding edges across a
+predefined cut improves classification on real-world datasets.
 
 To distinguish the effect of deliberately strengthening the bottleneck from the general effect of adding graph edges, targeted rewiring is compared with a degree-matched random intervention across different edge-addition budgets.
 
@@ -2571,9 +2537,11 @@ The intended structural manipulation is therefore successful. However, whether t
 {figures/test15_accuracy_budgets_combined.pdf}
 \caption{Test accuracy on PubMed and Roman-Empire across
 edge-addition budgets. Dashed horizontal lines indicate
-the original-topology baselines. Error bars represent
-standard deviations across five replicate-level means
-after averaging the three initialization seeds.}
+the original-topology baselines. For each of the five
+split and intervention seeds, test accuracy is first
+averaged across three model initializations. Points
+show the mean of these five averages, and error bars
+indicate one standard deviation across them.}
 \label{fig:rewiring-accuracy-budgets}
 \end{figure}
 
@@ -2686,160 +2654,169 @@ The appropriate conclusion is therefore not that structural rewiring is generall
 
 Together with the controlled long-range benchmark and the direct sensitivity analysis, these findings support a task-dependent interpretation of oversquashing.
 
-% ============================================================
-% 15 Oversquashing Synthesis
-% ============================================================
-
-\section{Oversquashing Synthesis}
-\label{sec:oversquashing-synthesis}
-
-The empirical oversquashing analysis investigated how source-target distance and structural bottlenecks
-affect predictive performance and source-target sensitivity and whether normalization and structural interventions can mitigate the observed difficulties.
-
-Regarding RQ3, the controlled long-range benchmark demonstrates that structural restrictions can substantially
-influence predictive performance when the learning task explicitly requires information from distant nodes. Increasing bottleneck width generally improves baseline GraphSAGE performance at fixed distance and depth. Increasing source-target distance leads to pronounced degradation in narrow-bottleneck conditions, although its effect cannot be separated from the accompanying increase in network depth.
-
-In the difficult long-range regime, baseline GraphSAGE achieves 58.59\% accuracy and a matched-source specificity
-of approximately 0.52. Structural rewiring recovers predictive performance and source-specific influence by directly connecting the relevant source-target pairs.
-
-PairNorm also produces substantial recovery without modifying graph connectivity, reaching 97.56\% accuracy in the same regime. However, its graph-level normalization statistics can introduce additional computational dependencies between nodes. Its success therefore does not establish that information propagation through the original graph edges alone has improved.
-
-The direct sensitivity analysis provides complementary evidence. Finite-difference and signal-coordinate Jacobian specificity exhibit a strong positive
-relationship across the investigated conditions. Nevertheless, several counterexamples demonstrate that improved predictive performance does not necessarily require higher specificity. The full-source Jacobian results further emphasize the distinction between overall sensitivity to a source node and sensitivity to the particular information required for classification.
-
-The real-world structural interventions provide an important qualification. On natural PubMed and Roman-Empire graphs, targeted rewiring consistently
-improves connectivity across the selected partition more strongly than degree-matched random edge addition. However, this structural improvement does not produce a consistent predictive advantage across the tested intervention budgets.
-
-These results indicate that alleviating a structural bottleneck is not sufficient to guarantee better classification. Its practical significance depends
-on whether the information whose transmission is restricted is relevant to the learning task.
-
-Together, the experiments support the theoretical importance of graph structure for long-range information propagation \cite{topping2022oversquashing, digiovanni2023oversquashing}, while also supporting the task-dependent perspective emphasized by
-Kormann et al.\ and Arnaiz-Rodriguez and Errica \cite{kormann2026position,arnaiz2026demystifying}.
-
-Similar to the oversmoothing analysis, oversquashing therefore emerges as a conditional explanation for predictive degradation rather than a universal one. The following discussion integrates both investigations to address their combined implications for understanding deep-GNN failure.
-
 \section{Discussion}
 \label{sec:discussion}
 
-The empirical investigations presented in this thesis
-examine two frequently discussed limitations of deep
-graph neural networks from complementary perspectives.
-While the oversmoothing analysis focuses on the
-geometry of node representations, the oversquashing
-analysis investigates the transmission and preservation
-of task-relevant information.
+This discussion brings together the findings of the
+oversmoothing and oversquashing experiments to address
+the four research questions introduced in
+Section~\ref{sec:research-questions}. The first part
+examines the relationship between network depth,
+representation diversity and predictive performance.
+The second part focuses on structural bottlenecks and
+the propagation of task-relevant information. Finally,
+both perspectives are combined to assess under which
+conditions oversmoothing and oversquashing help explain
+predictive degradation in deep graph neural networks.
 
-Despite these different perspectives, both investigations
-reveal a common distinction between the properties
-measured by a diagnostic and the predictive usefulness
-of the learned representations. This distinction
-provides the basis for addressing RQ4.
+\subsection{Oversmoothing Synthesis}
+\label{sec:oversmoothing-synthesis}
+
+Regarding RQ1, the broad real-world screening demonstrates that depth-related degradation is strongly dependent
+on the dataset and selected model configuration. While some datasets exhibit substantial performance
+losses in the deeper screening phase, others remain comparatively stable (Table~\ref{tab:broad-screening-results}).
+The controlled homophily and synthetic cSBM experiments further demonstrate that this behavior depends on the
+relationship between graph connectivity, node features and the learning task. Neither increasing depth nor decreasing homophily alone determines predictive performance.
+
+Regarding RQ2, the strongest evidence consistent with oversmoothing-related failure is observed in controlled
+low-homophily PubMed and the strongly heterophilous cSBM configurations. In these conditions, severe
+representation compression accompanies predictive degradation, while PairNorm substantially improves
+classification accuracy and preserves greater representation diversity.
+
+The cSBM experiments additionally reveal a pronounced failure threshold between seven and eight message-passing
+layers under the tested conditions (Section~\ref{sec:csbm-critical-depth}). The persistence
+of poor baseline performance at greater depths suggests that this behavior is not explained by an isolated unsuccessful depth configuration.
+
+However, greater representation diversity is not sufficient for improved classification. On Actor,
+PairNorm increases measured representation diversity at eight layers, yet accuracy declines more from four
+to eight layers than it does for baseline GraphSAGE (Table~\ref{tab:selected-results}). On high-homophily
+Roman-Empire, PairNorm also increases both diversity measures without improving eight-layer accuracy
+(Table~\ref{tab:controlled-results}). The cSBM component ablation further demonstrates that near-perfect accuracy can be achieved with comparatively low effective rank.
+
+The learning-rate sensitivity analysis and component ablation provide additional insight into these
+differences. Baseline GraphSAGE on controlled low-homophily PubMed remains severely degraded across the tested learning-rate range, whereas Roman-Empire exhibits considerably stronger optimization sensitivity. Furthermore, scaling accounts for most of the predictive
+recovery in the selected PubMed ablation, while either centering or scaling alone is sufficient for near-perfect classification in the selected cSBM condition (Table~\ref{tab:pairnorm-ablation}).
+
+Consequently, the results support oversmoothing as a meaningful explanation in specific conditions,
+particularly when representation collapse and predictive degradation occur together and respond consistently to a matched intervention. However, the remaining differences between node representations may still preserve the information required for classification, even when representation diversity decreases. These findings are consistent with the distinction between representation diversity and predictive usefulness emphasized in the literature
+\cite{rusch2023oversmoothing,kormann2026position, arnaiz2026demystifying}.
+
+\subsection{Oversquashing Synthesis}
+\label{sec:oversquashing-synthesis}
+
+Regarding RQ3, the controlled long-range benchmark demonstrates that structural restrictions can substantially
+influence predictive performance when the learning task explicitly requires information from distant nodes.
+Increasing bottleneck width generally improves baseline GraphSAGE performance at fixed distance and depth. Increasing source-target distance leads to pronounced degradation in narrow-bottleneck conditions, although its effect cannot be separated from the accompanying
+increase in network depth (Section~\ref{sec:longrange-baseline-results}).
+
+In the difficult long-range regime, baseline GraphSAGE
+achieves 58.59\% accuracy and a matched-source specificity
+of approximately 0.52 (Table~\ref{tab:longrange-hard-results}).
+Structural rewiring recovers predictive performance
+and source-specific influence by directly connecting
+the relevant source-target pairs.
+
+PairNorm also produces substantial recovery without
+modifying graph connectivity, reaching 97.56\% accuracy
+in the same regime. However, its graph-level normalization
+statistics can introduce additional computational
+dependencies between nodes. Its success therefore does
+not establish that information propagation through
+the original graph edges alone has improved.
+
+The direct sensitivity analysis provides complementary
+evidence. Finite-difference and signal-coordinate
+Jacobian specificity exhibit a strong positive
+relationship across the investigated conditions.
+Nevertheless, several counterexamples demonstrate
+that improved predictive performance does not
+necessarily require higher matched-source specificity.
+The full-source Jacobian results further emphasize
+the distinction between overall sensitivity to a
+source node and sensitivity to the particular information
+required for classification
+(Section~\ref{sec:direct-source-target-sensitivity}).
+
+The real-world structural interventions provide an
+important qualification. On natural PubMed and
+Roman-Empire graphs, targeted rewiring consistently
+improves connectivity across the selected partition
+more strongly than degree-matched random edge addition.
+However, this structural improvement does not produce
+a consistent predictive advantage across the tested
+intervention budgets
+(Table~\ref{tab:rewiring-paired-effects}).
+
+These results indicate that alleviating a structural
+bottleneck is insufficient to guarantee better
+classification. Its practical significance depends
+on whether the information whose transmission is
+restricted is relevant to the learning task.
+
+Together, the experiments support the theoretical
+importance of graph structure for long-range information
+propagation
+\cite{topping2022oversquashing,digiovanni2023oversquashing},
+while also supporting the task-dependent perspective
+emphasized by Kormann et al.\ and Arnaiz-Rodriguez
+and Errica \cite{kormann2026position,arnaiz2026demystifying}.
+
 
 \subsection{Interpretation and Practical Implications}
 \label{sec:discussion-interpretation}
 
-The oversmoothing experiments demonstrate that
-representation collapse can coincide with severe
-predictive degradation. The controlled PubMed and
-cSBM experiments provide particularly strong evidence
-for this relationship, since normalization substantially
-improves both representation diagnostics and predictive
-performance under the investigated conditions.
+Regarding RQ4, both investigations demonstrate the
+importance of distinguishing between the presence
+of a message-passing limitation and its relevance
+to predictive performance. A reduction in representation
+diversity may still preserve the information required
+for classification. Similarly, a structural bottleneck
+may restrict the transmission of information that
+is unnecessary for solving the learning task.
 
-These findings are consistent with the theoretical
-description of oversmoothing as a systematic reduction
-of representation diversity
-\cite{rusch2023oversmoothing}. However, the counterexamples
-observed throughout the experiments also demonstrate
-that maintaining greater diversity is not sufficient
-to ensure successful classification.
+These findings are consistent with the perspectives
+of Kormann et al.\ \cite{kormann2026position} and
+Arnaiz-Rodriguez and Errica
+\cite{arnaiz2026demystifying}. Oversmoothing and
+oversquashing provide meaningful explanations for
+predictive degradation under specific conditions.
+However, their practical relevance depends on graph
+structure, node features, optimization settings and
+the information required by the learning task.
 
-The relevant question is therefore not simply whether
-node representations remain distinguishable, but
-whether the remaining differences contain information
-that is useful for the learning task. A representation
-with relatively low effective rank may still be
-sufficient for classification if it preserves the
-directions necessary to distinguish the relevant
-classes.
-
-A similar distinction emerges from the oversquashing
-experiments. The controlled long-range benchmark
-demonstrates that restricted graph connectivity can
-substantially affect the ability of a model to recover
-information from designated source nodes. This is
-consistent with theoretical analyses connecting graph
-topology and source-target sensitivity
-\cite{topping2022oversquashing,
-digiovanni2023oversquashing}.
-
-Nevertheless, the direct sensitivity experiments show
-that a stronger relative response to a particular
-source does not necessarily translate into better
-classification. Likewise, the real-world experiments
-demonstrate that improving connectivity across a
-predefined graph partition does not guarantee a
-predictive advantage.
-
-These observations suggest that the practical relevance
-of a structural bottleneck cannot be determined from
-graph connectivity alone. Information may be difficult
-to transmit across a graph without that information
-being necessary for successful prediction. Conversely,
-when the task explicitly depends on distant source
-information, as in the controlled benchmark, structural
-restrictions can become an important limitation.
-
-PairNorm provides an additional connection between the
-two empirical investigations. Although originally
+PairNorm provides an additional connection between
+the two empirical investigations. Although originally
 introduced to counteract oversmoothing
 \cite{zhao2020pairnorm}, it also substantially improves
-performance in the controlled long-range task.
-
+performance in the controlled long-range benchmark.
 Its effects therefore cannot be interpreted exclusively
-through its original motivation. Normalization changes
-the transformation of intermediate representations
-and may influence optimization, source-target sensitivity,
-and computational dependencies between nodes.
+through its original motivation. Normalization may
+influence representation geometry, optimization,
+source-target sensitivity and computational dependencies
+between nodes.
 
 The component-ablation and learning-rate experiments
 reinforce this interpretation. The effectiveness of
 individual normalization operations differs across
-experimental conditions, while the sensitivity to
+experimental conditions, while sensitivity to
 optimization settings varies between datasets.
+Consequently, the success of a particular intervention
+alone does not establish the underlying mechanism
+responsible for predictive degradation.
 
-Taken together, the results complement the recent
-critical perspectives of Kormann et al.\
-\cite{kormann2026position} and Arnaiz-Rodriguez and
-Errica \cite{arnaiz2026demystifying}. Rather than
-indicating that oversmoothing and oversquashing are
-generally irrelevant, the experiments identify specific
-conditions in which they provide useful explanations,
-alongside conditions in which their corresponding
-diagnostics or interventions do not explain predictive
-performance sufficiently.
+Stronger evidence for a particular explanation arises
+when predictive degradation, mechanism-related diagnostics
+and controlled intervention results are consistent
+with one another. However, even such agreement does
+not establish a unique causal mechanism.
 
-RQ4 can therefore be answered by distinguishing
-evidence of a message-passing limitation from evidence
-that this limitation is relevant to the observed
-predictive failure. Stronger support for an explanation
-arises when predictive degradation, mechanism-related
-diagnostics and controlled intervention results are
-consistent with one another.
-
-However, even such agreement does not establish a
-unique causal mechanism. Optimization, graph topology,
-node features and the requirements of the learning
-task must be considered when interpreting the observed
-behavior.
-
-From a practical perspective, this suggests that
-methods designed to mitigate oversmoothing or
-oversquashing should be evaluated not only according
-to their intended diagnostic or structural effects,
-but also according to whether these effects address
-the actual limitations of the learning task.
-
+From a practical perspective, methods designed to
+mitigate oversmoothing or oversquashing should be
+evaluated according to whether they address the
+actual limitations of the learning task. This requires
+considering predictive performance together with
+representation diagnostics, source-target sensitivity
+and the effects of controlled interventions.
 
 \subsection{Limitations and Future Work}
 \label{sec:limitations}

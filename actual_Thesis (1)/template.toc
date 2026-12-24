@@ -36,32 +36,32 @@
 \contentsline {subsection}{\numberline {6.4}Learning-Rate Sensitivity}{35}{subsection.6.4}%
 \contentsline {section}{\numberline {7}PairNorm Component Ablation}{38}{section.7}%
 \contentsline {subsection}{\numberline {7.1}Ablation Results}{38}{subsection.7.1}%
-\contentsline {section}{\numberline {8}Oversmoothing Synthesis}{40}{section.8}%
-\contentsline {section}{\numberline {9}Oversquashing}{41}{section.9}%
-\contentsline {subsection}{\numberline {9.1}Long-Range Information Propagation}{41}{subsection.9.1}%
-\contentsline {subsection}{\numberline {9.2}Structural and Computational Bottlenecks}{42}{subsection.9.2}%
-\contentsline {subsection}{\numberline {9.3}Sensitivity of Node Representations}{43}{subsection.9.3}%
-\contentsline {subsection}{\numberline {9.4}Distinction from Oversmoothing}{44}{subsection.9.4}%
-\contentsline {subsection}{\numberline {9.5}Experimental Approach}{45}{subsection.9.5}%
-\contentsline {section}{\numberline {10}Controlled Long-Range Bottleneck Benchmark}{45}{section.10}%
-\contentsline {subsection}{\numberline {10.1}Graph Construction and Learning Task}{46}{subsection.10.1}%
-\contentsline {subsection}{\numberline {10.2}Experimental Design}{47}{subsection.10.2}%
-\contentsline {subsection}{\numberline {10.3}Source-Target Specificity}{48}{subsection.10.3}%
-\contentsline {subsection}{\numberline {10.4}Effects of Distance and Bottleneck Width}{49}{subsection.10.4}%
-\contentsline {subsection}{\numberline {10.5}Predictive and Source-Specific Recovery}{50}{subsection.10.5}%
-\contentsline {section}{\numberline {11}Direct Source-Target Sensitivity}{51}{section.11}%
-\contentsline {subsection}{\numberline {11.1}Experimental Design and Sensitivity Diagnostics}{51}{subsection.11.1}%
-\contentsline {paragraph}{Signal-coordinate Jacobian.}{52}{section*.32}%
-\contentsline {paragraph}{Full-source Jacobian.}{52}{section*.33}%
-\contentsline {subsection}{\numberline {11.2}Agreement Between Sensitivity Diagnostics}{52}{subsection.11.2}%
-\contentsline {subsection}{\numberline {11.3}Sensitivity and Predictive Performance}{53}{subsection.11.3}%
-\contentsline {section}{\numberline {12}Real-World Structural Intervention and Budget Robustness}{55}{section.12}%
-\contentsline {subsection}{\numberline {12.1}Dataset Selection and Structural Intervention}{55}{subsection.12.1}%
-\contentsline {subsection}{\numberline {12.2}Intervention Budgets and Training Configuration}{56}{subsection.12.2}%
-\contentsline {subsection}{\numberline {12.3}Structural and Predictive Results}{57}{subsection.12.3}%
-\contentsline {subsection}{\numberline {12.4}Paired Comparison and Interpretation}{59}{subsection.12.4}%
-\contentsline {section}{\numberline {13}Oversquashing Synthesis}{61}{section.13}%
-\contentsline {section}{\numberline {14}Discussion}{62}{section.14}%
-\contentsline {subsection}{\numberline {14.1}Interpretation and Practical Implications}{62}{subsection.14.1}%
-\contentsline {subsection}{\numberline {14.2}Limitations and Future Work}{63}{subsection.14.2}%
-\contentsline {section}{\numberline {15}Conclusion}{64}{section.15}%
+\contentsline {section}{\numberline {8}Oversquashing}{40}{section.8}%
+\contentsline {subsection}{\numberline {8.1}Long-Range Information Propagation}{40}{subsection.8.1}%
+\contentsline {subsection}{\numberline {8.2}Structural and Computational Bottlenecks}{41}{subsection.8.2}%
+\contentsline {subsection}{\numberline {8.3}Sensitivity of Node Representations}{42}{subsection.8.3}%
+\contentsline {subsection}{\numberline {8.4}Distinction from Oversmoothing}{43}{subsection.8.4}%
+\contentsline {subsection}{\numberline {8.5}Experimental Approach}{44}{subsection.8.5}%
+\contentsline {section}{\numberline {9}Controlled Long-Range Bottleneck Benchmark}{44}{section.9}%
+\contentsline {subsection}{\numberline {9.1}Graph Construction and Learning Task}{45}{subsection.9.1}%
+\contentsline {subsection}{\numberline {9.2}Experimental Design}{46}{subsection.9.2}%
+\contentsline {subsection}{\numberline {9.3}Source-Target Specificity}{47}{subsection.9.3}%
+\contentsline {subsection}{\numberline {9.4}Effects of Distance and Bottleneck Width}{48}{subsection.9.4}%
+\contentsline {subsection}{\numberline {9.5}Predictive and Source-Specific Recovery}{49}{subsection.9.5}%
+\contentsline {subsection}{\numberline {9.6}Direct Source-Target Sensitivity}{50}{subsection.9.6}%
+\contentsline {subsubsection}{\numberline {9.6.1}Experimental Design and Sensitivity Diagnostics}{50}{subsubsection.9.6.1}%
+\contentsline {paragraph}{Signal-coordinate Jacobian.}{50}{section*.32}%
+\contentsline {paragraph}{Full-source Jacobian.}{51}{section*.33}%
+\contentsline {subsubsection}{\numberline {9.6.2}Agreement Between Sensitivity Diagnostics}{51}{subsubsection.9.6.2}%
+\contentsline {subsubsection}{\numberline {9.6.3}Sensitivity and Predictive Performance}{52}{subsubsection.9.6.3}%
+\contentsline {section}{\numberline {10}Real-World Structural Intervention and Budget Robustness}{54}{section.10}%
+\contentsline {subsection}{\numberline {10.1}Dataset Selection and Structural Intervention}{54}{subsection.10.1}%
+\contentsline {subsection}{\numberline {10.2}Intervention Budgets and Training Configuration}{55}{subsection.10.2}%
+\contentsline {subsection}{\numberline {10.3}Structural and Predictive Results}{56}{subsection.10.3}%
+\contentsline {subsection}{\numberline {10.4}Paired Comparison and Interpretation}{58}{subsection.10.4}%
+\contentsline {section}{\numberline {11}Discussion}{60}{section.11}%
+\contentsline {subsection}{\numberline {11.1}Oversmoothing Synthesis}{60}{subsection.11.1}%
+\contentsline {subsection}{\numberline {11.2}Oversquashing Synthesis}{61}{subsection.11.2}%
+\contentsline {subsection}{\numberline {11.3}Interpretation and Practical Implications}{61}{subsection.11.3}%
+\contentsline {subsection}{\numberline {11.4}Limitations and Future Work}{62}{subsection.11.4}%
+\contentsline {section}{\numberline {12}Conclusion}{63}{section.12}%
