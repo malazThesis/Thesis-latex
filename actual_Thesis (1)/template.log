@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.7.9)  24 DEC 2026 19:16
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.7.9)  24 DEC 2026 19:33
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -809,14 +809,13 @@ LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 1
  (/usr/local/texlive/2025/texmf-dist/tex/latex/psnfss/ts1ptm.fd
 File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 )
+
+[23]
 Overfull \hbox (6.55176pt too wide) in paragraph at lines 1193--1194
 []\OT1/ptm/m/n/10 The paired ef-fect sizes fur-ther high-light the dataset-depe
 ndent dif-fer-ences in the depth in-ter-ac-tion. Amazon-
  []
 
-
-
-[23]
 <figures/fig07_selected4_depth_interaction.pdf, id=704, 794.97pt x 433.62pt>
 File: figures/fig07_selected4_depth_interaction.pdf Graphic file (type pdf)
 <use figures/fig07_selected4_depth_interaction.pdf>
@@ -836,7 +835,7 @@ d on input line 1251.
 (pdftex.def)             Requested size: 384.7926pt x 209.88861pt.
 
 
-[25 <./figures/fig08_selected4_representation_ratios.pdf>]
+[25]
 Overfull \hbox (8.2127pt too wide) in paragraph at lines 1276--1277
 []\OT1/ptm/m/n/10 The ex-per-i-ment uses PubMed and Roman-Empire as two con-tra
 st-ing graph-learning en-vi-ron-ments. PubMed
@@ -844,7 +843,7 @@ st-ing graph-learning en-vi-ron-ments. PubMed
 
 
 
-[26]
+[26 <./figures/fig08_selected4_representation_ratios.pdf>]
 Overfull \hbox (0.92221pt too wide) in paragraph at lines 1290--1291
 []\OT1/ptm/m/n/10 The ini-tial con-trolled ex-plo-ration eval-u-ates sev-eral n
 et-work depths, in-clud-ing two, four and eight message-
@@ -853,7 +852,7 @@ et-work depths, in-clud-ing two, four and eight message-
 
 
 [27]
-<figures/fig09_controlled_homophily_overview.pdf, id=748, 931.54083pt x 484.317
+<figures/fig09_controlled_homophily_overview.pdf, id=747, 931.54083pt x 484.317
 4pt>
 File: figures/fig09_controlled_homophily_overview.pdf Graphic file (type pdf)
 <use figures/fig09_controlled_homophily_overview.pdf>
@@ -861,6 +860,8 @@ Package pdftex.def Info: figures/fig09_controlled_homophily_overview.pdf  used
 on input line 1334.
 (pdftex.def)             Requested size: 418.25368pt x 217.45306pt.
 
+
+[28 <./figures/fig09_controlled_homophily_overview.pdf>]
 Overfull \hbox (0.90594pt too wide) in paragraph at lines 1349--1350
 []\OT1/ptm/m/n/10 For PubMed at $\OML/cmm/m/it/10 h \OT1/cmr/m/n/10 = 0\OML/cmm
 /m/it/10 :\OT1/cmr/m/n/10 1$\OT1/ptm/m/n/10 , Graph-SAGE reaches only 39.94% te
@@ -868,8 +869,6 @@ st ac-cu-racy, whereas Graph-SAGE+PairNorm
  []
 
 
-
-[28 <./figures/fig09_controlled_homophily_overview.pdf>]
 
 [29]
 
@@ -898,14 +897,13 @@ ut line 1541.
 [34 <./figures/fig11_csbm_controlled_summary.pdf>]
 
 [35]
+
+[36]
 Overfull \hbox (1.30234pt too wide) in paragraph at lines 1632--1633
 \OT1/ptm/m/n/10 degenerate rep-re-sen-ta-tions ob-served in the cor-re-spond-in
 g con-trolled ex-per-i-ments sup-port a representation-
  []
 
-
-
-[36]
 <figures/fig12_pubmed_roman_lr_sensitivity.pdf, id=878, 751.21155pt x 328.64784
 pt>
 File: figures/fig12_pubmed_roman_lr_sensitivity.pdf Graphic file (type pdf)
@@ -915,9 +913,9 @@ Package pdftex.def Info: figures/fig12_pubmed_roman_lr_sensitivity.pdf  used on
 (pdftex.def)             Requested size: 418.25368pt x 182.98341pt.
 
 
-[37 <./figures/fig12_pubmed_roman_lr_sensitivity.pdf>]
+[37]
 
-[38]
+[38 <./figures/fig12_pubmed_roman_lr_sensitivity.pdf>]
 
 [39]
 
@@ -933,9 +931,9 @@ on input line 1837.
 (pdftex.def)             Requested size: 418.25368pt x 153.96881pt.
 
 
-[42 <./figures/fig14_oversquashing_graph_structure.pdf>]
+[42]
 
-[43]
+[43 <./figures/fig14_oversquashing_graph_structure.pdf>]
 
 [44]
 
@@ -950,15 +948,15 @@ on input line 1837.
 [49]
 
 [50]
-<figures/test16_fd_vs_signal_jacobian.pdf, id=1010, 439.81696pt x 381.2531pt>
+
+[51]
+<figures/test16_fd_vs_signal_jacobian.pdf, id=1017, 439.81696pt x 381.2531pt>
 File: figures/test16_fd_vs_signal_jacobian.pdf Graphic file (type pdf)
 <use figures/test16_fd_vs_signal_jacobian.pdf>
 Package pdftex.def Info: figures/test16_fd_vs_signal_jacobian.pdf  used on inpu
 t line 2283.
 (pdftex.def)             Requested size: 271.86234pt x 235.65892pt.
 
-
-[51]
 
 [52 <./figures/test16_fd_vs_signal_jacobian.pdf>]
 
@@ -976,15 +974,14 @@ Package pdftex.def Info: figures/test15_fixed_cut_conductance_combined.pdf  use
 d on input line 2512.
 (pdftex.def)             Requested size: 418.25368pt x 180.44194pt.
 
+
+[56]
 Overfull \hbox (3.01372pt too wide) in paragraph at lines 2525--2526
 []\OT1/ptm/m/n/10 On PubMed, con-duc-tance in-creases from ap-prox-i-mately 0.0
 3147 on the orig-i-nal graph to 0.03810, 0.04461
  []
 
-
-
-[56]
-<figures/test15_accuracy_budgets_combined.pdf, id=1105, 861.87431pt x 400.27242
+<figures/test15_accuracy_budgets_combined.pdf, id=1104, 861.87431pt x 400.27242
 pt>
 File: figures/test15_accuracy_budgets_combined.pdf Graphic file (type pdf)
 <use figures/test15_accuracy_budgets_combined.pdf>
@@ -1017,13 +1014,15 @@ while chang-ing bot-tle-neck width also changes
 
 [62]
 
-[63] (./template.bbl
+[63]
 
-[64
+[64] (./template.bbl
+
+[65
 
 ])
 
-[65] (./template.aux)
+[66] (./template.aux)
  ***********
 LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2025-01-18>
@@ -1032,8 +1031,8 @@ Package rerunfilecheck Info: File `template.out' has not changed.
 (rerunfilecheck)             Checksum: B7B844108D8AB4A2973A98C861F60B87;12060.
  ) 
 Here is how much of TeX's memory you used:
- 15607 strings out of 473190
- 259002 string characters out of 5715801
+ 15608 strings out of 473190
+ 259009 string characters out of 5715801
  742570 words of memory out of 5000000
  38362 multiletter control sequences out of 15000+600000
  589987 words of font info for 99 fonts, out of 8000000 for 9000
@@ -1061,10 +1060,10 @@ mf-dist/fonts/type1/urw/courier/ucrr8a.pfb></usr/local/texlive/2025/texmf-dist/
 fonts/type1/urw/times/utmb8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type
 1/urw/times/utmr8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/time
 s/utmri8a.pfb>
-Output written on template.pdf (69 pages, 724784 bytes).
+Output written on template.pdf (70 pages, 725377 bytes).
 PDF statistics:
- 1384 PDF objects out of 1440 (max. 8388607)
- 1029 compressed objects within 11 object streams
- 218 named destinations out of 1000 (max. 500000)
+ 1388 PDF objects out of 1440 (max. 8388607)
+ 1032 compressed objects within 11 object streams
+ 219 named destinations out of 1000 (max. 500000)
  558 words of extra memory for PDF output out of 10000 (max. 10000000)
 
