@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.7.9)  24 DEC 2026 19:33
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.7.9)  25 DEC 2026 16:37
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -710,7 +710,7 @@ Package pdftex.def Info: figures/fig02_depth_vs_width.pdf  used on input line 3
 [5]
 
 [6 <./figures/fig02_depth_vs_width.pdf>]
-<figures/fig03_homophily_heterophily.pdf, id=439, 530.16023pt x 196.89961pt>
+<figures/fig03_homophily_heterophily.pdf, id=440, 530.16023pt x 196.89961pt>
 File: figures/fig03_homophily_heterophily.pdf Graphic file (type pdf)
 <use figures/fig03_homophily_heterophily.pdf>
 Package pdftex.def Info: figures/fig03_homophily_heterophily.pdf  used on input
@@ -721,7 +721,7 @@ Package pdftex.def Info: figures/fig03_homophily_heterophily.pdf  used on input
 [7 <./figures/fig03_homophily_heterophily.pdf>]
 
 [8]
-<figures/fig04_oversmoothing.pdf, id=476, 637.80531pt x 201.59715pt>
+<figures/fig04_oversmoothing.pdf, id=477, 637.80531pt x 201.59715pt>
 File: figures/fig04_oversmoothing.pdf Graphic file (type pdf)
 <use figures/fig04_oversmoothing.pdf>
 Package pdftex.def Info: figures/fig04_oversmoothing.pdf  used on input line 52
@@ -734,7 +734,7 @@ Package pdftex.def Info: figures/fig04_oversmoothing.pdf  used on input line 52
 [10 <./figures/fig04_oversmoothing.pdf>]
 
 [11]
-<figures/fig05_pairnorm.pdf, id=535, 595.15pt x 215.90663pt>
+<figures/fig05_pairnorm.pdf, id=536, 595.15pt x 215.90663pt>
 File: figures/fig05_pairnorm.pdf Graphic file (type pdf)
 <use figures/fig05_pairnorm.pdf>
 Package pdftex.def Info: figures/fig05_pairnorm.pdf  used on input line 642.
@@ -766,7 +766,7 @@ Overfull \hbox (1.64194pt too wide) in paragraph at lines 685--686
 [17]
 
 [18]
-<figures/fig06a_realworld_performance_depth.pdf, id=650, 1293.83498pt x 555.144
+<figures/fig06a_realworld_performance_depth.pdf, id=651, 1293.83498pt x 555.144
 01pt>
 File: figures/fig06a_realworld_performance_depth.pdf Graphic file (type pdf)
 <use figures/fig06a_realworld_performance_depth.pdf>
@@ -776,7 +776,7 @@ n input line 947.
 
 
 [19 <./figures/fig06a_realworld_performance_depth.pdf>]
-<figures/fig06b_realworld_pairnorm_effects.pdf, id=665, 1293.83498pt x 555.1440
+<figures/fig06b_realworld_pairnorm_effects.pdf, id=666, 1293.83498pt x 555.1440
 1pt>
 File: figures/fig06b_realworld_pairnorm_effects.pdf Graphic file (type pdf)
 <use figures/fig06b_realworld_pairnorm_effects.pdf>
@@ -816,7 +816,7 @@ Overfull \hbox (6.55176pt too wide) in paragraph at lines 1193--1194
 ndent dif-fer-ences in the depth in-ter-ac-tion. Amazon-
  []
 
-<figures/fig07_selected4_depth_interaction.pdf, id=704, 794.97pt x 433.62pt>
+<figures/fig07_selected4_depth_interaction.pdf, id=705, 794.97pt x 433.62pt>
 File: figures/fig07_selected4_depth_interaction.pdf Graphic file (type pdf)
 <use figures/fig07_selected4_depth_interaction.pdf>
 Package pdftex.def Info: figures/fig07_selected4_depth_interaction.pdf  used on
@@ -825,7 +825,7 @@ Package pdftex.def Info: figures/fig07_selected4_depth_interaction.pdf  used on
 
 
 [24 <./figures/fig07_selected4_depth_interaction.pdf>]
-<figures/fig08_selected4_representation_ratios.pdf, id=719, 794.97pt x 433.62pt
+<figures/fig08_selected4_representation_ratios.pdf, id=720, 794.97pt x 433.62pt
 >
 File: figures/fig08_selected4_representation_ratios.pdf Graphic file (type pdf)
 
@@ -852,7 +852,7 @@ et-work depths, in-clud-ing two, four and eight message-
 
 
 [27]
-<figures/fig09_controlled_homophily_overview.pdf, id=747, 931.54083pt x 484.317
+<figures/fig09_controlled_homophily_overview.pdf, id=748, 931.54083pt x 484.317
 4pt>
 File: figures/fig09_controlled_homophily_overview.pdf Graphic file (type pdf)
 <use figures/fig09_controlled_homophily_overview.pdf>
@@ -873,7 +873,7 @@ st ac-cu-racy, whereas Graph-SAGE+PairNorm
 [29]
 
 [30]
-<figures/fig10_temporal_recovery.pdf, id=802, 721.13698pt x 498.48232pt>
+<figures/fig10_temporal_recovery.pdf, id=803, 721.13698pt x 498.48232pt>
 File: figures/fig10_temporal_recovery.pdf Graphic file (type pdf)
 <use figures/fig10_temporal_recovery.pdf>
 Package pdftex.def Info: figures/fig10_temporal_recovery.pdf  used on input lin
@@ -886,7 +886,7 @@ e 1447.
 [32]
 
 [33]
-<figures/fig11_csbm_controlled_summary.pdf, id=838, 700.26419pt x 291.60944pt>
+<figures/fig11_csbm_controlled_summary.pdf, id=839, 700.26419pt x 291.60944pt>
 File: figures/fig11_csbm_controlled_summary.pdf Graphic file (type pdf)
 <use figures/fig11_csbm_controlled_summary.pdf>
 Package pdftex.def Info: figures/fig11_csbm_controlled_summary.pdf  used on inp
@@ -904,7 +904,7 @@ Overfull \hbox (1.30234pt too wide) in paragraph at lines 1632--1633
 g con-trolled ex-per-i-ments sup-port a representation-
  []
 
-<figures/fig12_pubmed_roman_lr_sensitivity.pdf, id=878, 751.21155pt x 328.64784
+<figures/fig12_pubmed_roman_lr_sensitivity.pdf, id=879, 751.21155pt x 328.64784
 pt>
 File: figures/fig12_pubmed_roman_lr_sensitivity.pdf Graphic file (type pdf)
 <use figures/fig12_pubmed_roman_lr_sensitivity.pdf>
@@ -922,7 +922,7 @@ Package pdftex.def Info: figures/fig12_pubmed_roman_lr_sensitivity.pdf  used on
 [40]
 
 [41]
-<figures/fig14_oversquashing_graph_structure.pdf, id=924, 727.26944pt x 267.724
+<figures/fig14_oversquashing_graph_structure.pdf, id=925, 727.26944pt x 267.724
 21pt>
 File: figures/fig14_oversquashing_graph_structure.pdf Graphic file (type pdf)
 <use figures/fig14_oversquashing_graph_structure.pdf>
@@ -950,7 +950,7 @@ on input line 1837.
 [50]
 
 [51]
-<figures/test16_fd_vs_signal_jacobian.pdf, id=1017, 439.81696pt x 381.2531pt>
+<figures/test16_fd_vs_signal_jacobian.pdf, id=1018, 439.81696pt x 381.2531pt>
 File: figures/test16_fd_vs_signal_jacobian.pdf Graphic file (type pdf)
 <use figures/test16_fd_vs_signal_jacobian.pdf>
 Package pdftex.def Info: figures/test16_fd_vs_signal_jacobian.pdf  used on inpu
@@ -965,7 +965,7 @@ t line 2283.
 [54]
 
 [55]
-<figures/test15_fixed_cut_conductance_combined.pdf, id=1098, 751.07475pt x 324.
+<figures/test15_fixed_cut_conductance_combined.pdf, id=1099, 751.07475pt x 324.
 02994pt>
 File: figures/test15_fixed_cut_conductance_combined.pdf Graphic file (type pdf)
 
@@ -981,7 +981,7 @@ Overfull \hbox (3.01372pt too wide) in paragraph at lines 2525--2526
 3147 on the orig-i-nal graph to 0.03810, 0.04461
  []
 
-<figures/test15_accuracy_budgets_combined.pdf, id=1104, 861.87431pt x 400.27242
+<figures/test15_accuracy_budgets_combined.pdf, id=1105, 861.87431pt x 400.27242
 pt>
 File: figures/test15_accuracy_budgets_combined.pdf Graphic file (type pdf)
 <use figures/test15_accuracy_budgets_combined.pdf>
@@ -1060,10 +1060,10 @@ mf-dist/fonts/type1/urw/courier/ucrr8a.pfb></usr/local/texlive/2025/texmf-dist/
 fonts/type1/urw/times/utmb8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type
 1/urw/times/utmr8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/time
 s/utmri8a.pfb>
-Output written on template.pdf (70 pages, 725377 bytes).
+Output written on template.pdf (70 pages, 725417 bytes).
 PDF statistics:
- 1388 PDF objects out of 1440 (max. 8388607)
- 1032 compressed objects within 11 object streams
+ 1389 PDF objects out of 1440 (max. 8388607)
+ 1033 compressed objects within 11 object streams
  219 named destinations out of 1000 (max. 500000)
  558 words of extra memory for PDF output out of 10000 (max. 10000000)
 
