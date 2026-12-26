@@ -4,45 +4,45 @@ The top-level auxiliary file: template.aux
 The style file: lni.bst
 Database file #1: references.bib
 Warning--can't use both volume and number fields in li2018oversmoothing
-You've used 32 entries,
+You've used 33 entries,
             2541 wiz_defined-function locations,
-            716 strings with 10008 characters,
-and the built_in function-call counts, 14437 in all, are:
-= -- 1385
-> -- 796
+            723 strings with 10185 characters,
+and the built_in function-call counts, 14908 in all, are:
+= -- 1434
+> -- 821
 < -- 22
-+ -- 287
-- -- 282
-* -- 1033
-:= -- 2338
-add.period$ -- 100
-call.type$ -- 32
-change.case$ -- 199
-chr.to.int$ -- 32
-cite$ -- 33
-duplicate$ -- 602
-empty$ -- 1060
-format.name$ -- 309
-if$ -- 2996
++ -- 296
+- -- 291
+* -- 1074
+:= -- 2416
+add.period$ -- 103
+call.type$ -- 33
+change.case$ -- 205
+chr.to.int$ -- 33
+cite$ -- 34
+duplicate$ -- 616
+empty$ -- 1092
+format.name$ -- 319
+if$ -- 3089
 int.to.chr$ -- 1
 int.to.str$ -- 0
-missing$ -- 32
-newline$ -- 164
-num.names$ -- 96
-pop$ -- 263
+missing$ -- 33
+newline$ -- 169
+num.names$ -- 99
+pop$ -- 267
 preamble$ -- 1
-purify$ -- 262
+purify$ -- 270
 quote$ -- 0
-skip$ -- 492
+skip$ -- 504
 stack$ -- 0
-substring$ -- 616
-swap$ -- 149
+substring$ -- 654
+swap$ -- 150
 text.length$ -- 22
 text.prefix$ -- 3
 top$ -- 0
-type$ -- 252
+type$ -- 260
 warning$ -- 1
-while$ -- 124
-width$ -- 38
-write$ -- 415
+while$ -- 129
+width$ -- 39
+write$ -- 428
 (There was 1 warning)

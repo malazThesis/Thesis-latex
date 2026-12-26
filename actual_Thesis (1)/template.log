@@ -1,6 +1,7 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.7.9)  26 DEC 2026 17:36
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.7.9)  26 DEC 2026 18:08
 entering extended mode
  restricted \write18 enabled.
+ file:line:error style messages enabled.
  %&-line parsing enabled.
 **template.tex
 (./template.tex
@@ -967,7 +968,7 @@ t line 2283.
 [55]
 
 [56]
-<figures/test15_fixed_cut_conductance_combined.pdf, id=1103, 751.07475pt x 324.
+<figures/test15_fixed_cut_conductance_combined.pdf, id=1105, 751.07475pt x 324.
 02994pt>
 File: figures/test15_fixed_cut_conductance_combined.pdf Graphic file (type pdf)
 
@@ -981,7 +982,7 @@ Overfull \hbox (3.01372pt too wide) in paragraph at lines 2525--2526
 3147 on the orig-i-nal graph to 0.03810, 0.04461
  []
 
-<figures/test15_accuracy_budgets_combined.pdf, id=1105, 861.87431pt x 400.27242
+<figures/test15_accuracy_budgets_combined.pdf, id=1107, 861.87431pt x 400.27242
 pt>
 File: figures/test15_accuracy_budgets_combined.pdf Graphic file (type pdf)
 <use figures/test15_accuracy_budgets_combined.pdf>
@@ -1031,10 +1032,10 @@ Package rerunfilecheck Info: File `template.out' has not changed.
 (rerunfilecheck)             Checksum: B7B844108D8AB4A2973A98C861F60B87;12060.
  ) 
 Here is how much of TeX's memory you used:
- 15608 strings out of 473190
- 259009 string characters out of 5715801
- 742570 words of memory out of 5000000
- 38362 multiletter control sequences out of 15000+600000
+ 15610 strings out of 473190
+ 259060 string characters out of 5715801
+ 742618 words of memory out of 5000000
+ 38363 multiletter control sequences out of 15000+600000
  589987 words of font info for 99 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  75i,17n,79p,1137b,594s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -1060,10 +1061,10 @@ mf-dist/fonts/type1/urw/courier/ucrr8a.pfb></usr/local/texlive/2025/texmf-dist/
 fonts/type1/urw/times/utmb8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type
 1/urw/times/utmr8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/time
 s/utmri8a.pfb>
-Output written on template.pdf (70 pages, 725199 bytes).
+Output written on template.pdf (70 pages, 725967 bytes).
 PDF statistics:
- 1389 PDF objects out of 1440 (max. 8388607)
- 1033 compressed objects within 11 object streams
- 219 named destinations out of 1000 (max. 500000)
+ 1391 PDF objects out of 1440 (max. 8388607)
+ 1035 compressed objects within 11 object streams
+ 220 named destinations out of 1000 (max. 500000)
  558 words of extra memory for PDF output out of 10000 (max. 10000000)
 
